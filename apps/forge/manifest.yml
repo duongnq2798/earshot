@@ -1,0 +1,116 @@
+app:
+  id: ari:cloud:ecosystem::app/9804114d-8fbf-46cc-af17-ecea59f58b28
+  runtime:
+    name: nodejs24.x
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:servicedesk-request
+    - write:servicedesk-request
+    - storage:app
+modules:
+  trigger:
+    - key: on-commented
+      function: on-commented-fn
+      events:
+        - avi:jira:commented:issue
+      filter:
+        ignoreSelf: true
+    - key: on-comment-deleted
+      function: on-comment-deleted-fn
+      events:
+        - avi:jira:deleted:comment
+    - key: on-issue-updated
+      function: on-issue-updated-fn
+      events:
+        - avi:jira:updated:issue
+      filter:
+        ignoreSelf: true
+    - key: on-app-lifecycle
+      function: on-lifecycle-fn
+      events:
+        - avi:forge:installed:app
+        - avi:forge:upgraded:app
+  consumer:
+    - key: confirm-consumer
+      queue: confirm-queue
+      function: confirm-consumer-fn
+  scheduledTrigger:
+    - key: daily-sweep
+      function: daily-fn
+      interval: day
+  jira:issuePanel:
+    - key: earshot-panel
+      resource: panel
+      render: native
+      resolver:
+        function: panel-resolver-fn
+      title: Earshot
+      icon: resource:icons;ear.svg
+  jiraServiceManagement:queuePage:
+    - key: earshot-blind-spots
+      resource: queue
+      render: native
+      resolver:
+        function: queue-resolver-fn
+      title: Customer blind spots
+      icon: resource:icons;ear.svg
+  jira:adminPage:
+    - key: earshot-admin
+      resource: admin
+      render: native
+      resolver:
+        function: admin-resolver-fn
+      title: Earshot
+  jira:entityProperty:
+    - key: earshot-index
+      entityType: issue
+      propertyKey: earshot
+      values:
+        - path: unseen
+          type: string
+          searchAlias: earshotUnseen
+        - path: silentOutside
+          type: string
+          searchAlias: earshotSilentOutside
+        - path: openFindings
+          type: number
+          searchAlias: earshotOpenFindings
+  llm:
+    - key: earshot-llm
+      model:
+        - claude
+  sql:
+    - key: main
+      engine: mysql
+  function:
+    - key: on-commented-fn
+      handler: index.onCommented
+    - key: on-comment-deleted-fn
+      handler: index.onCommentDeleted
+    - key: on-issue-updated-fn
+      handler: index.onIssueUpdated
+    - key: on-lifecycle-fn
+      handler: index.onLifecycle
+    - key: confirm-consumer-fn
+      handler: index.confirmConsumer
+      timeoutSeconds: 120
+    - key: daily-fn
+      handler: index.dailySweep
+      timeoutSeconds: 900
+    - key: panel-resolver-fn
+      handler: index.panelResolver
+    - key: queue-resolver-fn
+      handler: index.queueResolver
+    - key: admin-resolver-fn
+      handler: index.adminResolver
+resources:
+  - key: panel
+    path: src/frontend/panel.tsx
+  - key: queue
+    path: src/frontend/queue.tsx
+  - key: admin
+    path: src/frontend/admin.tsx
+  - key: icons
+    path: static/icons

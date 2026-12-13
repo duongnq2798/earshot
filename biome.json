@@ -3,7 +3,10 @@
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
   "files": { "includes": ["**", "!eval", "!.claude"] },
   "formatter": { "enabled": true, "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 },
-  "javascript": { "formatter": { "quoteStyle": "single", "semicolons": "always" } },
+  "javascript": {
+    "jsxRuntime": "reactClassic",
+    "formatter": { "quoteStyle": "single", "semicolons": "always" }
+  },
   "markdown": { "formatter": { "enabled": false } },
   "linter": { "enabled": true, "rules": { "preset": "recommended" } }
 }
