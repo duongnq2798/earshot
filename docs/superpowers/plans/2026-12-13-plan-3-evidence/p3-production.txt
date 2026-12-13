@@ -29,3 +29,22 @@ Run forge install --upgrade and restart your tunnel to put them into effect.
 
 To know more about Runs on Atlassian, go to https://go.atlassian.com/runs-on-atlassian.
 
+
+== Installation link (developer console, Distribution), 13 Dec 2026 ==
+Distribution status: Sharing with anyone
+Company/Department: Earshot
+Customer support contact: https://github.com/duongnq2798/earshot/issues
+Privacy policy: https://github.com/duongnq2798/earshot/blob/main/PRIVACY.md
+Stores personal data?: Yes
+Install this app onto: Jira
+Console notice: "Distribution controls updated"
+Installation link: in README.md (signature omitted here)
+
+== Opening the installation link (not installed) ==
+Page: earshot, By the app owner (Earshot), button "Get app", "For Jira"
+Privacy and security: refers to the app vendor's privacy policy
+Support contact: Support service desk
+Permissions: View Jira issue data; Create and manage issues; Manage Jira global settings;
+  View Jira Service Management request data; Create and manage Jira Service Management requests;
+  Manage Jira Service Management customers and organizations; App Storage scope
+Result: Atlassian's install screen for Earshot shows; Get app was not pressed.
