@@ -1,4 +1,5 @@
 import Resolver from '@forge/resolver';
+import { actionHandlers } from './handlers/actions';
 import { adminCalls, type Call, panelCalls, queueCalls } from './handlers/resolvers';
 import {
   handleCommentDeleted,
@@ -32,3 +33,11 @@ function resolverOf(calls: Record<string, (call: Call) => Promise<unknown>>) {
 export const panelResolver = resolverOf(panelCalls(forgeDeps));
 export const queueResolver = resolverOf(queueCalls(forgeDeps));
 export const adminResolver = resolverOf(adminCalls(forgeDeps));
+
+const actions = actionHandlers(forgeDeps);
+export const getCustomerViewAction = actions.getCustomerView;
+export const explainNotificationAction = actions.explainNotification;
+export const listUnseenRepliesAction = actions.listUnseenReplies;
+export const listSilentRequestsAction = actions.listSilentRequests;
+export const whatWasCustomerToldAction = actions.whatWasCustomerTold;
+export const repostAsReplyAction = actions.repostAsReply;
