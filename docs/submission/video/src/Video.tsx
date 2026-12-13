@@ -1,3 +1,4 @@
+import {getInputProps} from 'remotion';
 import {AbsoluteFill, Audio, Sequence, staticFile, useVideoConfig, interpolate} from 'remotion';
 import {TransitionSeries, linearTiming} from '@remotion/transitions';
 import {fade} from '@remotion/transitions/fade';
@@ -9,7 +10,9 @@ import {RovoScene} from './Rovo';
 import type {Cap} from './Captions';
 
 type Scene = {id: string; kind: string; seconds: number; vo: number; label: string; captions: Cap[]};
-const scenes = data.scenes as Scene[];
+// Stills for the Devpost gallery are rendered with --props='{"nocaps":true}'.
+const NOCAPS = Boolean((getInputProps() as {nocaps?: boolean}).nocaps);
+const scenes = (data.scenes as Scene[]).map((s) => (NOCAPS ? {...s, captions: []} : s));
 const frames = (s: Scene) => Math.round(s.seconds * FPS);
 export const totalFrames = () => scenes.reduce((a, s) => a + frames(s), 0) - FADE * (scenes.length - 1);
 
