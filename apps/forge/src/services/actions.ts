@@ -123,6 +123,8 @@ export async function unseenReplies(input: unknown, deps: Deps) {
     demo: spots.demo,
     replies: spots.unseen.map((r) => ({
       issueKey: r.issueKey,
+      // The note's ID, for Repost as reply: without it the agent has nothing true to pass.
+      commentId: r.id.slice('u:'.length),
       summary: r.summary,
       resolved: r.done,
       quote: r.evidence,

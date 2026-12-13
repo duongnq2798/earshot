@@ -104,6 +104,7 @@ describe('manifest', () => {
     expect(prompt).toContain('Say "expected", never "delivered"');
     expect(prompt).toContain('Do not judge');
     expect(prompt).toContain('Leave decisions to people');
+    expect(prompt).toContain('never guess a comment ID');
   });
 
   it('serves every resource from a path that exists', () => {

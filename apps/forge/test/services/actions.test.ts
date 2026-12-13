@@ -93,6 +93,18 @@ describe('list-unseen-replies and list-silent-requests', () => {
     expect(answer.replies[0]?.quote).toContain('Hi Maria');
   });
 
+  it('gives each unseen reply its comment ID, so Repost as reply can be called with it', async () => {
+    const answer = await unseenReplies({ projectKey: 'HR' }, f.deps);
+    const row = answer.replies[0];
+    expect(row?.commentId).toBe('202');
+    const posted = await repostAsReply(
+      caller,
+      { issueKey: row?.issueKey, commentId: row?.commentId },
+      f.deps,
+    );
+    expect(posted.already).toBe(false);
+  });
+
   it('lists requests that went silent, with how long the customer has waited', async () => {
     const answer = await silentRequests({ projectKey: 'HR' }, f.deps);
     expect(answer.requests.map((r) => r.issueKey)).toEqual(['HR-2']);
