@@ -79,3 +79,11 @@ export type LiveStatus = 'connecting' | 'on' | 'off';
 export function liveStatusText(status: LiveStatus): string | null {
   return status === 'off' ? 'Live updates are off here. The panel checks every 30 seconds.' : null;
 }
+
+/**
+ * A key for a DynamicTable built from its row keys. UI Kit keeps the old row order when rows
+ * change in place (seen live on the timeline), so a new key draws the table again in order.
+ */
+export function rowsKey(rows: { key: string }[]): string {
+  return rows.map((row) => row.key).join('|');
+}

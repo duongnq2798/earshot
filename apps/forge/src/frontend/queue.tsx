@@ -13,7 +13,7 @@ import ForgeReconciler, {
 } from '@forge/react';
 import React, { useCallback, useEffect, useState } from 'react';
 import type { BlindSpotRow, BlindSpots } from '../services/blindspots';
-import { ageText, authorLabel, unwrap, WINDOW_OPTIONS } from './view';
+import { ageText, authorLabel, rowsKey, unwrap, WINDOW_OPTIONS } from './view';
 
 function Rows(props: { rows: BlindSpotRow[]; silent: boolean }) {
   const rows = props.rows.map((row) => {
@@ -53,6 +53,7 @@ function Rows(props: { rows: BlindSpotRow[]; silent: boolean }) {
   });
   return (
     <DynamicTable
+      key={rowsKey(rows)}
       head={{
         cells: [
           { key: 'request', content: 'Request' },

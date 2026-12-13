@@ -37,6 +37,7 @@ import {
   type LiveStatus,
   liveEventOf,
   liveStatusText,
+  rowsKey,
   sameIssue,
   unwrap,
   warningTitle,
@@ -145,6 +146,7 @@ function Timeline({ state }: { state: Ready }) {
   return (
     <Stack space="space.100">
       <DynamicTable
+        key={rowsKey(rows)}
         head={{
           cells: [
             { key: 'when', content: 'When (UTC)' },

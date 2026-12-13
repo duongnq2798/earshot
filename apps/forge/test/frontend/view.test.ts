@@ -6,6 +6,7 @@ import {
   DISMISS_OPTIONS,
   liveEventOf,
   liveStatusText,
+  rowsKey,
   sameIssue,
   unwrap,
   warningTitle,
@@ -55,5 +56,14 @@ describe('liveStatusText', () => {
     expect(liveStatusText('off')).toBe(
       'Live updates are off here. The panel checks every 30 seconds.',
     );
+  });
+});
+
+describe('rowsKey', () => {
+  it('changes when rows are added or reordered, so the table is drawn again in order', () => {
+    const before = rowsKey([{ key: 'c:2' }, { key: 'c:1' }]);
+    expect(rowsKey([{ key: 'c:3' }, { key: 'c:2' }, { key: 'c:1' }])).not.toBe(before);
+    expect(rowsKey([{ key: 'c:1' }, { key: 'c:2' }])).not.toBe(before);
+    expect(rowsKey([{ key: 'c:2' }, { key: 'c:1' }])).toBe(before);
   });
 });
