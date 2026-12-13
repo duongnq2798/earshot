@@ -48,6 +48,15 @@ async function status(state: DemoState | null, deps: Deps): Promise<DemoStatus> 
   };
 }
 
+async function createDemoProject(key: string, ctx: { accountId: string }, deps: Deps) {
+  await deps.demo.createProject({
+    key,
+    name: demoProjectName(key),
+    template: DEMO_PROJECT.template,
+    leadAccountId: ctx.accountId,
+  });
+}
+
 /** The first demo key no project uses, live or in the trash: Earshot never touches the others. */
 async function freeDemoProject(deps: Deps): Promise<{ key: string; name: string }> {
   for (let n = 1; n <= DEMO_KEY_TRIES; n += 1) {
@@ -129,8 +138,13 @@ async function addPeople(state: DemoState, deps: Deps): Promise<void> {
   const desk = state.desk;
   if (!desk) throw new Error('The demo desk is not known yet.');
   for (const name of DEMO_ORGANIZATIONS) {
-    const id = state.organizations[name] ?? (await deps.demo.organization(name));
-    state.organizations[name] = id;
+    let id = state.organizations[name];
+    if (!id) {
+      const found = await deps.demo.organization(name);
+      id = found.id;
+      if (found.created) state.createdOrganizations = [...(state.createdOrganizations ?? []), id];
+      state.organizations[name] = id;
+    }
     await deps.demo.shareOrganization(desk.serviceDeskId, id);
   }
   await deps.settings.saveDemo(state);
@@ -163,20 +177,30 @@ export async function demoStep(ctx: { accountId: string }, deps: Deps): Promise<
   if (state?.finishedAt) return status(state, deps);
   if (!state) {
     const project = await freeDemoProject(deps);
-    await deps.demo.createProject({
-      ...project,
-      template: DEMO_PROJECT.template,
-      leadAccountId: ctx.accountId,
-    });
+    // Saved before the create: if its reply is lost, the next press adopts that project.
     state = {
       projectKey: project.key,
+      projectCreated: false,
       desk: null,
       organizations: {},
+      createdOrganizations: [],
       people: false,
       requests: {},
       startedAt: deps.clock.now(),
       finishedAt: null,
     };
+    await deps.settings.saveDemo(state);
+    await createDemoProject(state.projectKey, ctx, deps);
+    state.projectCreated = true;
+    await deps.settings.saveDemo(state);
+    return status(state, deps);
+  }
+  if (!state.projectCreated) {
+    // Taken now means the earlier create reached Jira: that project is ours.
+    if (!(await deps.demo.keyTaken(state.projectKey))) {
+      await createDemoProject(state.projectKey, ctx, deps);
+    }
+    state.projectCreated = true;
     await deps.settings.saveDemo(state);
     return status(state, deps);
   }
@@ -207,7 +231,8 @@ export async function removeDemo(confirm: unknown, deps: Deps): Promise<DemoStat
   if (!state) throw new UserError(NO_DEMO);
   if (confirm !== state.projectKey) throw new UserError(`Type ${state.projectKey} to confirm.`);
   await deps.demo.deleteProject(state.projectKey);
-  for (const id of Object.values(state.organizations)) await deps.demo.deleteOrganization(id);
+  const created = state.createdOrganizations ?? Object.values(state.organizations);
+  for (const id of created) await deps.demo.deleteOrganization(id);
   await deps.findings.deleteProject(state.projectKey);
   await deps.settings.saveDemo(null);
   return status(null, deps);

@@ -22,7 +22,13 @@ export const TOLD_REQUESTS_MAX = 10;
 
 const IssueKey = z.string().trim().regex(ISSUE_KEY_RE, 'Give a request key such as FERN-12.');
 const ProjectKey = z.string().trim().regex(PROJECT_KEY_RE, 'Give a project key such as FERN.');
-const Days = z.coerce.number().int().min(1).max(90).catch(7);
+/** Days as the model writes them: a number is clamped to 1 to 90; anything else means 7. */
+const Days = z
+  .unknown()
+  .transform((value) =>
+    value === undefined || value === null || value === '' ? NaN : Number(value),
+  )
+  .transform((n) => (Number.isFinite(n) ? Math.min(90, Math.max(1, Math.round(n))) : 7));
 const Name = z.string().trim().min(1).max(100);
 
 function parse<T>(schema: z.ZodType<T>, input: unknown): T {
@@ -179,12 +185,20 @@ export async function whatWasCustomerTold(input: unknown, deps: Deps) {
     const told = snapshot.comments
       .filter((c) => c.isPublic && c.actor.side === 'support' && Date.parse(c.created) >= since)
       .map((c) => ({ at: c.created, by: c.actor.displayName, quote: quoteOf(c.text) ?? '' }));
-    if (told.length > 0)
-      requests.push({ issueKey: snapshot.issueKey, summary: snapshot.summary, told });
+    if (told.length > 0) {
+      requests.push({
+        issueKey: snapshot.issueKey,
+        summary: snapshot.summary,
+        demo: snapshot.demo !== null,
+        told,
+      });
+    }
   }
   return {
     days: query.days,
     checked: keys.length,
+    // Demo requests show simulated times: the agent says so once (manifest prompt).
+    demo: requests.some((r) => r.demo),
     requests,
     note: 'Replies shown on the customer portal. Emails about them were expected, not confirmed.',
   };

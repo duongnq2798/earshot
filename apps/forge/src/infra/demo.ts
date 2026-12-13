@@ -24,6 +24,9 @@ export function pickRequestType(values: { id: string; name: string }[]): string 
 /** The request's Organizations field (JSM's customer organization custom field). */
 /** Tries of a tagged address (`name+2@…` to `name+5@…`) for a customer email already taken. */
 const DEMO_EMAIL_TAGS = 5;
+/** Organizations are listed 50 at a time, up to 1,000, before Earshot creates one. */
+const ORGANIZATION_PAGE = 50;
+const ORGANIZATION_SCAN_MAX = 1000;
 
 export function organizationsFieldOf(fields: unknown): string | null {
   const isOrganizations = (f: Record<string, unknown>) => {
@@ -129,7 +132,23 @@ export class ForgeDemo implements DemoPort {
     return { serviceDeskId, requestTypeId, organizationsField: organizationsFieldOf(fields) };
   }
 
-  async organization(name: string): Promise<string> {
+  async organization(name: string): Promise<{ id: string; created: boolean }> {
+    // POST with an existing name answers with that organization: look first, so Remove demo data
+    // never deletes one the site already had (organization delete has no trash).
+    for (let start = 0; start < ORGANIZATION_SCAN_MAX; start += ORGANIZATION_PAGE) {
+      const page = obj(
+        check(
+          await this.app.request(
+            route`/rest/servicedeskapi/organization?start=${start}&limit=${ORGANIZATION_PAGE}`,
+          ),
+          'organization list',
+        ),
+      );
+      const values = Array.isArray(page.values) ? page.values.map(obj) : [];
+      const found = values.find((o) => o.name === name);
+      if (found) return { id: String(found.id), created: false };
+      if (page.isLastPage !== false || values.length === 0) break;
+    }
     const body = obj(
       check(
         await this.app.request(route`/rest/servicedeskapi/organization`, {
@@ -139,7 +158,7 @@ export class ForgeDemo implements DemoPort {
         'organization create',
       ),
     );
-    return String(body.id);
+    return { id: String(body.id), created: true };
   }
 
   async shareOrganization(serviceDeskId: string, organizationId: string): Promise<void> {

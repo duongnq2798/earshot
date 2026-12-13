@@ -29,6 +29,8 @@ export class FakeDemo implements DemoPort {
   calls: string[] = [];
   /** The next call to this method throws once, like a Jira refusal or a timeout. */
   failNext: keyof DemoPort | null = null;
+  /** The next call to this method writes, then throws once, like a reply lost after Jira acted. */
+  failAfter: keyof DemoPort | null = null;
   private names = new Map<string, string>();
   private ids = 0;
   private numbers = new Map<string, number>();
@@ -62,6 +64,10 @@ export class FakeDemo implements DemoPort {
     this.call('createProject');
     this.projects.add(input.key);
     this.created.push({ key: input.key, name: input.name });
+    if (this.failAfter === 'createProject') {
+      this.failAfter = null;
+      throw new Error('createProject reply lost');
+    }
   }
 
   async desk(projectKey: string): Promise<DemoDesk> {
@@ -72,9 +78,11 @@ export class FakeDemo implements DemoPort {
 
   async organization(name: string) {
     this.call('organization');
-    const id = this.organizations.get(name) ?? String(100 + this.organizations.size);
+    const existing = this.organizations.get(name);
+    if (existing) return { id: existing, created: false };
+    const id = String(100 + this.ids++);
     this.organizations.set(name, id);
-    return id;
+    return { id, created: true };
   }
 
   async shareOrganization(_desk: string, organizationId: string) {

@@ -71,6 +71,25 @@ describe('Set up the demo', () => {
     });
   });
 
+  it('adopts the project a failed create made, instead of making a second one', async () => {
+    // Review I1: the create call dies after Jira made FERN (a timeout or a lost reply).
+    f.demo.failAfter = 'createProject';
+    await expect(demoStep(ADMIN, f.deps)).rejects.toThrow();
+    await setUp();
+    expect(f.demo.created.map((p) => p.key)).toEqual(['FERN']);
+    expect(await demoStatus(f.deps)).toMatchObject({ phase: 'ready', projectKey: 'FERN' });
+    expect([...f.requests.keys()].filter((k) => k.startsWith('FERN-'))).toHaveLength(40);
+  });
+
+  it('reads a demo state saved before the project reservation as a created project', async () => {
+    await demoStep(ADMIN, f.deps);
+    const saved = (await f.deps.settings.demo()) as unknown as Record<string, unknown>;
+    delete saved.projectCreated;
+    await f.deps.settings.saveDemo(saved as never);
+    await setUp();
+    expect(f.demo.created.map((p) => p.key)).toEqual(['FERN']);
+  });
+
   it('refuses when FERN to FERN9 are all taken, and creates nothing', async () => {
     for (let n = 1; n <= 9; n += 1) f.demo.taken.add(n === 1 ? 'FERN' : `FERN${n}`);
     await expect(demoStep(ADMIN, f.deps)).rejects.toBeInstanceOf(UserError);
@@ -134,6 +153,24 @@ describe('Remove demo data', () => {
     f.demo.calls = [];
     await setUp();
     expect(f.demo.calls).not.toContain('customer');
+  });
+
+  it('never deletes an organization that existed before the demo', async () => {
+    // Review M2: creating an organization whose name exists answers with the existing one, and
+    // organization delete has no trash.
+    await removeDemo('FERN', f.deps);
+    f.demo.organizations.set('Harbor & Pine', '900');
+    await setUp();
+    await removeDemo('FERN', f.deps);
+    expect([...f.demo.organizations.entries()]).toEqual([['Harbor & Pine', '900']]);
+  });
+
+  it('removes every organization of a demo saved before Earshot recorded which it created', async () => {
+    const saved = (await f.deps.settings.demo()) as unknown as Record<string, unknown>;
+    delete saved.createdOrganizations;
+    await f.deps.settings.saveDemo(saved as never);
+    await removeDemo('FERN', f.deps);
+    expect(f.demo.organizations.size).toBe(0);
   });
 
   it('says so when there is no demo to remove', async () => {

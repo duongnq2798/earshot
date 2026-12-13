@@ -41,6 +41,7 @@ describe('KvsSettings', () => {
     const settings = new KvsSettings(store);
     const state = {
       projectKey: 'FERN',
+      projectCreated: true,
       desk: null,
       organizations: { 'Kestrel Logistics': '101' },
       people: false,

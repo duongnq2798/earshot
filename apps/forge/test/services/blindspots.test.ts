@@ -44,6 +44,7 @@ describe('listBlindSpots', () => {
     expect((await listBlindSpots('HR', 7, f.deps)).demo).toBe(false);
     f.settings.demo = {
       projectKey: 'HR',
+      projectCreated: true,
       desk: null,
       organizations: {},
       people: true,

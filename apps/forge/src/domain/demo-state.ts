@@ -14,9 +14,19 @@ export interface DemoRequestState {
 /** What Set up the demo has created on this site (KVS). */
 export interface DemoState {
   projectKey: string;
+  /**
+   * False between reserving the key and Jira confirming the project: a create whose reply was
+   * lost is adopted on the next press, never made twice. States saved before this read as true.
+   */
+  projectCreated: boolean;
   desk: { serviceDeskId: string; requestTypeId: string; organizationsField: string | null } | null;
   /** Organization name to ID. */
   organizations: Record<string, string>;
+  /**
+   * IDs of the organizations Earshot created, the only ones Remove demo data deletes. Absent in
+   * states saved before it was recorded: those remove every organization, as they did then.
+   */
+  createdOrganizations?: string[];
   /** Customers added to the desk and their organizations. */
   people: boolean;
   /** Dataset seed to request. */
@@ -27,6 +37,7 @@ export interface DemoState {
 
 const DemoStateSchema = z.object({
   projectKey: z.string(),
+  projectCreated: z.boolean().optional().default(true),
   desk: z
     .object({
       serviceDeskId: z.string(),
@@ -35,6 +46,7 @@ const DemoStateSchema = z.object({
     })
     .nullable(),
   organizations: z.record(z.string(), z.string()),
+  createdOrganizations: z.array(z.string()).optional(),
   people: z.boolean(),
   requests: z.record(
     z.string(),

@@ -21,6 +21,21 @@ function demoWith(handler: Handler) {
 const reply = (status: number, body: unknown = null): Reply => ({ status, body });
 
 describe('ForgeDemo', () => {
+  it('reuses an organization that already has the name, and says it did not create it', async () => {
+    const { calls, demo } = demoWith((path, init) => {
+      if (path.startsWith('/rest/servicedeskapi/organization?start=0'))
+        return reply(200, { values: [{ id: '5', name: 'Other' }], isLastPage: false });
+      if (path.startsWith('/rest/servicedeskapi/organization?start=50'))
+        return reply(200, { values: [{ id: '9', name: 'Harbor & Pine' }], isLastPage: true });
+      if (init.method === 'POST') return reply(201, { id: 36 });
+      return reply(404);
+    });
+    expect(await demo.organization('Harbor & Pine')).toEqual({ id: '9', created: false });
+    expect(calls.filter((c) => c.method === 'POST')).toEqual([]);
+    expect(await demo.organization('Kestrel Logistics')).toEqual({ id: '36', created: true });
+    expect(calls.every((c) => c.identity === 'app')).toBe(true);
+  });
+
   it('reads a key as taken when Jira says a project uses it, in the trash too', async () => {
     const { calls, demo } = demoWith((path) =>
       path.endsWith('key=FERN')

@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
+import { DEMO_PROPERTY_KEY } from '../../src/domain/demo-shift';
 import {
   customerView,
   explainNotification,
@@ -131,6 +132,7 @@ describe('what-was-customer-told', () => {
       {
         issueKey: 'HR-1',
         summary: 'Laptop will not start',
+        demo: false,
         told: [
           {
             at: '2026-12-09T09:00:00.000Z',
@@ -141,7 +143,38 @@ describe('what-was-customer-told', () => {
       },
     ]);
     expect(answer.checked).toBe(2);
+    expect(answer.demo).toBe(false);
     expect(f.recentJql[0]).toContain('Organizations = "Kestrel Logistics"');
+  });
+
+  it('clamps days the model writes out of range to 1 to 90, instead of answering for 7', async () => {
+    // Review M3 (Review Focus 3): 120 days used to become 7 without a word.
+    f.recentKeys = [];
+    const ask = async (days: unknown) =>
+      (await whatWasCustomerTold({ organization: 'Kestrel Logistics', days }, f.deps)).days;
+    expect(await ask(120)).toBe(90);
+    expect(await ask(0)).toBe(1);
+    expect(await ask(-5)).toBe(1);
+    expect(await ask('30')).toBe(30);
+    expect(await ask(undefined)).toBe(7);
+    expect(await ask('soon')).toBe(7);
+  });
+
+  it('says when the requests are demo data with simulated ages', async () => {
+    // Review I2: the Global Constraints want the demo label wherever demo requests appear.
+    const raw = f.requests.get('HR-1');
+    if (!raw) throw new Error('no HR-1');
+    raw.issue = {
+      ...raw.issue,
+      properties: { [DEMO_PROPERTY_KEY]: { shiftDays: 2, before: '2026-12-30T00:00:00.000Z' } },
+    };
+    f.recentKeys = ['HR-1'];
+    const answer = await whatWasCustomerTold(
+      { organization: 'Kestrel Logistics', days: 14 },
+      f.deps,
+    );
+    expect(answer.requests.map((r) => r.demo)).toEqual([true]);
+    expect(answer.demo).toBe(true);
   });
 
   it('matches a reporter by name and needs an organization or a reporter', async () => {

@@ -151,8 +151,8 @@ export interface DemoPort {
     leadAccountId: string;
   }): Promise<void>;
   desk(projectKey: string): Promise<DemoDesk>;
-  /** Creates the organization, or returns the one that already has this name. */
-  organization(name: string): Promise<string>;
+  /** The organization with this name: an existing one (created false), or a new one. */
+  organization(name: string): Promise<{ id: string; created: boolean }>;
   shareOrganization(serviceDeskId: string, organizationId: string): Promise<void>;
   /** Creates a portal customer, or finds the account that already has this email. */
   customer(email: string, displayName: string): Promise<string>;
