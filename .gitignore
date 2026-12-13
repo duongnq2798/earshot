@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.env
+.forge/
+
+# Private research and strategy notes; not part of the product repository
+research_notes/
+external_research/
+
+# Plan execution scratch (ledgers, briefs, review packages)
+.superpowers/

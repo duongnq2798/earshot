@@ -1,0 +1,19 @@
+{
+  "name": "@earshot/engine",
+  "version": "0.1.0",
+  "description": "Earshot's core: misdirected-note detector, expected customer notifications, customer timeline, silent-outside rule.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=24"
+  }
+}
