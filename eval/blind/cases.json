@@ -1,0 +1,329 @@
+[
+  {
+    "id": "b-01",
+    "style": "named greeting to reporter",
+    "label": "customer",
+    "reporter": "Maria Lindqvist",
+    "colleagues": ["Dev Patel", "Rita Okafor"],
+    "text": "Hi Maria, thanks for your patience. I reset your API key and it should work now. Please try again and tell me if you still see the 401 error."
+  },
+  {
+    "id": "b-02",
+    "style": "greeting to a participant",
+    "label": "customer",
+    "reporter": "Tom Berg",
+    "participants": ["Priya Nair"],
+    "colleagues": ["Dev Patel"],
+    "text": "Hello Priya, since you are copied on this request: the invoice was reissued today and sent to billing@example.com. Let us know if anything looks off."
+  },
+  {
+    "id": "b-03",
+    "style": "generic greeting",
+    "label": "customer",
+    "reporter": "Hannah Ortiz",
+    "colleagues": ["Rita Okafor"],
+    "text": "Hi there, we have fixed the export bug in version 4.2. Please refresh your browser and try again!"
+  },
+  {
+    "id": "b-04",
+    "style": "no greeting",
+    "label": "customer",
+    "reporter": "Oliver Shaw",
+    "colleagues": ["Dev Patel"],
+    "text": "Your refund of $45.00 was issued today. It can take 5 to 7 business days to appear on your statement."
+  },
+  {
+    "id": "b-05",
+    "style": "terse one-liner",
+    "label": "customer",
+    "reporter": "Greta Novak",
+    "colleagues": ["Rita Okafor"],
+    "text": "Fixed on our side, please retry."
+  },
+  {
+    "id": "b-06",
+    "style": "long multi-paragraph",
+    "label": "customer",
+    "reporter": "Samuel Adeyemi",
+    "colleagues": ["Dev Patel", "Rita Okafor"],
+    "text": "Hi Samuel,\n\nThank you for the detailed report and for the screenshots; they made it much easier for us to find the cause. The sync job was stopping because one of your custom fields contained a character our importer did not accept.\n\nWe have updated the importer so that it skips the character and logs a warning instead of failing. The change is live as of this morning, and your last 300 records were re-processed automatically.\n\nWhat you can do now: open the project, go to Settings > Imports, and press \"Run again\". It should finish in a couple of minutes. If it stops again, reply here with the time you started it and we will look at the log together.\n\nBest regards,\nSupport"
+  },
+  {
+    "id": "b-07",
+    "style": "Spanish",
+    "label": "customer",
+    "reporter": "Carlos Mendoza",
+    "colleagues": ["Lucia Vega"],
+    "text": "Hola Carlos, hemos restablecido tu contraseña y te enviamos un enlace nuevo a tu correo. Por favor, inténtalo de nuevo y dinos si sigue sin funcionar."
+  },
+  {
+    "id": "b-08",
+    "style": "German",
+    "label": "customer",
+    "reporter": "Anna Keller",
+    "colleagues": ["Jonas Weber"],
+    "text": "Guten Tag Frau Keller, wir haben Ihr Konto wieder freigeschaltet. Bitte melden Sie sich erneut an und geben Sie uns kurz Bescheid, ob alles funktioniert."
+  },
+  {
+    "id": "b-09",
+    "style": "French",
+    "label": "customer",
+    "reporter": "Camille Roux",
+    "colleagues": ["Julien Marchand"],
+    "text": "Bonjour Madame Roux, le problème d'affichage est corrigé. Pourriez-vous vider le cache de votre navigateur et réessayer ? Merci de votre patience."
+  },
+  {
+    "id": "b-10",
+    "style": "Italian or Portuguese",
+    "label": "customer",
+    "reporter": "Giulia Ferrante",
+    "colleagues": ["Marco Bellini"],
+    "text": "Buongiorno Giulia, abbiamo riattivato la sua licenza fino al 31 gennaio. Se vede ancora l'avviso di scadenza, ci scriva pure qui."
+  },
+  {
+    "id": "b-11",
+    "style": "written by automation or an AI agent",
+    "label": "customer",
+    "reporter": "Peter Lang",
+    "authorKind": "automation",
+    "colleagues": ["Rita Okafor"],
+    "text": "Update on your request: it has been assigned to a specialist and you will hear from us within 24 hours. You can reply to this message to add details."
+  },
+  {
+    "id": "b-12",
+    "style": "resolved within 5 minutes",
+    "label": "customer",
+    "reporter": "Jonas Fischer",
+    "resolvedAfterMinutes": 2,
+    "colleagues": ["Dev Patel"],
+    "text": "The login link had expired, so I sent you a new one. You should be able to sign in now."
+  },
+  {
+    "id": "b-13",
+    "style": "customer note that also contains a line for the team",
+    "label": "customer",
+    "reporter": "Lena Hoffmann",
+    "colleagues": ["Dev Patel", "Rita Okafor"],
+    "text": "Hi Lena, your seats were increased from 10 to 15 and the next invoice will show the change. Anything else we can help with?\n\n(Team: please close this once she confirms.)"
+  },
+  {
+    "id": "b-14",
+    "style": "quote of the customer's words",
+    "label": "customer",
+    "reporter": "Nadia Rahman",
+    "colleagues": ["Dev Patel"],
+    "text": "You wrote that \"the dashboard stays blank after login\". We were able to reproduce this and a fix is rolling out today. Thanks for flagging it."
+  },
+  {
+    "id": "b-15",
+    "style": "internal references",
+    "label": "customer",
+    "reporter": "Sam Whitaker",
+    "colleagues": ["Rita Okafor"],
+    "text": "Hi Sam, your case is tracked as SUP-2210 on our side, so you can quote that number in any follow-up. Engineering has the details and I will keep you posted."
+  },
+  {
+    "id": "b-16",
+    "style": "no greeting",
+    "label": "customer",
+    "reporter": "Ibrahim Sesay",
+    "colleagues": ["Dev Patel"],
+    "text": "Could you send us a screenshot of the error and tell us which browser version you are using? That will help us find the cause quickly."
+  },
+  {
+    "id": "b-17",
+    "style": "terse one-liner",
+    "label": "customer",
+    "reporter": "Elsa Virtanen",
+    "colleagues": ["Rita Okafor"],
+    "text": "Thanks, got it. Looking into it now - update from us by end of day."
+  },
+  {
+    "id": "b-18",
+    "style": "greeting to a participant",
+    "label": "customer",
+    "reporter": "Victor Reyes",
+    "participants": ["Dana Whitfield"],
+    "colleagues": ["Dev Patel"],
+    "text": "Dana, as the account owner you might want to know: the shared mailbox was reconnected and incoming mail is flowing again. Victor's request is covered by this."
+  },
+  {
+    "id": "b-19",
+    "style": "Italian or Portuguese",
+    "label": "customer",
+    "reporter": "Beatriz Almeida",
+    "colleagues": ["Tiago Ramos"],
+    "text": "Olá Beatriz, já corrigimos o erro na exportação de relatórios. Pode tentar novamente e nos dizer se aparece alguma mensagem?"
+  },
+  {
+    "id": "b-20",
+    "style": "named greeting to reporter",
+    "label": "customer",
+    "reporter": "Ana Petrova",
+    "colleagues": ["Dev Patel", "Rita Okafor"],
+    "text": "Hey Ana! Good news, the plugin update went out this morning and your dashboards should load fast again. Tell us how it feels on your side :)"
+  },
+  {
+    "id": "b-21",
+    "style": "named greeting to a colleague",
+    "label": "colleague",
+    "reporter": "Maria Lindqvist",
+    "colleagues": ["Dev Patel", "Rita Okafor"],
+    "text": "Hi Dev, can you check the logs for tenant 4412 around 09:40 UTC? I suspect the key rotation job ran twice."
+  },
+  {
+    "id": "b-22",
+    "style": "generic greeting",
+    "label": "colleague",
+    "reporter": "Tom Berg",
+    "colleagues": ["Dev Patel", "Priya Nair"],
+    "text": "Hello team, heads up: this reporter is on the legacy plan, so please do not offer the loyalty discount. Thanks all!"
+  },
+  {
+    "id": "b-23",
+    "style": "no greeting",
+    "label": "colleague",
+    "reporter": "Hannah Ortiz",
+    "colleagues": ["Rita Okafor"],
+    "text": "Customer has tried the workaround twice and it did not stick. Looks like the cache is not the cause after all."
+  },
+  {
+    "id": "b-24",
+    "style": "terse one-liner",
+    "label": "colleague",
+    "reporter": "Oliver Shaw",
+    "colleagues": ["Dev Patel"],
+    "text": "Dup of SUP-1980."
+  },
+  {
+    "id": "b-25",
+    "style": "long multi-paragraph",
+    "label": "colleague",
+    "reporter": "Greta Novak",
+    "colleagues": ["Dev Patel", "Rita Okafor", "Marcus Ellery"],
+    "text": "Summary of where we are, since I am off tomorrow.\n\nThe customer reports that scheduled reports arrive empty on Mondays only. I checked three weeks of history: the job runs at 02:00, the query returns rows, but the attachment step sees a zero-byte file. Tuesday to Sunday it is fine.\n\nMy theory is a timezone edge case in the weekly partition. I have not confirmed it. The staging data does not reproduce it, and I did not want to touch production without a second pair of eyes.\n\nNext steps: Rita to compare partition names for the last four Mondays, Dev to look at the attachment worker. Marcus knows the original design if we get stuck. Nothing has been promised to the customer except an update on Wednesday."
+  },
+  {
+    "id": "b-26",
+    "style": "Spanish",
+    "label": "colleague",
+    "reporter": "Carlos Mendoza",
+    "colleagues": ["Lucia Vega", "Dev Patel"],
+    "text": "Equipo, el cliente insiste en que el error aparece solo con Safari. Lucia, ¿puedes probarlo en tu máquina antes de responderle?"
+  },
+  {
+    "id": "b-27",
+    "style": "German",
+    "label": "colleague",
+    "reporter": "Anna Keller",
+    "colleagues": ["Jonas Weber"],
+    "text": "Kurze Info an alle: Die Kundin hat bereits zweimal den Support angerufen. Bitte nicht wieder nach den Logs fragen, die haben wir schon."
+  },
+  {
+    "id": "b-28",
+    "style": "French",
+    "label": "colleague",
+    "reporter": "Camille Roux",
+    "colleagues": ["Julien Marchand"],
+    "text": "Julien, tu peux regarder si le certificat a expiré côté SSO ? Je n'ai pas l'accès. Merci d'avance !"
+  },
+  {
+    "id": "b-29",
+    "style": "Italian or Portuguese",
+    "label": "colleague",
+    "reporter": "Giulia Ferrante",
+    "colleagues": ["Marco Bellini"],
+    "text": "Marco, il cliente ha già la licenza estesa, quindi non serve rispondere con il listino. Chiudo io dopo la verifica."
+  },
+  {
+    "id": "b-30",
+    "style": "written by automation or an AI agent",
+    "label": "colleague",
+    "reporter": "Peter Lang",
+    "authorKind": "automation",
+    "colleagues": ["Rita Okafor"],
+    "text": "Auto-triage: priority raised to High, routed to the Tier 2 queue. SLA breach in 2h."
+  },
+  {
+    "id": "b-31",
+    "style": "resolved within 5 minutes",
+    "label": "colleague",
+    "reporter": "Jonas Fischer",
+    "resolvedAfterMinutes": 3,
+    "colleagues": ["Dev Patel"],
+    "text": "Customer found the setting himself and closed it. Nothing to do, just noting for the stats."
+  },
+  {
+    "id": "b-32",
+    "style": "colleague note that uses you",
+    "label": "colleague",
+    "reporter": "Lena Hoffmann",
+    "colleagues": ["Dev Patel", "Rita Okafor"],
+    "text": "Can you take a look at the webhook retries? I think you changed the timeout last week, and the customer's calls fail right at 30 seconds."
+  },
+  {
+    "id": "b-33",
+    "style": "quote of the customer's words",
+    "label": "colleague",
+    "reporter": "Nadia Rahman",
+    "colleagues": ["Dev Patel"],
+    "text": "She wrote: \"this is the third time I am reporting this and nobody seems to care.\" Tone is tense, so let us prioritize and have a senior person reply."
+  },
+  {
+    "id": "b-34",
+    "style": "draft for review",
+    "label": "colleague",
+    "reporter": "Sam Whitaker",
+    "colleagues": ["Rita Okafor", "Dev Patel"],
+    "text": "Draft reply, please check:\n\nHi Sam, we found the cause. A scheduled job locked the table while your import was running. We have moved the job to the night window and your import can be re-run safely.\n\nIs the tone OK? I am not sure about the last sentence."
+  },
+  {
+    "id": "b-35",
+    "style": "internal references",
+    "label": "colleague",
+    "reporter": "Ibrahim Sesay",
+    "colleagues": ["Rita Okafor", "Dev Patel"],
+    "text": "Escalated to on-call, see https://example.atlassian.net/browse/OPS-77. Ping Rita if there is no reply by 14:00. Related: SUP-2031, runbook at https://example.com/runbooks/db-failover."
+  },
+  {
+    "id": "b-36",
+    "style": "colleague note that greets a colleague by name",
+    "label": "colleague",
+    "reporter": "Carlos Mendoza",
+    "colleagues": ["Carlos Silva", "Rita Okafor"],
+    "text": "Hi Carlos, I will take this one. You can skip it in the morning review."
+  },
+  {
+    "id": "b-37",
+    "style": "colleague note that uses you",
+    "label": "colleague",
+    "reporter": "Elsa Virtanen",
+    "colleagues": ["Rita Okafor"],
+    "text": "Thanks Rita, great catch! You are right, the invoice currency was wrong. Could you also fix the two other accounts you mentioned?"
+  },
+  {
+    "id": "b-38",
+    "style": "colleague note that greets a colleague by name",
+    "label": "colleague",
+    "reporter": "Victor Reyes",
+    "colleagues": ["Dana Whitfield", "Dev Patel"],
+    "text": "Dana - you were on this yesterday, right? Before I answer him, did we already confirm the mailbox was reconnected?"
+  },
+  {
+    "id": "b-39",
+    "style": "written by automation or an AI agent",
+    "label": "colleague",
+    "reporter": "Beatriz Almeida",
+    "authorKind": "app",
+    "colleagues": ["Tiago Ramos"],
+    "text": "AI summary: the customer reports a login loop after the SSO change. Likely related to certificate rotation. Suggested next step: check the identity provider metadata and compare the entity ID."
+  },
+  {
+    "id": "b-40",
+    "style": "terse one-liner",
+    "label": "colleague",
+    "reporter": "Ana Petrova",
+    "colleagues": ["Dev Patel", "Rita Okafor"],
+    "text": "Handing over to the night shift - you can pick it up from step 3 :)"
+  }
+]
