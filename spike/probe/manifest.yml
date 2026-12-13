@@ -1,0 +1,16 @@
+app:
+  id: ari:cloud:ecosystem::app/9804114d-8fbf-46cc-af17-ecea59f58b28
+  runtime:
+    name: nodejs24.x
+permissions:
+  scopes:
+    - read:jira-work
+modules:
+  trigger:
+    - key: probe-commented
+      function: probe-fn
+      events:
+        - avi:jira:commented:issue
+  function:
+    - key: probe-fn
+      handler: index.onCommented

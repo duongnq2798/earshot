@@ -1,0 +1,115 @@
+=== 2026-12-13T00:59:53Z | exit 0
+$ forge whoami
+Warning: Your version of Forge CLI is out of date. We recommend you update to the latest version to get the latest features and bug fixes.
+Run npm install -g @forge/cli@latest to update from version 15.1.0 to 16.1.0.
+
+Logged in as <name> (<email>)
+Account ID: <account-id>
+
+=== 2026-12-13T01:00:08Z | exit 1
+$ forge register earshot
+Warning: Your version of Forge CLI is out of date. We recommend you update to the latest version to get the latest features and bug fixes.
+Run npm install -g @forge/cli@latest to update from version 15.1.0 to 16.1.0.
+
+
+Press Ctrl+C to cancel.
+
+You are about to assign your app to a Developer Space. Once you assign your app to the selected Developer Space, all usage and billing for the app will be managed through this space.
+
+Please select the Developer Space you want to assign your app to. To learn more about your Developer Space, go to: https://developer.atlassian.com/platform/forge/developer-space/developer-spaces-introduction
+
+
+Error: Failed to fetch or select Developer Space: Prompts can not be meaningfully rendered in non-TTY environments
+
+Rerunning the command with --verbose may give more details.
+
+=== 2026-12-13T01:07:09Z
+# forge register (run outside proof.sh so the developer space ID is not printed)
+$ forge register earshot --developer-space-id <Vestiarion space> --accept-terms
+Warning: Your version of Forge CLI is out of date. We recommend you update to the latest version to get the latest features and bug fixes.
+Run npm install -g @forge/cli@latest to update from version 15.1.0 to 16.1.0.
+
+
+Press Ctrl+C to cancel.
+
+✔ You are assigning your app to this Developer Space: Vestiarion.
+
+Registering the app to you.
+
+✔ Terms accepted. Continuing with app registration...
+
+Registering app...
+
+ℹ Registering app
+ℹ Creating environments
+
+✔ Registered earshot
+
+Your app is ready to work on, deploy, and install. We created 3 environments you can deploy to: production, staging, development.
+
+Use forge deploy to deploy your app to an environment.
+exit 0
+
+=== 2026-12-13T01:08:42Z | exit 0
+$ forge deploy -e development --non-interactive
+Warning: Your version of Forge CLI is out of date. We recommend you update to the latest version to get the latest features and bug fixes.
+Run npm install -g @forge/cli@latest to update from version 15.1.0 to 16.1.0.
+
+Deploying your app to the development environment.
+Press Ctrl+C to cancel.
+
+Running forge lint...
+No issues found.
+
+Deploying earshot to development...
+
+ℹ Packaging app files
+ℹ Uploading app
+ℹ Validating manifest
+ℹ Deploying to environment
+
+✔ Deployed
+
+Deployed earshot to the development environment.
+
+We've detected new scopes or egress URLs in your app.
+Run forge install --upgrade and restart your tunnel to put them into effect.
+
+ℹ The version of your app [2.0.0] that was just deployed to [development] is eligible for the Runs on Atlassian program.
+
+To know more about Runs on Atlassian, go to https://go.atlassian.com/runs-on-atlassian.
+
+=== 2026-12-13T01:09:47Z | exit 0
+$ forge install --site <demo-site> --product jira -e development --non-interactive
+Warning: Your version of Forge CLI is out of date. We recommend you update to the latest version to get the latest features and bug fixes.
+Run npm install -g @forge/cli@latest to update from version 15.1.0 to 16.1.0.
+
+
+Installing your app onto an Atlassian site.
+Press Ctrl+C to cancel.
+
+Your app will be installed with the following scopes:
+- read:jira-work
+
+WARNING: You are about to install a development app to a production site. If you do not intend to test your app, we strongly recommend that you deploy your app to production and install the production version instead.
+Installing your app in Jira on to development...
+✔ Install in Jira complete!
+
+Your app in the development environment is now installed in Jira on <demo-site>. You can install the app into other Atlassian apps by running the forge install command again.
+
+=== 2026-12-13T01:13:49Z
+# the two probe comments and their wall-clock times
+Comments posted on HR-67 as an agent via POST /rest/servicedeskapi/request/HR-67/comment:
+  internal note "Probe internal note": id 87313, sent 2026-12-13T01:13:11.961Z, reply public=false
+  public reply "Probe public reply":   id 87314, sent 2026-12-13T01:13:43.001Z, reply public=true
+
+=== 2026-12-13T01:14:40Z | exit 0
+$ forge logs -e development --since 15m
+Warning: Your version of Forge CLI is out of date. We recommend you update to the latest version to get the latest features and bug fixes.
+Run npm install -g @forge/cli@latest to update from version 15.1.0 to 16.1.0.
+
+INFO    2026-12-13T01:13:14.872Z cbf2c52d-e8e9-430b-88f9-73b52d94e9ea probe:event {"eventKeys":["issue","customFields","associatedUsers","skippedCustomFieldIds","atlassianId","comment","customFieldsStatus","jiraEventTypeName","eventType","selfGenerated","permissions","timestamp","context"],"commentKeys":["id","author","body","updateAuthor","created","updated","jsdPublic"],"jsdPublic":false,"hasProperties":false,"latencyMs":2015}
+INFO    2026-12-13T01:13:15.410Z cbf2c52d-e8e9-430b-88f9-73b52d94e9ea probe:rest {"status":200,"jsdPublic":false,"propertyKeys":["sd.public.comment"]}
+INFO    2026-12-13T01:13:44.671Z 352c39b6-3fb3-41aa-9dcd-be44209238d3 probe:event {"eventKeys":["issue","customFields","associatedUsers","skippedCustomFieldIds","atlassianId","comment","customFieldsStatus","jiraEventTypeName","eventType","selfGenerated","permissions","timestamp","context"],"commentKeys":["id","author","body","updateAuthor","created","updated","jsdPublic"],"jsdPublic":true,"hasProperties":false,"latencyMs":971}
+INFO    2026-12-13T01:13:45.044Z 352c39b6-3fb3-41aa-9dcd-be44209238d3 probe:rest {"status":200,"jsdPublic":true,"propertyKeys":["sd.allow.public.comment"]}
+

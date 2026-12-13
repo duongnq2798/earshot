@@ -1,0 +1,8 @@
+{
+  "name": "earshot-probe",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@forge/api": "8.5.0"
+  }
+}

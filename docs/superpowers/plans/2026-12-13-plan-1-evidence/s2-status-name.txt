@@ -1,0 +1,16 @@
+=== 2026-12-13T01:12:46Z
+# Jira status vs service desk status for one request whose status has a different customer-facing name
+Request HR-67 (sample HR project, request type 39), in Jira status "In Progress". Before this check the request type showed every status to customers under its Jira name; the customer-facing name of "In Progress" was changed to "Being worked on" and saved, then three read-only GETs were run as an agent:
+
+GET /rest/api/3/issue/HR-67?fields=status
+  fields.status.name = "In Progress" (category indeterminate)
+
+GET /rest/servicedeskapi/request/HR-67/status   (size 2, newest first)
+  values[0] = { status: "Being worked on", statusDate.iso8601: "2025-04-19T16:03:05-0400" }
+  values[1] = { status: "Implementing",    statusDate.iso8601: "2025-04-19T16:02:51-0400" }
+
+GET /rest/servicedeskapi/request/HR-67?expand=status
+  currentStatus = { status: "Being worked on", statusCategory: "INDETERMINATE", statusDate.iso8601: "2025-04-19T16:03:05-0400" }
+
+ANSWER (question 1): YES. servicedeskapi returns the customer-facing name, and it applies the current mapping to past history entries too (the April 2025 entry now reads "Being worked on", a name set on 13 Dec 2026). The status history list is newest first. The customer-facing name was set back to "In Progress" after this check.
+
