@@ -34,6 +34,13 @@ export {
   scoreNote,
 } from './rules.js';
 export {
+  detectSilent,
+  SILENT_DEFAULTS,
+  type SilentResult,
+  type SilentSettings,
+  workingDaysBetween,
+} from './silent.js';
+export {
   buildCustomerTimeline,
   type CustomerTimeline,
   type RawEvent,
