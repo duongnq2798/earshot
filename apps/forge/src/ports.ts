@@ -140,7 +140,7 @@ export interface NewDemoRequest {
   participants: string[];
 }
 
-/** Jira and JSM writes for Set up the demo and Remove demo data, all as the admin (spec §13). */
+/** Jira and JSM writes for Set up the demo and Remove demo data: administration as the app, request writes as the admin. */
 export interface DemoPort {
   projectExists(key: string): Promise<boolean>;
   createProject(input: {

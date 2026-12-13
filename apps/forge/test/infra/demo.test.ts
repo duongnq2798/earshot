@@ -21,6 +21,65 @@ function demoWith(handler: Handler) {
 const reply = (status: number, body: unknown = null): Reply => ({ status, body });
 
 describe('ForgeDemo', () => {
+  it('sets up the project, customers and organizations as the app, and writes to requests as the admin', async () => {
+    // Live (p3 decisions row 11): a user token never carries manage:jira-project,
+    // manage:servicedesk-customer or read:jira-user, even after consent; asUser() on
+    // /rest/api/3/project/{key} answers NEEDS_AUTHENTICATION_ERR while issue calls work.
+    const { calls, demo } = demoWith((path, init) => {
+      if (path.startsWith('/rest/servicedeskapi/servicedesk?')) {
+        return reply(200, { values: [{ id: '7', projectKey: 'FERN' }] });
+      }
+      if (path.includes('/requesttype'))
+        return reply(200, { values: [{ id: '21', name: 'Get IT help' }] });
+      if (path === '/rest/api/3/field') return reply(200, []);
+      if (path.endsWith('/transitions?expand=transitions.fields')) {
+        return reply(200, {
+          transitions: [
+            {
+              id: '761',
+              name: 'Resolve this issue',
+              to: { statusCategory: { key: 'done' } },
+              fields: {},
+            },
+          ],
+        });
+      }
+      if (path === '/rest/servicedeskapi/request')
+        return reply(201, { issueKey: 'FERN-1', issueId: '10001' });
+      if (path === '/rest/servicedeskapi/customer') return reply(201, { accountId: 'acc-c' });
+      if (path === '/rest/servicedeskapi/organization' && init.method === 'POST')
+        return reply(201, { id: 36 });
+      if (init.method === 'DELETE') return reply(204);
+      return reply(path.startsWith('/rest/api/3/project/') ? 404 : 204);
+    });
+    await demo.projectExists('FERN');
+    await demo.desk('FERN').catch(() => undefined);
+    await demo.organization('Kestrel Logistics');
+    await demo.shareOrganization('7', '36');
+    await demo.customer('dana.whitfield@example.com', 'Dana Whitfield');
+    await demo.addCustomers('7', ['acc-c']);
+    await demo.addToOrganization('36', ['acc-c']);
+    await demo.deleteOrganization('36');
+    await demo.deleteProject('FERN');
+    const setup = calls.splice(0);
+    expect(setup.length).toBeGreaterThan(8);
+    expect(setup.filter((c) => c.identity !== 'app')).toEqual([]);
+
+    await demo.raise({
+      serviceDeskId: '7',
+      requestTypeId: '21',
+      onBehalfOf: 'acc-c',
+      summary: 's',
+      description: 'd',
+      participants: [],
+    });
+    await demo.share('FERN-1', 'customfield_10002', '36');
+    await demo.mark('FERN-1', { shiftDays: 3, before: '2026-12-13T00:00:00.000Z' });
+    await demo.comment('FERN-1', 'Fixed.', 'public');
+    await demo.resolve('FERN-1');
+    expect(calls.filter((c) => c.identity !== 'user')).toEqual([]);
+  });
+
   it('creates the service project from the template, the admin as lead', async () => {
     const { calls, demo } = demoWith(() => reply(201, { id: 10100, key: 'FERN' }));
     await demo.createProject({
@@ -31,7 +90,7 @@ describe('ForgeDemo', () => {
     });
     expect(calls).toEqual([
       {
-        identity: 'user',
+        identity: 'app',
         path: '/rest/api/3/project',
         method: 'POST',
         body: {

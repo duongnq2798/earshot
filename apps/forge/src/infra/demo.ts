@@ -58,12 +58,21 @@ const wantsResolution = (body: unknown) =>
 export class ForgeDemo implements DemoPort {
   constructor(private readonly jiraAs: JiraAs) {}
 
+  /** Writes a person makes on a request (raise, share, mark, reply, note, resolve): as the admin. */
   private get user(): JiraClient {
     return this.jiraAs('user');
   }
 
+  /**
+   * Project, customer and organization administration: as the app. A user token never carries
+   * manage:jira-project, manage:servicedesk-customer or read:jira-user (p3 decisions row 11).
+   */
+  private get app(): JiraClient {
+    return this.jiraAs('app');
+  }
+
   async projectExists(key: string): Promise<boolean> {
-    const reply = await this.user.request(route`/rest/api/3/project/${key}`);
+    const reply = await this.app.request(route`/rest/api/3/project/${key}`);
     if (reply.status === 404) return false;
     check(reply, 'project read');
     return true;
@@ -76,7 +85,7 @@ export class ForgeDemo implements DemoPort {
     leadAccountId: string;
   }): Promise<void> {
     check(
-      await this.user.request(route`/rest/api/3/project`, {
+      await this.app.request(route`/rest/api/3/project`, {
         method: 'POST',
         body: {
           key: input.key,
@@ -94,7 +103,7 @@ export class ForgeDemo implements DemoPort {
     const desks = list(
       obj(
         check(
-          await this.user.request(route`/rest/servicedeskapi/servicedesk?limit=100`),
+          await this.app.request(route`/rest/servicedeskapi/servicedesk?limit=100`),
           'service desk list',
         ),
       ).values,
@@ -105,7 +114,7 @@ export class ForgeDemo implements DemoPort {
     const types = list(
       obj(
         check(
-          await this.user.request(
+          await this.app.request(
             route`/rest/servicedeskapi/servicedesk/${serviceDeskId}/requesttype?limit=50`,
           ),
           'request type list',
@@ -114,14 +123,14 @@ export class ForgeDemo implements DemoPort {
     ).map((t) => ({ id: String(t.id), name: String(t.name ?? '') }));
     const requestTypeId = pickRequestType(types);
     if (!requestTypeId) throw new Error(`${projectKey} has no request type.`);
-    const fields = check(await this.user.request(route`/rest/api/3/field`), 'field list');
+    const fields = check(await this.app.request(route`/rest/api/3/field`), 'field list');
     return { serviceDeskId, requestTypeId, organizationsField: organizationsFieldOf(fields) };
   }
 
   async organization(name: string): Promise<string> {
     const body = obj(
       check(
-        await this.user.request(route`/rest/servicedeskapi/organization`, {
+        await this.app.request(route`/rest/servicedeskapi/organization`, {
           method: 'POST',
           body: { name },
         }),
@@ -133,7 +142,7 @@ export class ForgeDemo implements DemoPort {
 
   async shareOrganization(serviceDeskId: string, organizationId: string): Promise<void> {
     check(
-      await this.user.request(
+      await this.app.request(
         route`/rest/servicedeskapi/servicedesk/${serviceDeskId}/organization`,
         {
           method: 'POST',
@@ -145,7 +154,7 @@ export class ForgeDemo implements DemoPort {
   }
 
   async customer(email: string, displayName: string): Promise<string> {
-    const created = await this.user.request(route`/rest/servicedeskapi/customer`, {
+    const created = await this.app.request(route`/rest/servicedeskapi/customer`, {
       method: 'POST',
       body: { email, displayName },
     });
@@ -158,7 +167,7 @@ export class ForgeDemo implements DemoPort {
     // email. A tagged example.com address gives a fresh fictional customer instead.
     const [local, domain] = email.split('@');
     for (let tag = 2; tag <= DEMO_EMAIL_TAGS; tag += 1) {
-      const retry = await this.user.request(route`/rest/servicedeskapi/customer`, {
+      const retry = await this.app.request(route`/rest/servicedeskapi/customer`, {
         method: 'POST',
         body: { email: `${local}+${tag}@${domain}`, displayName },
       });
@@ -172,7 +181,7 @@ export class ForgeDemo implements DemoPort {
 
   async addCustomers(serviceDeskId: string, accountIds: string[]): Promise<void> {
     check(
-      await this.user.request(route`/rest/servicedeskapi/servicedesk/${serviceDeskId}/customer`, {
+      await this.app.request(route`/rest/servicedeskapi/servicedesk/${serviceDeskId}/customer`, {
         method: 'POST',
         body: { accountIds },
       }),
@@ -182,7 +191,7 @@ export class ForgeDemo implements DemoPort {
 
   async addToOrganization(organizationId: string, accountIds: string[]): Promise<void> {
     check(
-      await this.user.request(route`/rest/servicedeskapi/organization/${organizationId}/user`, {
+      await this.app.request(route`/rest/servicedeskapi/organization/${organizationId}/user`, {
         method: 'POST',
         body: { accountIds },
       }),
@@ -286,14 +295,14 @@ export class ForgeDemo implements DemoPort {
   }
 
   async deleteProject(key: string): Promise<void> {
-    const reply = await this.user.request(route`/rest/api/3/project/${key}?enableUndo=true`, {
+    const reply = await this.app.request(route`/rest/api/3/project/${key}?enableUndo=true`, {
       method: 'DELETE',
     });
     if (reply.status !== 404) check(reply, 'project delete');
   }
 
   async deleteOrganization(id: string): Promise<void> {
-    const reply = await this.user.request(route`/rest/servicedeskapi/organization/${id}`, {
+    const reply = await this.app.request(route`/rest/servicedeskapi/organization/${id}`, {
       method: 'DELETE',
     });
     if (reply.status !== 404) check(reply, 'organization delete');
