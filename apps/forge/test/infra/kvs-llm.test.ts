@@ -16,6 +16,9 @@ const memory = (): KeyValue & { data: Map<string, unknown> } => {
     set: async (key, value) => {
       data.set(key, value);
     },
+    delete: async (key) => {
+      data.delete(key);
+    },
   };
 };
 
@@ -31,6 +34,33 @@ describe('KvsSettings', () => {
     expect(store.data.has('settings:project:HR')).toBe(true);
     expect(await settings.project('HR')).toEqual(custom);
     expect(await settings.project('IT')).toEqual(DEFAULT_PROJECT_SETTINGS);
+  });
+
+  it('keeps the demo record and the demo customers under their own keys', async () => {
+    const store = memory();
+    const settings = new KvsSettings(store);
+    const state = {
+      projectKey: 'FERN',
+      desk: null,
+      organizations: { 'Kestrel Logistics': '101' },
+      people: false,
+      requests: {},
+      startedAt: '2026-12-13T00:00:00.000Z',
+      finishedAt: null,
+    };
+    await settings.saveDemo(state);
+    await settings.saveDemoCustomers({ 'dana.whitfield@example.com': 'acc-dana' });
+    expect(await settings.demo()).toEqual(state);
+    await settings.saveDemo(null);
+    expect(store.data.has('demo:state')).toBe(false);
+    expect(await settings.demo()).toBeNull();
+    expect(await settings.demoCustomers()).toEqual({ 'dana.whitfield@example.com': 'acc-dana' });
+  });
+
+  it('reads a broken demo record as no demo, so setup can start again', async () => {
+    const store = memory();
+    store.data.set('demo:state', { projectKey: 'FERN' });
+    expect(await new KvsSettings(store).demo()).toBeNull();
   });
 
   it('reads a corrupted stored value as the defaults', async () => {

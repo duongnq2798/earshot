@@ -35,6 +35,8 @@ export class FakeDemo implements DemoPort {
 
   private call(name: keyof DemoPort) {
     this.calls.push(name);
+    // Every Jira call takes a moment.
+    this.world.clock.now = new Date(Date.parse(this.world.clock.now) + 1000).toISOString();
     if (this.failNext === name) {
       this.failNext = null;
       throw new Error(`${name} failed`);

@@ -1,0 +1,64 @@
+import { z } from 'zod';
+
+/** Progress of one demo request, so a step pressed again never creates anything twice. */
+export interface DemoRequestState {
+  issueKey: string;
+  issueId: string;
+  shared: boolean;
+  /** Comments posted so far, in the order the dataset lists them. */
+  comments: number;
+  resolved: boolean;
+  done: boolean;
+}
+
+/** What Set up the demo has created on this site (KVS). */
+export interface DemoState {
+  projectKey: string;
+  desk: { serviceDeskId: string; requestTypeId: string; organizationsField: string | null } | null;
+  /** Organization name to ID. */
+  organizations: Record<string, string>;
+  /** Customers added to the desk and their organizations. */
+  people: boolean;
+  /** Dataset seed to request. */
+  requests: Record<string, DemoRequestState>;
+  startedAt: string;
+  finishedAt: string | null;
+}
+
+const DemoStateSchema = z.object({
+  projectKey: z.string(),
+  desk: z
+    .object({
+      serviceDeskId: z.string(),
+      requestTypeId: z.string(),
+      organizationsField: z.string().nullable(),
+    })
+    .nullable(),
+  organizations: z.record(z.string(), z.string()),
+  people: z.boolean(),
+  requests: z.record(
+    z.string(),
+    z.object({
+      issueKey: z.string(),
+      issueId: z.string(),
+      shared: z.boolean(),
+      comments: z.number().int().min(0),
+      resolved: z.boolean(),
+      done: z.boolean(),
+    }),
+  ),
+  startedAt: z.string(),
+  finishedAt: z.string().nullable(),
+});
+
+/** A stored value that does not parse reads as no demo, so Set up the demo can start again. */
+export function readDemoState(value: unknown): DemoState | null {
+  const parsed = DemoStateSchema.safeParse(value);
+  return parsed.success ? parsed.data : null;
+}
+
+/** Demo customer email to account ID: kept after Remove demo data, because accounts stay. */
+export function readDemoCustomers(value: unknown): Record<string, string> {
+  const parsed = z.record(z.string(), z.string()).safeParse(value);
+  return parsed.success ? parsed.data : {};
+}

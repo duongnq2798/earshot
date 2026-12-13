@@ -113,6 +113,15 @@ describe('SqlFindingStore', () => {
     expect(calls[0]?.params).toEqual(['resent', '2026-12-13T00:00:00.000Z', 'u:1', 'open']);
   });
 
+  it('deletes the findings of one project with the key bound as a parameter', async () => {
+    const { calls, runner, ready } = recorder();
+    expect(await new SqlFindingStore(runner, ready).deleteProject('FERN')).toBe(3);
+    expect(calls[0]).toEqual({
+      statement: 'DELETE FROM finding WHERE project_key = ?',
+      params: ['FERN'],
+    });
+  });
+
   it('queries open findings of a project with the window bound as a parameter', async () => {
     const { calls, runner, ready } = recorder([[]]);
     await new SqlFindingStore(runner, ready).openInProject('HR', '2026-11-10T00:00:00.000Z');

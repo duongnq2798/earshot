@@ -1,4 +1,5 @@
 import type { LlmAnswer, LlmRequest } from '@earshot/engine';
+import type { DemoState } from '../src/domain/demo-state';
 import type { EarshotProperty, FindingRow } from '../src/domain/finding';
 import { mapSnapshot, type RawRequest, type RequestSnapshot } from '../src/domain/jsm-map';
 import {
@@ -65,6 +66,16 @@ export class MemoryFindings implements FindingStore {
     }
     return n;
   }
+  async deleteProject(projectKey: string) {
+    let n = 0;
+    for (const [id, row] of this.rows) {
+      if (row.projectKey === projectKey) {
+        this.rows.delete(id);
+        n += 1;
+      }
+    }
+    return n;
+  }
 }
 
 export interface Fakes {
@@ -75,7 +86,13 @@ export interface Fakes {
   hidden: Set<string>;
   cache: Map<string, LlmAnswer | null>;
   usage: Map<string, number>;
-  settings: { project: Map<string, ProjectSettings>; global: GlobalSettings; health: Health };
+  settings: {
+    project: Map<string, ProjectSettings>;
+    global: GlobalSettings;
+    health: Health;
+    demo: DemoState | null;
+    demoCustomers: Record<string, string>;
+  };
   llmCalls: LlmRequest[];
   llmReply: { value: string | Error };
   queued: ConfirmJob[];
@@ -100,6 +117,8 @@ export function makeFakes(): Fakes {
       project: new Map(),
       global: { ...DEFAULT_GLOBAL_SETTINGS },
       health: DEFAULT_HEALTH,
+      demo: null,
+      demoCustomers: {},
     },
     llmCalls: [],
     llmReply: { value: '{"verdict":"customer","quote":"your laptop"}' },
@@ -145,6 +164,15 @@ export function makeFakes(): Fakes {
       health: async () => f.settings.health,
       saveHealth: async (value) => {
         f.settings.health = value;
+      },
+      // Copies, like a store: a service must save to change what is kept.
+      demo: async () => structuredClone(f.settings.demo),
+      saveDemo: async (value) => {
+        f.settings.demo = structuredClone(value);
+      },
+      demoCustomers: async () => ({ ...f.settings.demoCustomers }),
+      saveDemoCustomers: async (value) => {
+        f.settings.demoCustomers = { ...value };
       },
     },
     llm: {

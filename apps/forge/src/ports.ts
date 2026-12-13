@@ -1,6 +1,7 @@
 import type { LlmAnswer, LlmRequest } from '@earshot/engine';
 import type { DemoCommentKind } from './domain/demo-data';
 import type { DemoMark } from './domain/demo-shift';
+import type { DemoState } from './domain/demo-state';
 import type { EarshotProperty, FindingRow, FindingStatus } from './domain/finding';
 import type { RequestSnapshot } from './domain/jsm-map';
 import type { GlobalSettings, Health, ProjectSettings } from './domain/settings';
@@ -29,6 +30,8 @@ export interface FindingStore {
   /** Moves a row from one status to another only if it still has `from`; true when it moved. */
   claim(id: string, from: FindingStatus, to: FindingStatus, nowIso: string): Promise<boolean>;
   deleteOlderThan(iso: string): Promise<number>;
+  /** Deletes every finding of a project (Remove demo data); returns how many. */
+  deleteProject(projectKey: string): Promise<number>;
 }
 
 export interface CachePort {
@@ -49,6 +52,11 @@ export interface SettingsPort {
   saveGlobal(settings: GlobalSettings): Promise<void>;
   health(): Promise<Health>;
   saveHealth(health: Health): Promise<void>;
+  demo(): Promise<DemoState | null>;
+  /** null removes the record. */
+  saveDemo(state: DemoState | null): Promise<void>;
+  demoCustomers(): Promise<Record<string, string>>;
+  saveDemoCustomers(customers: Record<string, string>): Promise<void>;
 }
 
 export interface LlmPort {
