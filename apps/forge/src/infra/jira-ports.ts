@@ -25,7 +25,7 @@ import type {
 import { errorName } from '../services/errors';
 import { type JiraAs, type JiraClient, JiraError, ok } from './jira';
 
-/** Long requests are read in pages; past this many pages the oldest part is left out. */
+/** Long requests are read in pages, oldest first; past this many pages the newest part is left out. */
 const MAX_PAGES = 5;
 
 async function pages<T>(
@@ -201,5 +201,14 @@ export class ForgeProjects implements ProjectsPort {
     return values.flatMap((v) =>
       v.projectKey ? [{ key: v.projectKey, name: v.projectName ?? v.projectKey }] : [],
     );
+  }
+
+  async isAdmin(): Promise<boolean> {
+    const reply = await this.jiraAs('user').request(
+      route`/rest/api/3/mypermissions?permissions=ADMINISTER`,
+    );
+    if (!ok(reply)) return false;
+    const body = reply.body as { permissions?: { ADMINISTER?: { havePermission?: boolean } } };
+    return body?.permissions?.ADMINISTER?.havePermission === true;
   }
 }

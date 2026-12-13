@@ -30,6 +30,12 @@ export class MemoryFindings implements FindingStore {
   async forIssue(issueKey: string) {
     return [...this.rows.values()].filter((r) => r.issueKey === issueKey);
   }
+  async claim(id: string, from: FindingRow['status'], to: FindingRow['status'], nowIso: string) {
+    const row = this.rows.get(id);
+    if (!row || row.status !== from) return false;
+    this.rows.set(id, { ...row, status: to, updatedAt: nowIso });
+    return true;
+  }
   async openInProject(projectKey: string, sinceIso: string) {
     return [...this.rows.values()].filter(
       (r) =>
@@ -199,6 +205,7 @@ export function makeFakes(): Fakes {
     },
     projects: {
       serviceProjects: async () => [{ key: 'HR', name: 'Human Resources' }],
+      isAdmin: async () => true,
     },
   };
   // The same object the closures above read, so a test can reassign any field.

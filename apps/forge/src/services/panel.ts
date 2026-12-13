@@ -64,22 +64,20 @@ const view = (row: FindingRow): FindingView => ({
   createdAt: row.createdAt,
 });
 
-/** Jira is the source of truth: catch up on anything a late or missed trigger left behind. */
+/**
+ * Jira is the source of truth: catch up on anything a late or missed trigger left behind. The
+ * snapshot is the viewer's, so a comment missing from it may only be hidden from them: deletions
+ * are left to the comment-deleted trigger.
+ */
 async function reconcile(snapshot: RequestSnapshot, deps: Deps): Promise<void> {
   const since = Date.parse(deps.clock.now()) - RECONCILE_DAYS * DAY_MS;
   const rows = new Map((await deps.findings.forIssue(snapshot.issueKey)).map((r) => [r.id, r]));
-  const commentIds = new Set(snapshot.comments.map((c) => c.id));
   for (const note of snapshot.comments) {
     const row = rows.get(unseenId(note.id));
     const fresh =
       !row && !note.isPublic && note.actor.side === 'support' && Date.parse(note.created) >= since;
     if (fresh || (row?.status === 'open' && note.isPublic)) {
       await assessNote(snapshot, note.id, deps, 'skip');
-    }
-  }
-  for (const row of rows.values()) {
-    if (row.kind === 'unseen_reply' && row.status === 'open' && row.commentId) {
-      if (!commentIds.has(row.commentId)) await assessNote(snapshot, row.commentId, deps, 'skip');
     }
   }
   await refreshSilent(snapshot, deps);
@@ -149,7 +147,19 @@ export async function repost(
   if (row.kind !== 'unseen_reply') throw new UserError(NOT_OPEN);
   if (row.status === 'resent') return { commentId: row.resentCommentId ?? '', already: true };
   if (row.status !== 'open') throw new UserError(NOT_OPEN);
-  const commentId = await deps.poster.postPublic(snapshot.issueKey, body);
+  // Claim the warning before posting, so two presses at the same moment post once.
+  if (!(await deps.findings.claim(row.id, 'open', 'resent', deps.clock.now()))) {
+    const now = await deps.findings.get(row.id);
+    if (now?.status === 'resent') return { commentId: now.resentCommentId ?? '', already: true };
+    throw new UserError(NOT_OPEN);
+  }
+  let commentId: string;
+  try {
+    commentId = await deps.poster.postPublic(snapshot.issueKey, body);
+  } catch (error) {
+    await deps.findings.save(row);
+    throw error;
+  }
   await saveAndSync(
     withStatus(
       row,

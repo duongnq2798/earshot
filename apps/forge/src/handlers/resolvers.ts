@@ -6,6 +6,7 @@ import {
   saveProjectSettings,
 } from '../services/admin';
 import { listBlindSpots } from '../services/blindspots';
+import { UserError } from '../services/errors';
 import { dismiss, getPanel, preview, repost } from '../services/panel';
 import { field, panelContext, queueContext } from './context';
 import { respond } from './respond';
@@ -62,12 +63,18 @@ export function queueCalls(makeDeps: () => Deps): Definitions {
   };
 }
 
+const ADMIN_ONLY = 'Only Jira admins can change Earshot settings.';
+
 export function adminCalls(makeDeps: () => Deps): Definitions {
   const call =
     <T>(what: string, run: (c: Call, d: Deps) => Promise<T>) =>
     (c: Call) => {
       const deps = makeDeps();
-      return respond(deps.log, what, () => run(c, deps));
+      return respond(deps.log, what, async () => {
+        // The admin page shows only to admins; the resolver checks again on every call.
+        if (!(await deps.projects.isAdmin())) throw new UserError(ADMIN_ONLY);
+        return run(c, deps);
+      });
     };
   return {
     getAdmin: call('admin read', (_c, d) => getAdmin(d)),

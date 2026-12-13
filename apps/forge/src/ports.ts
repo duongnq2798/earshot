@@ -1,5 +1,5 @@
 import type { LlmAnswer, LlmRequest } from '@earshot/engine';
-import type { EarshotProperty, FindingRow } from './domain/finding';
+import type { EarshotProperty, FindingRow, FindingStatus } from './domain/finding';
 import type { RequestSnapshot } from './domain/jsm-map';
 import type { GlobalSettings, Health, ProjectSettings } from './domain/settings';
 
@@ -24,6 +24,8 @@ export interface FindingStore {
   /** Comment IDs of notes Earshot saw being changed to public. */
   madePublicComments(issueKey: string): Promise<Set<string>>;
   save(row: FindingRow): Promise<void>;
+  /** Moves a row from one status to another only if it still has `from`; true when it moved. */
+  claim(id: string, from: FindingStatus, to: FindingStatus, nowIso: string): Promise<boolean>;
   deleteOlderThan(iso: string): Promise<number>;
 }
 
@@ -104,6 +106,8 @@ export interface ServiceProject {
 export interface ProjectsPort {
   /** Service projects the calling user can see. */
   serviceProjects(): Promise<ServiceProject[]>;
+  /** Whether the calling user is a Jira admin. */
+  isAdmin(): Promise<boolean>;
 }
 
 export interface Deps {

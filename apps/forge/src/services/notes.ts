@@ -78,6 +78,8 @@ export async function assessNote(
   if (!note) return clear(previous, 'deleted', snapshot, deps, 'not-found');
   if (note.isPublic) return clear(previous, 'made_public', snapshot, deps, 'public');
   if (note.actor.side === 'customer') return 'customer';
+  // The customer already has this reply: an edit to the internal note must not ask for a second one.
+  if (previous?.status === 'resent') return 'unchanged';
   const hash = contentHash(note.text);
   if (previous && previous.status !== 'open' && previous.contentHash === hash) return 'unchanged';
   const rule = scoreNote(noteInputFor(snapshot, note));

@@ -80,3 +80,17 @@ describe('admin resolver', () => {
     });
   });
 });
+
+describe('admin resolver access', () => {
+  it('refuses every admin call from a person who is not a Jira admin', async () => {
+    f.deps.projects.isAdmin = async () => false;
+    const calls = adminCalls(() => f.deps);
+    const reply = await calls.saveGlobalSettings?.({
+      payload: { settings: { llmEnabled: true, dailyCap: 5000 } },
+      context: { accountId: 'acc-agent' },
+    });
+    expect(reply).toEqual({ ok: false, error: 'Only Jira admins can change Earshot settings.' });
+    const read = await calls.getAdmin?.({ payload: {}, context: {} });
+    expect(read).toEqual({ ok: false, error: 'Only Jira admins can change Earshot settings.' });
+  });
+});

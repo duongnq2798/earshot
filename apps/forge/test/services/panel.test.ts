@@ -52,6 +52,14 @@ describe('getPanel', () => {
     if (state.kind !== 'ready') throw new Error('expected a ready panel');
     expect(state.unseen).toEqual([]);
   });
+
+  it('keeps a warning whose note the viewer cannot see in their copy of the request', async () => {
+    const raw = f.requests.get('HR-1');
+    if (raw) raw.comments = raw.comments.filter((c) => c.id !== '301');
+    const state = await getPanel(ctx, f.deps);
+    if (state.kind !== 'ready') throw new Error('expected a ready panel');
+    expect(f.findings.rows.get('u:301')?.status).toBe('open');
+  });
 });
 
 describe('preview', () => {
@@ -85,6 +93,23 @@ describe('repost', () => {
     const second = await repost(ctx, 'u:301', 'Hi Maria', f.deps);
     expect(second).toEqual({ commentId: first.commentId, already: true });
     expect(f.posted).toHaveLength(1);
+  });
+
+  it('posts once when two presses arrive at the same time', async () => {
+    const results = await Promise.all([
+      repost(ctx, 'u:301', 'Hi Maria', f.deps),
+      repost(ctx, 'u:301', 'Hi Maria', f.deps),
+    ]);
+    expect(f.posted).toHaveLength(1);
+    expect(results.filter((r) => r.already)).toHaveLength(1);
+  });
+
+  it('puts the warning back when posting fails, so the agent can try again', async () => {
+    f.deps.poster.postPublic = async () => {
+      throw new Error('Jira refused');
+    };
+    await expect(repost(ctx, 'u:301', 'Hi Maria', f.deps)).rejects.toThrow('Jira refused');
+    expect(f.findings.rows.get('u:301')?.status).toBe('open');
   });
 
   it('refuses an empty or oversized reply before posting anything', async () => {

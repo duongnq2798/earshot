@@ -103,6 +103,16 @@ describe('SqlFindingStore', () => {
     expect(calls[0]?.params).toHaveLength(20);
   });
 
+  it('claims a row only from the expected status, in one statement', async () => {
+    const { calls, runner, ready } = recorder();
+    const store = new SqlFindingStore(runner, ready);
+    expect(await store.claim('u:1', 'open', 'resent', '2026-12-13T00:00:00.000Z')).toBe(true);
+    expect(calls[0]?.statement).toBe(
+      'UPDATE finding SET status = ?, updated_at = ? WHERE id = ? AND status = ?',
+    );
+    expect(calls[0]?.params).toEqual(['resent', '2026-12-13T00:00:00.000Z', 'u:1', 'open']);
+  });
+
   it('queries open findings of a project with the window bound as a parameter', async () => {
     const { calls, runner, ready } = recorder([[]]);
     await new SqlFindingStore(runner, ready).openInProject('HR', '2026-11-10T00:00:00.000Z');

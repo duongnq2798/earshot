@@ -91,6 +91,27 @@ describe('onComment', () => {
     expect(await onComment({ issueKey: 'HR-1', commentId: '101' }, f.deps)).toBe('unchanged');
     expect(f.findings.rows.get('u:101')?.status).toBe('dismissed');
   });
+
+  it('keeps a resent warning closed when its note is edited afterwards', async () => {
+    const raw = addRequest(f, { comments: [comment('101', FINDING_TEXT)] });
+    await onComment({ issueKey: 'HR-1', commentId: '101' }, f.deps);
+    const row = f.findings.rows.get('u:101');
+    if (row) {
+      f.findings.rows.set('u:101', {
+        ...row,
+        status: 'resent',
+        resentCommentId: '900',
+        actedBy: 'acc-agent',
+      });
+    }
+    raw.comments[0] = comment('101', FINDING_TEXT.replace('password', 'PIN'));
+    await onComment({ issueKey: 'HR-1', commentId: '101' }, f.deps);
+    expect(f.findings.rows.get('u:101')).toMatchObject({
+      status: 'resent',
+      resentCommentId: '900',
+      actedBy: 'acc-agent',
+    });
+  });
 });
 
 describe('onCommentRemoved', () => {

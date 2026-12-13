@@ -193,6 +193,15 @@ export class SqlFindingStore implements FindingStore {
     );
   }
 
+  async claim(id: string, from: string, to: string, nowIso: string): Promise<boolean> {
+    await this.ready();
+    const moved = await this.sql.run(
+      'UPDATE finding SET status = ?, updated_at = ? WHERE id = ? AND status = ?',
+      [to, nowIso, id, from],
+    );
+    return moved > 0;
+  }
+
   async deleteOlderThan(iso: string): Promise<number> {
     await this.ready();
     return this.sql.run('DELETE FROM finding WHERE created_at < ?', [iso]);
