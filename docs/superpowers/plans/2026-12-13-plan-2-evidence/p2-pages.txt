@@ -15,3 +15,9 @@ Health:
 Language model calls today (2026-12-13): 2 of 200
 Earshot has not had to work on rules alone.
 
+=== 2026-12-13T03:07:33Z
+# Admin page and panel after the review fixes
+After the final-review fix pass (app 3.4.0 on development):
+Admin page, Health tab as a Jira admin: "Language model calls today (2026-12-13): 3 of 200" / "Earshot has not had to work on rules alone." (the new admin check lets an admin through).
+HR-67 panel: "Warnings (3)" (the open warnings are unchanged by the new catch-up rule).
+
