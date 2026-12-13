@@ -33,6 +33,15 @@ export {
   type RuleResult,
   scoreNote,
 } from './rules.js';
+export {
+  buildCustomerTimeline,
+  type CustomerTimeline,
+  type RawEvent,
+  sortEvents,
+  TIMELINE_LIMIT,
+  type TimelineEntry,
+  toNotifyEvent,
+} from './timeline.js';
 export type {
   Actor,
   AuthorKind,
