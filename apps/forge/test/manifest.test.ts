@@ -56,4 +56,11 @@ describe('manifest', () => {
       expect(existsSync(new URL(`../${resource.path}`, import.meta.url)), resource.path).toBe(true);
     }
   });
+
+  it('lets the Forge bundler emit: noEmit only on the type-check command', () => {
+    const tsconfig = JSON.parse(readFileSync(new URL('../tsconfig.json', import.meta.url), 'utf8'));
+    const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+    expect(tsconfig.compilerOptions.noEmit).toBeUndefined();
+    expect(pkg.scripts.build).toBe('tsc -p tsconfig.json --noEmit');
+  });
 });
