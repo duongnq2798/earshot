@@ -14,7 +14,7 @@ Saved on 13 Dec 2026 as a draft in Codegeist 2026 (codegeist2026.devpost.com); n
 |---|---|---|
 | Project overview | Project name | Earshot |
 | Project overview | Elevator pitch | from devpost-draft.md (169 characters) |
-| Project details | About the project | devpost-draft.md, "About the project", links made absolute (7,888 characters) |
+| Project details | About the project | devpost-draft.md, "About the project", links made absolute (8,713 characters; timing updated 13 Dec after p3-live-latency.txt) |
 | Project details | Built with | forge, jira-service-management, jira, rovo, forge-llm, forge-sql, forge-kvs, forge-realtime, ui-kit, typescript, react, node.js |
 | Project details | Try it out | the repository; the README's Install section (Devpost limits a link to 255 characters, the installation link has 1,452) |
 | Project details | Demo video URL | **empty: no video yet** |
