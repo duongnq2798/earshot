@@ -84,7 +84,7 @@ describe('buildCustomerTimeline', () => {
     expect(added?.expectation.text).toBe('Expected: email to Lee (participant)');
     expect(resolved).toMatchObject({
       customerVisible: true,
-      title: 'Status shown to the customer: Resolved',
+      title: 'Status shown to the customer: Resolved (by its customer-facing name today)',
     });
     expect(resolved?.expectation.text).toBe(
       'Expected: email to Dana (reporter), Lee (participant)',

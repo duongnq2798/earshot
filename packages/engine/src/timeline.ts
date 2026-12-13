@@ -119,7 +119,7 @@ function summarize(event: RawEvent): {
     case 'status':
       if (event.customerFrom !== event.customerTo) {
         return {
-          title: `Status shown to the customer: ${event.customerTo}`,
+          title: `Status shown to the customer: ${event.customerTo} (by its customer-facing name today)`,
           customerVisible: true,
           quote: null,
         };
