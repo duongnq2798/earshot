@@ -13,6 +13,7 @@ Proof links below are relative to https://github.com/duongnq2798/earshot/blob/ma
 - **Built with:** forge, jira-service-management, jira, rovo, forge-llm, forge-sql, forge-kvs, forge-realtime, ui-kit, typescript, react, node.js
 - **Try it out:** the GitHub repository (public, MIT), https://github.com/duongnq2798/earshot, and https://github.com/duongnq2798/earshot#install, the README's Install section with the Forge installation link (production 2.2.0, shared with anyone). Devpost limits a link to 255 characters, so the full installation link goes in the Additional info field for it.
 - **Video:** https://youtu.be/w3E0L8aTQ-4 (YouTube, Public, 3:23; Devpost accepts Public only). Saved in the draft's Demo video URL on 14 Dec 2026 and read back from the form.
+- **Submitted:** 14 Dec 2026, about 01:20 ICT (13 Dec 18:20 UTC). The submission page reads "Earshot SUBMITTED 5/5 steps done" and "Project submitted!"; public page https://devpost.com/software/earshot-fat0x8 . Category Apps for Business Teams, bonus Best Agents - Rovo/Assignable agents. It stays editable until the deadline (22 Dec 12:00 PT).
 
 ## About the project
 
