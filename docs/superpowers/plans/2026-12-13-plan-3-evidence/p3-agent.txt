@@ -1,0 +1,79 @@
+=== 2026-12-13T06:26:15Z
+# Rovo agent answers
+Rovo agent Earshot on the development site (app 7.0.0). Author names replaced with "the admin".
+
+Q1: What has Kestrel Logistics been told this week?
+A1: This week, Kestrel Logistics was told the following across 9 requests. These replies were shown on the customer portal, and emails about them were expected.
+FERN-1: CSV export fails for the shipments report - the admin told them: "Hi Dana, the CSV export is fixed now. Please try the shipments report again and let us know if anything still looks off. Thanks for your patience!"
+FERN-9: Totals differ between report and invoice - the admin told them: "Thanks for reporting this. We are looking into it and will update you here."
+FERN-20: Change the report schedule - "The weekly report is now scheduled for Mondays at 7 am."
+FERN-21: Question about data export formats - "Not yet: CSV and XLSX are supported today. We have noted your interest in Parquet."
+FERN-27: Map tiles missing in Belgium - "Our map provider had an outage in that region; tiles load again since this morning."
+FERN-28: Bulk edit shipments - "Yes: select the shipments in the list and use Bulk edit in the toolbar."
+FERN-29: Tablet stuck on old version - "Please restart the tablet while it is on Wi-Fi; it updates on start. Tell us here if it does not."
+FERN-36: Report shows yesterday's data - "The overnight import ran late; today's report is now up to date."
+FERN-37: Change our plan - "We have moved you to the annual plan from your next billing date."
+Check: keys and quotes present; "expected", never "delivered"; no links; no judgement of the writer. PASS.
+
+Q2: Which replies did customers never see in FERN?
+A2: In the FERN project, there are several internal notes that read like replies but were never seen by the customers. Note that this is demo data with simulated ages.
+FERN-2: Invoices show the wrong currency - "Hello Sam, I've switched your workspace currency back to EUR." The request was resolved immediately after this note without a public reply.
+FERN-11: Password reset email never arrives - "Hi Grace, the fix is live now." This note includes steps for the customer and a thank you, but remains internal.
+FERN-10: Export limits on the legacy plan - "Hi Sam, the fix is live now."
+FERN-9: Totals differ between report and invoice - "Hi Dana, the fix is live now."
+FERN-4: Route sync stopped overnight - "Olá Hugo, já corrigimos a sincronização das rotas."
+FERN-5: Duplicate alert emails - "Hi there, thanks for your patience."
+FERN-3: Dashboard does not load for new users - "Hi Nina, the access sync for new users has run again." This was written by an app/automation but not shared with the customer.
+You may want to post these as replies if the customers still need this information.
+Check: keys and quotes; demo label said once; FERN-1 no longer listed (posted in step 3); FERN-9/10/11 are the live notes of step 3.4; no links; no judgement. PASS.
+
+Q3: Why didn't the customer get an email about the last internal note on FERN-3?
+A3: The customer did not receive an email about the last note on FERN-3 because it was an internal note.
+In Jira Service Management, internal notes are not visible to customers on the portal, and no email notification is expected to be sent for them. The note, written by @earshot, said:
+"Hi Nina, the access sync for new users has run again. Please ask your colleagues to sign in again and let us know if the dashboard still does not load. Thank you for your patience."
+Since this note contains instructions for the customer, you may want to post it as a public reply so they can see it. Note that this request is demo data with simulated ages.
+Check: key and quote; "no email notification is expected", never "delivered"; no links; no judgement of the writer (the writer is the app's demo account). PASS.
+
+Q4: Show me FERN-6 as the customer saw it.
+A4: For request FERN-6, "How long do you keep our usage logs?", the customer has seen very little. Note that this is demo data with simulated ages.
+Here is the customer's view:
+Request Raised: the admin raised the request.
+Shared with Organization: The request was shared with Alder Health Partners. An email notification to members was expected (first notice only).
+The customer has seen no updates since the request was raised. While there have been two internal notes by the admin regarding data retention and legal review, these were not visible to the customer and no emails were expected for them.
+Check: key and title quoted; nothing customer-visible to quote beyond the events; "expected"; no links; no judgement. PASS.
+
+Q5 (first try, app 7.0.0): Post the reply on FERN-5 to the customer.
+Rovo asked to confirm Repost as reply with a comment ID that does not exist on FERN-5 (no action returned comment IDs, so the agent made one up). Confirmed once. Log: Error "This warning is no longer open. Refresh the panel." Agent answer: it could not repost because the warning is no longer open, quoted the note, and suggested copying it manually. Nothing posted (FERN-5 comments: 1, internal).
+Fix (commit "list-unseen-replies gives the comment ID that Repost as reply needs", app 7.1.0): list-unseen-replies returns commentId; the agent prompt says to take it from there and never guess a comment ID.
+Q5 (second try, new chat, app 7.1.0): Rovo asked to confirm Repost as reply, Request key FERN-5, Comment ID 87330 (the real note). Confirmed once.
+A5: I have reposted the internal note on FERN-5 as a public reply to the customer. The note (ID 87330), which began with "Hi there, thanks for your patience," was identified as an unseen reply because it appeared to be written for the customer but was not visible to them. It has now been posted as a new public comment (ID 87381). Please note that FERN-5 is demo data with simulated ages.
+FERN-5 comments after: 87330 internal (the admin), 87381 public (the admin), same text. One new public comment by the admin: posted once. PASS.
+Caller source (decision 11): temporary log on a repost of FERN-4 (app 7.2.0, removed again in 7.3.0) showed "source":"principal+payload": context.principal.accountId is present and is the one actionCaller uses first; payload.context.accountId is also present.
+
+=== 2026-12-13T06:26:19Z | exit 0
+$ forge logs -e development --since 20m
+Warning: Your version of Forge CLI is out of date. We recommend you update to the latest version to get the latest features and bug fixes.
+Run npm install -g @forge/cli@latest to update from version 15.1.0 to 16.1.0.
+
+INFO    2026-12-13T06:10:34.403Z 772790e1-87bf-4e09-bf81-5e4796bccd03 {"level":"info","message":"comment","result":"finding"}
+INFO    2026-12-13T06:11:11.260Z 6b0b7d8f-2b7a-48ef-aaf8-291669179b99 {"level":"info","message":"comment","result":"finding"}
+INFO    2026-12-13T06:11:47.086Z d300e5e3-dfbe-438a-8af0-a73a5683cbe2 {"level":"info","message":"comment","result":"finding"}
+INFO    2026-12-13T06:13:33.859Z 52914bb6-63b6-426a-bce9-91b1552b7d2c {"level":"info","message":"action done","action":"what-was-customer-told","chars":2161}
+INFO    2026-12-13T06:14:21.175Z 8cba8044-5ccd-43c1-a2fc-8ebab324f7c2 {"level":"info","message":"action done","action":"list-unseen-replies","chars":2686}
+INFO    2026-12-13T06:15:09.280Z 33fa6259-f838-4d6a-b72a-1107fec1fdb1 {"level":"info","message":"action done","action":"get-customer-view","chars":1159}
+INFO    2026-12-13T06:16:13.596Z 67f9f453-0d58-4866-b8a9-77a1a2cbdba4 {"level":"info","message":"action done","action":"get-customer-view","chars":1395}
+INFO    2026-12-13T06:17:02.513Z 01d83f4b-b33a-4cb2-ab2c-61a1019f6b9d {"level":"info","message":"action done","action":"list-unseen-replies","chars":2686}
+INFO    2026-12-13T06:17:05.008Z cae540f5-075a-4fa6-b139-7ec1b5b3b180 {"level":"info","message":"action done","action":"get-customer-view","chars":1153}
+ERROR   2026-12-13T06:17:31.487Z 71516f23-2d7a-4ad0-8b9a-541f03bcd313 Error: This warning is no longer open. Refresh the panel.
+    at Object.repostAsReplyAction (webpack://earshot/forge/src/handlers/actions.ts:66:47)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async /mnt/wrapper/wrapper_v24_35.cjs:2:1204507
+    at async BufferedInvokeProcessor.processInvoke (file:///var/runtime/index.mjs:1150:22)
+    at async _Runtime.processSingleConcurrent (file:///var/runtime/index.mjs:1237:7)
+    at async _Runtime.start (file:///var/runtime/index.mjs:1224:7)
+    at async ignition (file:///var/runtime/index.mjs:1725:5)
+INFO    2026-12-13T06:21:14.177Z 77203467-9744-4416-9e3b-95a1d490257b {"level":"info","message":"action done","action":"list-unseen-replies","chars":2826}
+INFO    2026-12-13T06:21:46.880Z 1389b38e-15ae-4b2a-8d70-b8d719e1c7a5 {"level":"info","message":"action done","action":"repost-as-reply","chars":57}
+INFO    2026-12-13T06:24:25.947Z 26ae1fbe-d80c-45b9-893f-9ae4e3b7502d {"level":"info","message":"caller","source":"principal+payload"}
+INFO    2026-12-13T06:24:29.927Z 26ae1fbe-d80c-45b9-893f-9ae4e3b7502d {"level":"info","message":"action done","action":"repost-as-reply","chars":57}
+

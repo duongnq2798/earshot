@@ -1,0 +1,28 @@
+=== 2026-12-13T06:12:29Z
+# Judge path on the demo
+Judge path on the demo (development, app 7.0.0), 13 Dec 2026.
+1. FERN -> Queues -> Customer blind spots, Last 30 days: "Demo data: ages are simulated." shown.
+   Replies the customer never saw (5): FERN-2 (Resolved), FERN-4 (Portuguese "Olá Hugo, ..."), FERN-5 ("Hi there, thanks for your patience."), FERN-3 ("Written by an app"), FERN-1.
+   Busy inside, silent outside (3): FERN-8 waiting 10 days, FERN-6 8 days, FERN-7 6 days.
+   Observation: the Age column of the five unseen replies reads "today" although their notes carry shiftDays 0 to 1.
+2. FERN-1 -> Earshot panel: warning "Dana won't see this: it's an internal note" with reasons (greeting to Dana (reporter), steps "Please try", follow-up "let us know", closing "Thanks for your patience", internal work (FYI)) and "Demo data: ages are simulated.".
+   Post as reply to customer: draft without the FYI line ("Left out for the customer: FYI team: the root cause was the 50 MB export limit."). Posted: "Reply posted to the customer."; then "No warnings. Every reply on this request reached the customer."
+3. Customer's view on FERN-1: the admin's reply "Expected: email to Dana (reporter), Lee (participant); members of Kestrel Logistics who opted in"; internal note "No email: internal note"; shared with Kestrel Logistics "Expected: email to members of Kestrel Logistics (first notice only ...)"; raised the request "Unknown: JSM confirms requests that customers raise on the portal or by email ..."; footer "Earshot can't see unsubscribes or delivery."; demo ages shifted (note shown on 2026-12-12).
+4. Live internal note with the panel open ("Hi <first name>, the fix is live now. Please try again and let us know if it still fails. Thanks for your patience."):
+   FERN-9  created 06:10:30Z, "result":"finding" 06:10:34.403Z -> 4.4 s; seen in the open panel 6.7 s after the browser sent the POST.
+   FERN-10 created 06:11:09Z, "result":"finding" 06:11:11.260Z -> 2.3 s; seen in the panel after 4.3 s.
+   FERN-11 created 06:11:44Z, "result":"finding" 06:11:47.086Z -> 3.1 s; the panel showed it without a reload, later than the 15 s the probe watched.
+   Median note-to-finding: 3.1 s (comment created has one-second resolution).
+
+=== 2026-12-13T06:12:36Z | exit 0
+$ forge logs -e development --since 15m
+Warning: Your version of Forge CLI is out of date. We recommend you update to the latest version to get the latest features and bug fixes.
+Run npm install -g @forge/cli@latest to update from version 15.1.0 to 16.1.0.
+
+INFO    2026-12-13T05:58:10.959Z ff3354a3-853e-4e9b-8216-987ebfc77d2f SPIKE project create as app 401 {"code":401,"message":"Unauthorized; scope does not match"}
+WARN    2026-12-13T05:58:11.013Z ff3354a3-853e-4e9b-8216-987ebfc77d2f {"level":"warn","message":"demo step failed","error":"JiraError"}
+INFO    2026-12-13T06:03:47.546Z 3ebb2832-d9e0-49bc-94f3-3defda668ca8 {"level":"info","message":"confirm","result":"finding"}
+INFO    2026-12-13T06:10:34.403Z 772790e1-87bf-4e09-bf81-5e4796bccd03 {"level":"info","message":"comment","result":"finding"}
+INFO    2026-12-13T06:11:11.260Z 6b0b7d8f-2b7a-48ef-aaf8-291669179b99 {"level":"info","message":"comment","result":"finding"}
+INFO    2026-12-13T06:11:47.086Z d300e5e3-dfbe-438a-8af0-a73a5683cbe2 {"level":"info","message":"comment","result":"finding"}
+

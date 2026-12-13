@@ -1,0 +1,25 @@
+=== 2026-12-13T06:50:58Z
+# Remove demo data and set up again
+Remove demo data, then set up again (development).
+Remove: pressed Remove demo data; the warning read "This moves the FERN project to the trash, where a Jira admin can restore it for 60 days, deletes the three demo organizations and deletes Earshot's findings for FERN. The 8 demo customer accounts stay: Jira has no way for an app to delete them." Pressed "Yes, remove FERN" at 06:41:42Z; "The demo data is removed." by 06:41:57Z (under 15 s).
+After: GET project/FERN 404; project search status=deleted lists FERN, retention until 2027-02-11; organizations Kestrel Logistics, Harbor & Pine, Alder Health Partners gone; HR-67 still has its open finding.
+Set up again, first try (app 7.6.0, 06:42:12Z): "Earshot could not finish this. Nothing was changed." Log: demo step failed JiraError. projectvalidate/key?key=FERN: "Project 'Fernhill Support' uses this project key." A project in the trash keeps its key.
+Fix e8665dd (app 7.7.0): setup takes the first free key of FERN to FERN9 (checked with projectvalidate/key) and names it to match; the trash stays (the plan's constraint).
+Set up again, second try: pressed 06:47:20Z; "Fernhill Support 2 (FERN2)"; "Loaded 24 of 40 requests." at about 06:49:15Z; "The demo is ready." by 06:50:16Z (at most 176 s).
+FERN2: 40 requests; earshotUnseen FERN2-1..5; earshotSilentOutside FERN2-6..8; organizations created again; no warning or error in the logs, so the kept customer accounts were reused without a create error.
+This second demo (FERN2) is left in place.
+
+=== 2026-12-13T06:51:01Z | exit 0
+$ forge logs -e development --since 12m
+Warning: Your version of Forge CLI is out of date. We recommend you update to the latest version to get the latest features and bug fixes.
+Run npm install -g @forge/cli@latest to update from version 15.1.0 to 16.1.0.
+
+INFO    2026-12-13T06:39:03.346Z f63d5df7-a114-43f3-bd63-9c81d7501e5e {"level":"info","message":"comment","result":"queued"}
+INFO    2026-12-13T06:39:06.272Z b14a7097-bce4-46c5-ab0c-a304a90cf603 {"level":"info","message":"confirm","result":"finding"}
+INFO    2026-12-13T06:39:08.052Z cb866afd-01ba-49c4-b2c0-195354792146 {"level":"info","message":"comment","result":"queued"}
+INFO    2026-12-13T06:39:10.322Z c98c013a-5f53-418d-8b42-68bae01636e5 {"level":"info","message":"confirm","result":"dropped"}
+INFO    2026-12-13T06:39:13.341Z 64cd5c86-9ea0-47f4-ad35-c8e8e48aee14 {"level":"info","message":"comment","result":"queued"}
+INFO    2026-12-13T06:39:15.680Z 84d705ea-e869-42fe-b795-d7018211afa7 {"level":"info","message":"confirm","result":"dropped"}
+WARN    2026-12-13T06:42:14.518Z 352b727a-4f3f-42ab-9fb7-8b732e7bd04f {"level":"warn","message":"demo step failed","error":"JiraError"}
+INFO    2026-12-13T06:47:53.384Z a5d61038-8788-4e77-9597-c1586a639ca5 {"level":"info","message":"confirm","result":"finding"}
+

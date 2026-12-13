@@ -1,0 +1,17 @@
+=== 2026-12-13T06:07:50Z
+# Set up the demo: time and progress
+Set up the demo (app 7.0.0, development).
+Start 06:03:05Z (pressed Set up the demo). Ready 06:06:50Z: "The demo is ready." Total about 225 seconds (goal at most 180).
+Progress texts seen: "Loaded 0 of 40 requests." -> "Loaded 3 of 40" (~40 s) -> "Loaded 18 of 40" (~2 min) -> "Loaded 36 of 40" (~3 min 10 s) -> ready.
+No timeout in the logs, so DEMO_BATCH stays 3 (each press of 3 requests took about 15 s).
+Errors before the fix (earlier presses): consent loop (asUser NEEDS_AUTHENTICATION_ERR on project endpoints), then 401 "scope does not match" on POST /rest/api/3/project with manage:jira-project. Pressing again after the fix resumed from saved state (no project existed yet).
+
+=== 2026-12-13T06:07:54Z | exit 0
+$ forge logs -e development --since 15m
+Warning: Your version of Forge CLI is out of date. We recommend you update to the latest version to get the latest features and bug fixes.
+Run npm install -g @forge/cli@latest to update from version 15.1.0 to 16.1.0.
+
+INFO    2026-12-13T05:58:10.959Z ff3354a3-853e-4e9b-8216-987ebfc77d2f SPIKE project create as app 401 {"code":401,"message":"Unauthorized; scope does not match"}
+WARN    2026-12-13T05:58:11.013Z ff3354a3-853e-4e9b-8216-987ebfc77d2f {"level":"warn","message":"demo step failed","error":"JiraError"}
+INFO    2026-12-13T06:03:47.546Z 3ebb2832-d9e0-49bc-94f3-3defda668ca8 {"level":"info","message":"confirm","result":"finding"}
+
