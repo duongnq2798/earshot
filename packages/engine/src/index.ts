@@ -34,6 +34,12 @@ export {
   scoreNote,
 } from './rules.js';
 export {
+  DEFAULT_INTERNAL_HOSTS,
+  type Removal,
+  type SanitizeResult,
+  sanitizeForCustomer,
+} from './sanitize.js';
+export {
   detectSilent,
   SILENT_DEFAULTS,
   type SilentResult,
