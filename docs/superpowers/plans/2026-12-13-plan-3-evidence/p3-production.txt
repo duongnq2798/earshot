@@ -48,3 +48,31 @@ Permissions: View Jira issue data; Create and manage issues; Manage Jira global 
   View Jira Service Management request data; Create and manage Jira Service Management requests;
   Manage Jira Service Management customers and organizations; App Storage scope
 Result: Atlassian's install screen for Earshot shows; Get app was not pressed.
+=== 2026-12-13T09:08:34Z | exit 0
+$ forge deploy -e production --non-interactive
+Warning: Your version of Forge CLI is out of date. We recommend you update to the latest version to get the latest features and bug fixes.
+Run npm install -g @forge/cli@latest to update from version 15.1.0 to 16.1.0.
+
+Deploying your app to the production environment.
+Press Ctrl+C to cancel.
+
+Running forge lint...
+No issues found.
+
+Deploying earshot to production...
+
+ℹ Packaging app files
+ℹ Uploading app
+ℹ Validating manifest
+ℹ Deploying to environment
+
+✔ Deployed
+
+Deployed earshot to the production environment.
+To install on a site that you're an admin of, run forge install.
+To install on any other site, generate an installation link in the developer console and share it with the site admin: https://developer.atlassian.com/console/myapps/9804114d-8fbf-46cc-af17-ecea59f58b28/manage/distribution
+
+ℹ The version of your app [2.1.0] that was just deployed to [production] is eligible for the Runs on Atlassian program.
+
+To know more about Runs on Atlassian, go to https://go.atlassian.com/runs-on-atlassian.
+
