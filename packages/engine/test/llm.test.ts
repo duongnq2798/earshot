@@ -26,7 +26,12 @@ describe('buildConfirmRequest', () => {
     expect(request.user).toContain('Participant (customer): Lee Okafor');
     expect(request.user).toContain('Support colleague: Tom Reyes');
     expect(request.user).toContain(`<note>\n${NOTE}\n</note>`);
-    expect(request.maxOutputTokens).toBe(200);
+  });
+
+  it('leaves room for hidden reasoning before the short JSON answer', () => {
+    // Live, Haiku spent about 170 of 200 output tokens before the answer, which came back cut
+    // off or empty (p3-llm.txt). The answer itself is about 40 tokens.
+    expect(buildConfirmRequest(input(NOTE)).maxOutputTokens).toBe(1024);
   });
 
   // Review Focus 2 and 5

@@ -34,7 +34,8 @@ export function buildConfirmRequest(input: NoteInput): LlmRequest {
   return {
     system: CONFIRM_SYSTEM,
     user: `${people.join('\n')}\n<note>\n${note}\n</note>`,
-    maxOutputTokens: 200,
+    // Room for hidden reasoning: at 200 the answer came back cut off or empty (p3 decisions row 16).
+    maxOutputTokens: 1024,
   };
 }
 
