@@ -24,7 +24,7 @@ const Tool = ({text}: {text: string}) => (
 export const RovoScene = ({caps}: {caps: Cap[]}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const zoom = interpolate(frame, [0, 34 * fps], [1, 1.015]);
+  const zoom = interpolate(frame, [0, 26 * fps], [1, 1.015]);
   return (
     <AbsoluteFill style={{background: `radial-gradient(1200px 800px at 20% 30%, ${C.ink2}, ${C.ink})`}}>
       <div style={{position: 'absolute', left: 120, top: 150, width: 1020, display: 'flex', flexDirection: 'column', gap: 26}}>
@@ -37,9 +37,9 @@ export const RovoScene = ({caps}: {caps: Cap[]}) => {
           <div style={{color: C.sub, fontFamily: FONT, fontSize: 32, lineHeight: 1.35}}>Public replies by request key, each with a quote.</div>
         </Appear>
         <Appear at={17.6}><Bubble text="Which replies did customers never see in FERN2?" /></Appear>
-        <Appear at={19.5}><Tool text="List unseen replies" /></Appear>
+        <Appear at={20.0}><Tool text="List unseen replies" /></Appear>
         <Appear at={22.8}>
-          <div style={{color: C.sub, fontFamily: FONT, fontSize: 32, lineHeight: 1.35}}>Six internal notes, each with why it reads like a reply.</div>
+          <div style={{color: C.sub, fontFamily: FONT, fontSize: 32, lineHeight: 1.35}}>Internal notes that read like replies, by request key, each with a quote.</div>
         </Appear>
       </div>
       <div style={{position: 'absolute', right: 120, top: 34, width: 546, height: 1012, overflow: 'hidden', borderRadius: 18, boxShadow: '0 30px 80px rgba(0,0,0,0.5)', transform: `scale(${zoom})`, background: 'white'}}>

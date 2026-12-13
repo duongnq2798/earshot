@@ -181,7 +181,7 @@
   {
    "id": "s04-panel",
    "kind": "live",
-   "seconds": 26.5,
+   "seconds": 26.467,
    "vo": 23.824,
    "label": "Earshot panel on a request",
    "captions": [
@@ -353,7 +353,7 @@
   {
    "id": "s07-rovo",
    "kind": "live",
-   "seconds": 34.2,
+   "seconds": 26.5,
    "vo": 24.738,
    "label": "Rovo agent: Earshot",
    "captions": [

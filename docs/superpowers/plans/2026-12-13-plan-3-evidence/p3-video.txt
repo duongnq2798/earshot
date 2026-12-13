@@ -61,3 +61,46 @@ format|duration=211.051000|size=20370316
 - Note saved (comment appears) at take 7.04 s; warning in the panel at 12.79 s: 5.75 s, real speed.
 - Bottom-left corner (take x 322-382, y 858-918) blurred: a tooltip from another window showed there for a few seconds.
 - Contact sheet of the rebuilt scene (one frame a second) read in full: no email address, no site address, no other window.
+
+# Rebuild with a real-looking pointer (14 Dec 2026)
+
+Why: the takes driven through the browser extension showed its orange cursor, its action labels ("Clicking", "Scrolling down",
+"Typing", "Finding on page"), pink click rings and a 2-4 px orange frame around the page. A demo video should show an ordinary pointer.
+
+## How
+- Scenes 3, 6 and 8: clean2.py finds the overlay in every frame (orange arrow, label pill, black arrow variant, click ring, faint fade
+  edges), fills the covered pixels from nearby frames of the same page (exact copies first, then copies shifted by local template
+  matching when the page scrolled, every source checked against a wide ring of context), inpaints what is left, and draws a
+  Windows-style pointer that moves along a hand-like path and arrives where each click happened. Run stats:
+  s03 exact 1627 / blended 34 / inpainted 24; s06 535 / 121 / 3; s08 run at the same settings.
+- Crops stay inside the orange frame: s03 from take x 4, s08 from take y 60 to 916. s03 starts at take 3.6 s, after a
+  "Finding on page" label near the bottom edge that the detector missed.
+- Scenes 4 and 5 shot again with Playwright on FERN2-9 (take s04-pw): FERN2-1's reply had been posted in the first take. FERN2-9 is
+  also Dana Whitfield at Kestrel Logistics with an open warning; its demo note was given an "FYI team:" line before the take so the
+  draft leaves a team line out, as on FERN2-1. Draft checked in a dry run (opened, then Cancel), then the take posted the reply.
+  fix_tip.py replaced a browser tooltip sliver at the top edge (take x 1692-1809, y 59-74, first 24.6 s) with the same area of a
+  later frame, matched to the dialog's dimming.
+- Scene 7 shot again with Playwright (take s07-pw): another window came to the front at 78.9 s, so the take was cut at 78.8 s and the
+  rest deleted. The "Referencing <site address>" line is blurred for the whole time it shows (take 19.4-39.83 s; it moves in at
+  19.1-19.4 s, which is not used, and leaves in one frame at 39.85 s). The second answer lists the internal notes that read like
+  replies with a quote each, so the on-screen summary now says that instead of "Six internal notes".
+
+## Checks
+- Every label start in the cleaned takes reviewed before and after (review.py sheets). s04's still cursor over buttons and s07's
+  typing could not be filled cleanly, which is why those scenes were shot again.
+- Final video scanned at 6 frames a second for orange arrow and label shapes and orange edge lines: none, apart from Jira's own
+  orange request-type icons during a cross-fade.
+- Contact sheets of the final video read: no email address, no site address, no other window.
+
+## ffprobe
+stream|codec_name=h264|width=1920|height=1080|r_frame_rate=30/1|side_data|
+stream|codec_name=aac|sample_rate=48000|r_frame_rate=0/0
+format|duration=203.307000|size=20100668
+
+## Loudness (ebur128), gain +6.2 dB and peak limiter 0.79
+    I:         -16.3 LUFS
+    LRA:         2.8 LU
+    Peak:       -1.7 dBFS
+
+## sha256
+2a4bbdf91b8e3428d35e0bc4acef51424b6015802c410d7b8180221f59c64637  earshot-live-demo.mp4
