@@ -46,21 +46,22 @@ Every list goes through a JQL search as the calling user first, so a person who 
 
 - **The model's hidden reasoning.** Live, the model's answers came back cut off or empty: usage showed 200 of 200 output tokens for a 30-token answer, because Haiku spends tokens on hidden reasoning first. Raising the limit to 1,024 fixed it, test first; the language model then agreed with the label on 7 of 7 borderline notes ([p3-llm.txt](docs/superpowers/plans/2026-12-13-plan-3-evidence/p3-llm.txt)).
 - **An agent that guessed an ID.** Asked to repost a reply, Rovo invented a comment ID, because no action returned one. The list action now returns the comment ID and the prompt says never to guess one; the next try posted exactly once ([p3-agent.txt](docs/superpowers/plans/2026-12-13-plan-3-evidence/p3-agent.txt)).
+- **A live update that went to the wrong listener.** The video's live take showed a warning 24 s after the note, not the 3 s we had claimed: that 3 s was the server's time, not the panel's. Timed in the browser, 3 of 5 notes waited for the panel's 30-second check (13.7 to 24 s). The panel subscribed to Forge Realtime twice, once before it knew its request, and never ended the first subscription; Realtime delivered some events to that stale one. It now subscribes once the request is known and ends a subscription that resolves after cleanup, test first; then 6 of 6 notes showed through Realtime in 4.0 to 5.7 s ([p3-live-latency.txt](docs/superpowers/plans/2026-12-13-plan-3-evidence/p3-live-latency.txt)).
 - **Who acts.** A user's token cannot create a project or a customer, so demo administration runs as the app, while every reply is posted as the user, after an explicit site-admin check.
 - **The Jira trash.** A project removed to the trash keeps its key for 60 days, so a second demo setup failed; Earshot now picks the first free key (FERN, then FERN2) instead of ever deleting a project for good.
 - **Honest numbers.** The rules alone reach 0.600 recall on the locked blind set, below the 0.90 target met on the dev sets, and the README says so.
 
 ### Accomplishments that we're proud of
 
-- A note posted as internal shows its warning in the open panel in a median of 3.1 s on the demo (3 notes), and 3.7 s over 5 notes on the development site; the goal was 15 s ([p3-judge-path.txt](docs/superpowers/plans/2026-12-13-plan-3-evidence/p3-judge-path.txt), [p2-hero.txt](docs/superpowers/plans/2026-12-13-plan-2-evidence/p2-hero.txt)).
+- A note posted as internal shows its warning in the open panel in a median of 4.2 s (4.0 to 5.7 s over 6 notes, timed in the browser from posting to the panel showing it); the server saves the finding in about 3 s; the goal was 15 s ([p3-live-latency.txt](docs/superpowers/plans/2026-12-13-plan-3-evidence/p3-live-latency.txt), [p2-hero.txt](docs/superpowers/plans/2026-12-13-plan-2-evidence/p2-hero.txt)).
 - The demo sets itself up from an empty site in 225 s, 176 s the second time, and ends with exactly 5 unseen replies and 3 silent requests, at 6, 8 and 10 days ([p3-demo.txt](docs/superpowers/plans/2026-12-13-plan-3-evidence/p3-demo.txt), [p3-remove.txt](docs/superpowers/plans/2026-12-13-plan-3-evidence/p3-remove.txt)).
 - Rules: recall 0.967 on `eval/dev` (60 notes), 0.950 on `eval/dev2` (40 notes written by an agent that never saw the rules), with 0 false alarms on both; CI fails below 0.90 recall or above 0.15 false alarms ([eval/README.md](eval/README.md)).
 - The Rovo agent answered 5 live questions with request keys and quotes and never claimed an email was delivered ([p3-agent.txt](docs/superpowers/plans/2026-12-13-plan-3-evidence/p3-agent.txt)).
-- 292 tests; a fresh whole-branch code review before merging; every review finding fixed test first.
+- 296 tests; a fresh whole-branch code review before merging; every review finding fixed test first.
 
 ### What we learned
 
-People trust a quote more than a score, so every warning carries the sentence behind it. "Expected" is more honest than "sent": Earshot models JSM's notification rules and says what it cannot know. And live checks find what unit tests cannot: the first four challenges above surfaced only when the app ran on a real site.
+People trust a quote more than a score, so every warning carries the sentence behind it. "Expected" is more honest than "sent": Earshot models JSM's notification rules and says what it cannot know. And live checks find what unit tests cannot: the first five challenges above surfaced only when the app ran on a real site.
 
 ### What's next for Earshot
 
@@ -79,7 +80,7 @@ The full guide is [JUDGES.md](JUDGES.md) (about 10 minutes). It needs a Jira Ser
 4. Open **FERN-1**, then Apps, then **Earshot**. Press **Post as reply to customer**, check that the `FYI team:` line is gone, and post.
 5. Open the **Customer's view** tab.
 6. In Rovo, choose the agent **Earshot** and ask: "What has Kestrel Logistics been told this week?"
-7. On any FERN request, add an internal note: "Hi <reporter's first name>, the fix is live now. Please try again." The warning appears in a few seconds.
+7. On any FERN request, add an internal note: "Hi <reporter's first name>, the fix is live now. Please try again." The warning appears in about 5 seconds.
 
 ## Additional info (for judges and organizers, not public)
 
@@ -102,7 +103,7 @@ Earshot is for support teams at B2B software companies: level 1 and 2 agents, th
 
 ### Experience building with Forge
 
-What worked well: the comment trigger, a queue consumer and Forge Realtime put a warning on the agent's open panel in about 3 seconds with no server of our own; UI Kit kept the panel native; the Rovo actions came almost for free once the services existed.
+What worked well: the comment trigger, a queue consumer and Forge Realtime put a warning on the agent's open panel in about 4 seconds with no server of our own; UI Kit kept the panel native; the Rovo actions came almost for free once the services existed.
 
 What we struggled with: the identity rules (a user's token cannot carry project or customer administration, and the app needs `manage:jira-configuration` to create a project); Forge LLM's hidden reasoning tokens counting against the output limit; and the Jira trash keeping a project key for 60 days.
 

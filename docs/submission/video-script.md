@@ -9,7 +9,7 @@ How it was made:
 - Music: Eleven Music, instrumental, under the narration.
 - Edit: the takes are cut with `prep.py` (ffmpeg), then composed in Remotion 4.0.544 (cards, captions, the LIVE IN JIRA label, the real-time counter) and loudness-normalised with ffmpeg. Sources: [video/](video/).
 - The site address that Rovo shows in its "Referencing" line is blurred. Frames that showed a profile card with an email address, and frames with notifications from other windows, were left out.
-- Measured, not scripted: the first take of scene 6 took about 10 s to warn (that take was dropped because a profile card covered the panel); the take used took 24 s, and the narration says "about twenty-five seconds".
+- Measured, not scripted: the first take of scene 6 took about 10 s to warn (that take was dropped because a profile card covered the panel); the take used took 24 s, and the narration says "about twenty-five seconds". Timing it in the browser afterwards found the cause: on app 7.9.0 the panel sometimes missed the Realtime event and waited for its 30-second check. App 7.10.0 fixes that; 6 of 6 notes then showed in 4.0 to 5.7 s ([p3-live-latency.txt](../superpowers/plans/2026-12-13-plan-3-evidence/p3-live-latency.txt)).
 
 | Scene | Length (s) | Screen |
 |---|---|---|

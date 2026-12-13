@@ -1,0 +1,93 @@
+=== 2026-12-13T11:55:58Z
+# Live note to warning, browser timing
+# Live note to warning in the open panel, measured in the browser (13 Dec 2026)
+
+Why: the demo video's live take (app 7.9.0) showed the warning 24 s after the note was saved, while
+JUDGES.md claimed about 3 s. The 3.1 s and 3.7 s medians measured earlier were from the comment's
+created time to the "finding" log line on the server; they did not time the panel.
+
+Method: on a FERN2 request with the Earshot panel open, the browser posts the internal note
+"Hi <reporter's first name>, the fix is live now. Please try again and let us know if it still fails."
+through the service desk API (public: false). A hook in the page records, in ms from page load:
+when the note was posted, each Realtime message on the earshot-findings channel, and each panel
+load (Forge invokeExtension) with whether its answer holds the new note. Latency = from posting to
+the end of the first panel load that holds the warning. The panel also reloads every 30 s.
+
+## App 7.9.0 (before the fix)
+
+| Request | Comment id | Posted (ms) | Realtime message (ms) | Panel load with warning done (ms) | Latency s | How it arrived |
+|---|---|---|---|---|---|---|
+| FERN2-10 | 87461 | 15218 | not recorded | 34960 | 19.7 | 30 s check; no load after the event |
+| FERN2-11 | 87462 | 15129 | 17626 | 19317 | 4.2 | Realtime |
+| FERN2-12 | 87463 | 8137 | 10706 | 12607 | 4.5 | Realtime |
+| FERN2-13 | 87464 | 20133 | 22773 | 33813 | 13.7 | event arrived at 22.8 s, panel ignored it; 30 s check |
+| FERN2-7 (video take) | - | - | - | - | 24 | 30 s check (from the video frames) |
+
+FERN2-9 (comment 87460) was a first trial without timing; its warning showed within a few seconds.
+Each panel had two Realtime subscriptions (two SUBSCRIPTION_STARTED messages), and an event came on one
+of them only.
+
+Cause: the panel subscribed on its first render, before it knew its request, and again once it did.
+The cleanup ran before the first subscription had resolved, so that subscription was never ended;
+its handler compared events with an unknown request and dropped them. When Realtime delivered the
+event to that stale subscription, the panel waited for its 30 s check.
+
+Fix (app 7.10.0): watchIssue in apps/forge/src/frontend/view.ts subscribes only once the request is
+known and ends a subscription that resolves after its cleanup; tests in
+apps/forge/test/frontend/watch-issue.test.ts failed first ("watchIssue is not a function"), then
+passed; npm run check: 43 files, 296 tests passed.
+
+## App 7.10.0 (after the fix, development)
+
+| Request | Comment id | Posted (ms) | Realtime message (ms) | Panel load with warning done (ms) | Latency s | How it arrived |
+|---|---|---|---|---|---|---|
+| FERN2-14 | 87465 | 7138 | 11051 | 12858 | 5.7 | Realtime |
+| FERN2-15 | 87466 | 14134 | 16477 | 18261 | 4.1 | Realtime |
+| FERN2-16 | 87467 | 20127 | 22650 | 24435 | 4.3 | Realtime |
+| FERN2-17 | 87468 | 25138 | 27504 | 29277 | 4.1 | Realtime |
+| FERN2-18 | 87469 | 10124 | 12737 | 14486 | 4.4 | Realtime |
+| FERN2-24 | 87470 | 17131 | 19342 | 21110 | 4.0 | Realtime |
+
+One Realtime subscription per panel on every run. Notes were posted 7 to 25 s after the panel
+opened, so at different points of the 30 s check. Median 4.2 s, range 4.0 to 5.7 s, 6 of 6 through
+Realtime. The Realtime message arrived 2.2 to 3.9 s after posting; the panel's reload took about 1.8 s.
+
+=== 2026-12-13T11:48:32Z
+$ forge deploy -e development --non-interactive
+
+Deploying your app to the development environment.
+Press Ctrl+C to cancel.
+
+Running forge lint...
+No issues found.
+
+Deploying earshot to development...
+
+ℹ Packaging app files
+ℹ Uploading app
+ℹ Validating manifest
+ℹ Deploying to environment
+
+✔ Deployed
+
+Deployed earshot to the development environment.
+
+ℹ The version of your app [7.10.0] that was just deployed to [development] is eligible for the Runs on Atlassian program.
+
+To know more about Runs on Atlassian, go to https://go.atlassian.com/runs-on-atlassian.
+exit 0
+
+=== 2026-12-13T11:56:05Z
+$ forge logs -e development --since 25m
+
+INFO    2026-12-13T11:40:10.234Z a9054a89-887c-4024-80ee-be7d92f22417 {"level":"info","message":"comment","result":"finding"}
+INFO    2026-12-13T11:41:51.161Z fc7a716e-827c-4c49-8446-f00a10dde281 {"level":"info","message":"comment","result":"finding"}
+INFO    2026-12-13T11:43:31.917Z 0bec5056-7d57-4e8a-b595-e894e4bb5f54 {"level":"info","message":"comment","result":"finding"}
+INFO    2026-12-13T11:45:02.217Z 68164369-d41a-4201-9fdc-a2789900f553 {"level":"info","message":"comment","result":"finding"}
+INFO    2026-12-13T11:46:10.776Z b5d1e93c-3311-4165-bf7c-4415c97a651b {"level":"info","message":"comment","result":"finding"}
+INFO    2026-12-13T11:50:53.175Z 4e6ff66d-f38b-4b0c-a87c-d4776a6dff89 {"level":"info","message":"comment","result":"finding"}
+INFO    2026-12-13T11:51:31.923Z 18611e64-3d3c-4d0c-9962-b6fce286f8e9 {"level":"info","message":"comment","result":"finding"}
+INFO    2026-12-13T11:52:18.469Z 4ea50596-a9ee-43d4-b422-6c2a2bf3bb22 {"level":"info","message":"comment","result":"finding"}
+INFO    2026-12-13T11:53:37.107Z 801df1c1-11b8-48e7-849d-c46f0ea0836a {"level":"info","message":"comment","result":"finding"}
+INFO    2026-12-13T11:54:13.533Z a1c023d1-5dcf-4d4e-8810-dc3c1b6b76b4 {"level":"info","message":"comment","result":"finding"}
+INFO    2026-12-13T11:54:56.416Z a3e60a9b-bcba-427a-8559-dcf62f10c44d {"level":"info","message":"comment","result":"finding"}

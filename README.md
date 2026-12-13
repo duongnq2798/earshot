@@ -25,6 +25,6 @@ The language model on borderline notes from `eval/dev2` and `eval/blind`, live o
 
 Set up the demo on the development site: 225 s; a second setup after Remove demo data: 176 s (`p3-demo.txt`, `p3-remove.txt` in the same folder).
 
-Note to warning on the demo (FERN-9, 10, 11; `p3-judge-path.txt`): median 3.1 s.
+Note to warning shown in the open panel, timed in the browser on the development site with app 7.10.0 (6 notes, `p3-live-latency.txt`): median 4.2 s, 4.0 to 5.7 s. Before 7.10.0 the panel sometimes missed the live event and showed the warning only at its 30-second check (3 of 5 notes, 13.7 to 24 s); the same file has the cause and the fix.
 
-Note to warning on the development site (5 notes, `docs/superpowers/plans/2026-12-13-plan-2-evidence/p2-hero.txt`): median 3.7 s.
+Note saved to finding on the server (comment created to the "finding" log line): median 3.1 s on the demo (`p3-judge-path.txt`) and 3.7 s over 5 notes (`docs/superpowers/plans/2026-12-13-plan-2-evidence/p2-hero.txt`).
