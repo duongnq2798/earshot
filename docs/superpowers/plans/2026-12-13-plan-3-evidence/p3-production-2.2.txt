@@ -1,0 +1,42 @@
+# Production 2.2.0: the Realtime subscription fix (07cdba6), deployed 13 Dec 2026
+No scope or manifest change from 2.1.0, so installs take it without an upgrade prompt. The production environment has no site installs yet; the installation link installs the latest production version.
+
+=== 2026-12-13T12:03:48Z
+$ forge deploy -e production --non-interactive
+
+Deploying your app to the production environment.
+Press Ctrl+C to cancel.
+
+Running forge lint...
+No issues found.
+
+Deploying earshot to production...
+
+ℹ Packaging app files
+ℹ Uploading app
+ℹ Validating manifest
+ℹ Deploying to environment
+
+✔ Deployed
+
+Deployed earshot to the production environment.
+To install on a site that you're an admin of, run forge install.
+To install on any other site, generate an installation link in the developer console and share it with the site admin: https://developer.atlassian.com/console/myapps/9804114d-8fbf-46cc-af17-ecea59f58b28/manage/distribution
+
+ℹ The version of your app [2.2.0] that was just deployed to [production] is eligible for the Runs on Atlassian program.
+
+To know more about Runs on Atlassian, go to https://go.atlassian.com/runs-on-atlassian.
+exit 0
+
+=== 2026-12-13T12:05:11Z
+$ forge install list
+
+
+Showing all the current installations and connections for your app.
+┌──────────────────────────────────────┬─────────────┬──────────────┬────────────────────────────────────┬─────────┬────────────┐
+│ Installation ID                      │ Environment │ Installed in │ Connected to                       │ Version │ Status     │
+├──────────────────────────────────────┼─────────────┼──────────────┼────────────────────────────────────┼─────────┼────────────┤
+│ 6f96b69a-ebc1-4e04-be1f-9fb856a637ed │ development │ Site         │ <demo-site>: Jira │ 7       │ Up-to-date │
+└──────────────────────────────────────┴─────────────┴──────────────┴────────────────────────────────────┴─────────┴────────────┘
+
+View the full list in the developer console: https://developer.atlassian.com/console/myapps/9804114d-8fbf-46cc-af17-ecea59f58b28/monitoring/installations

@@ -11,7 +11,7 @@ Proof links below are relative to https://github.com/duongnq2798/earshot/blob/ma
 - **Bonus prize:** Best Agents (the Rovo agent Earshot, its 6 actions and its skill). Check the exact name on the Devpost form; it takes one bonus prize.
 - **Elevator pitch (under 200 characters):** Catches the replies your Jira Service Management customers never saw: notes meant for them but posted as internal. Then replays each request through the customer's eyes.
 - **Built with:** forge, jira-service-management, jira, rovo, forge-llm, forge-sql, forge-kvs, forge-realtime, ui-kit, typescript, react, node.js
-- **Try it out:** the GitHub repository (public, MIT), https://github.com/duongnq2798/earshot, and https://github.com/duongnq2798/earshot#install, the README's Install section with the Forge installation link (production 2.1.0, shared with anyone). Devpost limits a link to 255 characters, so the full installation link goes in the Additional info field for it.
+- **Try it out:** the GitHub repository (public, MIT), https://github.com/duongnq2798/earshot, and https://github.com/duongnq2798/earshot#install, the README's Install section with the Forge installation link (production 2.2.0, shared with anyone). Devpost limits a link to 255 characters, so the full installation link goes in the Additional info field for it.
 - **Video:** **Needs** a demo video (YouTube or Vimeo, public or unlisted).
 
 ## About the project

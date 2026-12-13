@@ -2,7 +2,7 @@
 
 A Forge app for Jira Service Management that shows a support team what the customer actually saw and was told, and catches the replies that never reached the customer.
 
-Status: built for Atlassian Codegeist 2026; version 2.1.0 is deployed to the production environment and shared by installation link (Jira only). Repository: https://github.com/duongnq2798/earshot. Privacy: [PRIVACY.md](PRIVACY.md). Judges: [JUDGES.md](JUDGES.md). Design: [docs/superpowers/specs/2026-12-13-earshot-design.md](docs/superpowers/specs/2026-12-13-earshot-design.md).
+Status: built for Atlassian Codegeist 2026; version 2.2.0 is deployed to the production environment and shared by installation link (Jira only). Repository: https://github.com/duongnq2798/earshot. Privacy: [PRIVACY.md](PRIVACY.md). Judges: [JUDGES.md](JUDGES.md). Design: [docs/superpowers/specs/2026-12-13-earshot-design.md](docs/superpowers/specs/2026-12-13-earshot-design.md).
 
 ## Install
 
