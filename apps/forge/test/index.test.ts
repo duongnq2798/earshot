@@ -42,6 +42,9 @@ describe('index', () => {
       'getProjectSettings',
       'saveProjectSettings',
       'saveGlobalSettings',
+      'demoStatus',
+      'demoStep',
+      'removeDemo',
     ]);
   });
 });

@@ -20,6 +20,7 @@ import ForgeReconciler, {
 import React, { useCallback, useEffect, useState } from 'react';
 import type { GlobalSettings, ProjectSettings } from '../domain/settings';
 import type { AdminState } from '../services/admin';
+import { DemoTab } from './demo-tab';
 import { unwrap } from './view';
 
 type NotificationKey = keyof ProjectSettings['notifications'];
@@ -182,6 +183,7 @@ function App() {
     void load();
   };
   const failed = (text: string) => setMessage({ ok: false, text });
+  const showMessage = useCallback((ok: boolean, text: string) => setMessage({ ok, text }), []);
 
   if (!state) return <Spinner label="Loading Earshot settings" />;
   const last = state.health.lastRulesOnly;
@@ -198,6 +200,7 @@ function App() {
           <Tab>Projects</Tab>
           <Tab>Language model</Tab>
           <Tab>Health</Tab>
+          <Tab>Demo</Tab>
         </TabList>
         <TabPanel>
           <Stack space="space.200">
@@ -234,6 +237,9 @@ function App() {
                 : 'Earshot has not had to work on rules alone.'}
             </Text>
           </Stack>
+        </TabPanel>
+        <TabPanel>
+          <DemoTab onMessage={showMessage} />
         </TabPanel>
       </Tabs>
     </Stack>

@@ -50,6 +50,8 @@ export type PanelState =
       unseen: FindingView[];
       silent: FindingView | null;
       timeline: CustomerTimeline;
+      /** Demo data: the ages on this request are simulated (spec §13). */
+      demo: boolean;
     };
 
 const view = (row: FindingRow): FindingView => ({
@@ -116,6 +118,7 @@ export async function getPanel(ctx: PanelContext, deps: Deps): Promise<PanelStat
       .map(view),
     silent: silent ? view(silent) : null,
     timeline: buildCustomerTimeline(snapshot.events, snapshot.people, settings.notifications),
+    demo: snapshot.demo !== null,
   };
 }
 

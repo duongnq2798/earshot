@@ -32,6 +32,7 @@ import { REALTIME_CHANNEL } from '../keys';
 import type { FindingView, PanelState } from '../services/panel';
 import {
   authorLabel,
+  DEMO_NOTE,
   DISMISS_OPTIONS,
   EXPECTATION_LOZENGE,
   type LiveStatus,
@@ -307,6 +308,7 @@ function App() {
                   </Stack>
                 </SectionMessage>
               ) : null}
+              {state.demo ? <Text>{DEMO_NOTE}</Text> : null}
               {state.unseen.length === 0 && !state.silent ? (
                 <Text>No warnings. Every reply on this request reached the customer.</Text>
               ) : null}

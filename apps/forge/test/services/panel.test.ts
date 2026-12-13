@@ -62,6 +62,22 @@ describe('getPanel', () => {
   });
 });
 
+describe('demo requests', () => {
+  it('tells the panel when the request is demo data with simulated ages', async () => {
+    const raw = f.requests.get('HR-1');
+    if (!raw) throw new Error('no request');
+    raw.issue = {
+      ...raw.issue,
+      properties: { 'earshot-demo': { shiftDays: 2, before: '2026-12-10T00:00:00.000Z' } },
+    };
+    expect(await getPanel(ctx, f.deps)).toMatchObject({ kind: 'ready', demo: true });
+  });
+
+  it('says nothing about demo data on a real request', async () => {
+    expect(await getPanel(ctx, f.deps)).toMatchObject({ kind: 'ready', demo: false });
+  });
+});
+
 describe('preview', () => {
   it('drops team lines and internal links from the draft reply', async () => {
     const draft = await preview(ctx, 'u:301', f.deps);

@@ -1,4 +1,5 @@
 import type { AuthorKind, Expectation } from '@earshot/engine';
+import type { DemoStatus } from '../services/demo';
 
 /** Pure helpers for the UI Kit screens; kept here so they can be tested without Forge. */
 
@@ -84,4 +85,13 @@ export function liveStatusText(status: LiveStatus): string | null {
  */
 export function rowsKey(rows: { key: string }[]): string {
   return rows.map((row) => row.key).join('|');
+}
+
+/** Shown wherever demo requests appear (spec §13). */
+export const DEMO_NOTE = 'Demo data: ages are simulated.';
+
+export function demoProgressText(status: DemoStatus): string | null {
+  if (status.phase === 'none') return null;
+  if (status.phase === 'loading') return `Loaded ${status.loaded} of ${status.total} requests.`;
+  return 'The demo is ready. Open Fernhill Support (FERN), then Queues, then Customer blind spots.';
 }

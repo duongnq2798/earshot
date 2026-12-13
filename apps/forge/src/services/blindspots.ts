@@ -24,6 +24,8 @@ export interface BlindSpots {
   days: WindowDays;
   unseen: BlindSpotRow[];
   silent: BlindSpotRow[];
+  /** The project is the Earshot demo: its ages are simulated (spec §13). */
+  demo: boolean;
 }
 
 export const windowOf = (days: unknown): WindowDays => WINDOWS.find((w) => w === days) ?? 30;
@@ -63,8 +65,10 @@ export async function listBlindSpots(
     ];
   });
   const isUnseen = (r: BlindSpotRow) => r.id.startsWith('u:');
+  const demo = (await deps.settings.demo())?.projectKey === projectKey;
   return {
     days: window,
+    demo,
     // Resolved requests first: the customer may believe the request was closed without an answer.
     unseen: listed
       .filter(isUnseen)
