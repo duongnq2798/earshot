@@ -1,4 +1,14 @@
 export { adfToText } from './adf.js';
+export { type Decision, decide, LIKELY_MIN, type LlmOutcome } from './decide.js';
+export {
+  buildConfirmRequest,
+  CONFIRM_SYSTEM,
+  LLM_NOTE_MAX,
+  type LlmAnswer,
+  type LlmRequest,
+  type LlmVerdict,
+  parseConfirmReply,
+} from './llm.js';
 export {
   detectLanguage,
   EVIDENCE_MAX,
