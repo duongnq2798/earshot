@@ -49,6 +49,49 @@ describe('scoreNote', () => {
     expect(scoreNote(input).score).toBe(-25);
   });
 
+  it("treats a customer's first name and a comma at the start as a greeting", () => {
+    const result = scoreNote(note('Lee, thanks for joining. I have added you as an approver.'));
+    expect(result.reasons[0]?.text).toBe('Starts with a greeting to Lee (participant)');
+    expect(codes(note('Tom, the logs are in the usual place.'))).toContain('greeting-colleague');
+  });
+
+  it('counts words that point back to what the reader said or owns', () => {
+    expect(
+      codes(note('As you mentioned, the import skips the last row. We are fixing it.')),
+    ).toContain('you-reader');
+    expect(codes(note('The mailbox for your domain is verified at last.'))).toContain('you-reader');
+  });
+
+  it("counts opening thanks for the reader's details, but not the closing thanks", () => {
+    const input = note(
+      'Thank you for the screenshots. The cause is a cached setting on the server.',
+    );
+    expect(scoreNote(input).reasons).toContainEqual(
+      expect.objectContaining({ code: 'reader-thanks', points: 15 }),
+    );
+    expect(codes(note('Thanks for your patience while we checked the server.'))).not.toContain(
+      'reader-thanks',
+    );
+  });
+
+  it('counts "it should work" as an outcome and "reply once it is done" as a follow-up', () => {
+    expect(codes(note('Please clear the cache, it should work afterwards.'))).toContain(
+      'you-outcome',
+    );
+    expect(
+      codes(note('Change the mail setting and reply once it is done, then we check again.')),
+    ).toContain('you-followup');
+  });
+
+  it('sends a note without a greeting that answers the reader to the language model', () => {
+    const result = scoreNote(
+      note(
+        'We traced it: the record for your domain still points at the old server. Please update it and reply once it is done.',
+      ),
+    );
+    expect(result.route).toBe('llm');
+  });
+
   it('caps second person at 30', () => {
     const result = scoreNote(
       note('Please try again. You can now log in. Let us know. Could you confirm?'),

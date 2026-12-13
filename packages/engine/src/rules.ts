@@ -1,6 +1,6 @@
 import type { AuthorKind, Person, Reason } from './types.js';
 
-export const RULES_VERSION = 'rules-1';
+export const RULES_VERSION = 'rules-2';
 export const FINDING_MIN = 60;
 export const LLM_MIN = 30;
 export const RESOLVE_WINDOW_MINUTES = 10;
@@ -47,15 +47,25 @@ const YOU_KINDS: { code: string; text: string; pattern: RegExp }[] = [
     code: 'you-outcome',
     text: 'Tells the reader what changed for them',
     pattern:
-      /\b(?:you\s+(?:can|should|will)\s+now|you'll\s+now|you(?:'ll|\s+will)\s+(?:be\s+able|see|receive|get)|your\s+(?:account|data|export|access|report|invoice|request|issue|ticket|password|license|subscription|dashboard)\s+(?:is|has\s+been|was|should))\b/i,
+      /\b(?:it\s+should\s+(?:now\s+)?work|you\s+(?:can|should|will)\s+now|you'll\s+now|you(?:'ll|\s+will)\s+(?:be\s+able|see|receive|get)|your\s+(?:account|data|export|access|report|invoice|request|issue|ticket|password|license|subscription|dashboard)\s+(?:is|has\s+been|was|should))\b/i,
   },
   {
     code: 'you-followup',
     text: 'Invites the reader to reply',
     pattern:
-      /\b(?:let\s+us\s+know|reach\s+out|get\s+back\s+to\s+us|feel\s+free|don't\s+hesitate|reply\s+to\s+this)\b/i,
+      /\b(?:let\s+us\s+know|reach\s+out|get\s+back\s+to\s+us|feel\s+free|don't\s+hesitate|reply\s+to\s+this|reply\s+(?:once|when))\b/i,
+  },
+  {
+    code: 'you-reader',
+    text: "Points back to the reader's own words or things",
+    pattern:
+      /\b(?:as\s+you\s+(?:described|mentioned|asked|requested|reported|said)|your\s+(?:message|e-?mail|domain|mailbox|site|users?|order|device|laptop|link|details|screenshots?))\b/i,
   },
 ];
+
+/** Thanks for what the reader sent, at the very start (closing thanks are counted by CLOSING). */
+const READER_THANKS =
+  /^\s*(?:thanks|thank\s+you|many\s+thanks)\s+(?:so\s+much\s+)?for\s+(?:the|your|sending|sharing)\b(?!\s+(?:patience|waiting))/i;
 
 const CLOSING =
   /\b(?:thanks?\s+(?:you\s+)?(?:so\s+much\s+)?for\s+(?:your\s+patience|reaching\s+out|waiting|bearing\s+with\s+us)|kind\s+regards|best\s+regards|warm\s+regards|many\s+thanks|(?:sorry|apologies)\s+for\s+the\s+(?:inconvenience|wait|delay)|apologi[sz]e\s+for\s+the\s+(?:inconvenience|wait|delay))\b/i;
@@ -91,7 +101,8 @@ function greeted(text: string, names: string[]): string | null {
   for (const name of names) {
     const first = firstName(name);
     if (first.length < 2) continue;
-    if (new RegExp(`${GREETING}${escapeRegex(first)}(?!\\p{L})`, 'iu').test(text)) return name;
+    const opener = `(?:${GREETING}${escapeRegex(first)}(?!\\p{L})|^\\s*${escapeRegex(first)}\\s*,)`;
+    if (new RegExp(opener, 'iu').test(text)) return name;
   }
   return null;
 }
@@ -161,6 +172,10 @@ export function scoreNote(input: NoteInput): RuleResult {
       add(kind.code, 15, `${kind.text}: "${match[0]}"`, sentenceWith(match[0]));
       youPoints += 15;
     }
+  }
+
+  if (READER_THANKS.test(text)) {
+    add('reader-thanks', 15, 'Opens by thanking the reader for what they sent');
   }
 
   const closing = text.match(CLOSING);

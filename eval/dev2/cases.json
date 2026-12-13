@@ -1,0 +1,335 @@
+[
+  {
+    "id": "d2-01",
+    "style": "named greeting to the reporter",
+    "label": "customer",
+    "reporter": "Marta Holloway",
+    "colleagues": ["Priya Raman", "Tomas Weber"],
+    "text": "Hi Marta, thanks for the screenshots. I reset the sync token on your workspace just now, so please sign out and back in and tell me whether the missing invoices show up again."
+  },
+  {
+    "id": "d2-02",
+    "style": "greeting to a participant",
+    "label": "customer",
+    "reporter": "Gordon Pike",
+    "participants": ["Lena Ortiz", "Sam Whitaker"],
+    "colleagues": ["Priya Raman"],
+    "text": "Hello Lena, since you are the billing contact on this request, could you confirm that the card ending 4417 is still the one to use? Once I hear from you I will process the renewal."
+  },
+  {
+    "id": "d2-03",
+    "style": "generic greeting",
+    "label": "customer",
+    "reporter": "Ines Calder",
+    "colleagues": ["Tomas Weber"],
+    "text": "Hi there, quick update from our side: the fix went out this morning and exports should now finish in under a minute. Let us know if anything still looks slow."
+  },
+  {
+    "id": "d2-04",
+    "style": "no greeting",
+    "label": "customer",
+    "reporter": "Jonas Fairbanks",
+    "colleagues": ["Priya Raman", "Chidi Okafor"],
+    "text": "We found the cause: your domain's DNS record still pointed at the old mail server. Please update the MX entry to the value in the attached guide and reply when it is done, then we will re-run the verification."
+  },
+  {
+    "id": "d2-05",
+    "style": "terse one-liner",
+    "label": "customer",
+    "reporter": "Amelia Strand",
+    "colleagues": ["Chidi Okafor"],
+    "text": "Please try again now, it should work."
+  },
+  {
+    "id": "d2-06",
+    "style": "long multi-paragraph",
+    "label": "customer",
+    "reporter": "Rafael Duquesne",
+    "participants": ["Hana Lindqvist"],
+    "colleagues": ["Priya Raman", "Tomas Weber"],
+    "text": "Dear Rafael,\n\nThank you for your patience while we looked into the duplicate charges. We reviewed your account history and can confirm that two payments were taken on 3 March because the first attempt was retried by the payment processor after a timeout.\n\nThe second payment of 49.00 has been refunded in full. Refunds normally appear within five to seven business days, though some banks take a little longer. If you do not see it by the end of next week, please send us a statement line and we will trace it with the processor.\n\nWe have also turned on a safeguard so that retries on your plan can no longer produce a second charge. I am sorry for the trouble this caused.\n\nKind regards,\nSupport"
+  },
+  {
+    "id": "d2-07",
+    "style": "Spanish",
+    "label": "customer",
+    "reporter": "Valeria Montoya",
+    "colleagues": ["Chidi Okafor"],
+    "text": "Hola Valeria, ya hemos restablecido el acceso a tu cuenta. Por favor, prueba a iniciar sesión con la contraseña temporal que te enviamos por correo y cámbiala en cuanto entres."
+  },
+  {
+    "id": "d2-08",
+    "style": "German",
+    "label": "customer",
+    "reporter": "Klaus Brandt",
+    "colleagues": ["Tomas Weber"],
+    "text": "Guten Tag Herr Brandt, vielen Dank für Ihre Geduld. Das Problem mit dem Export ist behoben. Bitte laden Sie die Seite neu und teilen Sie uns mit, ob die Datei jetzt vollständig ist."
+  },
+  {
+    "id": "d2-09",
+    "style": "French",
+    "label": "customer",
+    "reporter": "Camille Fournier",
+    "colleagues": ["Priya Raman"],
+    "text": "Bonjour Camille, nous avons bien reçu votre demande. Pourriez-vous nous envoyer une capture d'écran du message d'erreur afin que nous puissions reproduire le problème de notre côté ?"
+  },
+  {
+    "id": "d2-10",
+    "style": "Italian",
+    "label": "customer",
+    "reporter": "Giulia Ferrante",
+    "colleagues": ["Chidi Okafor"],
+    "text": "Buongiorno Giulia, abbiamo aggiornato il suo piano come richiesto. La nuova fattura sarà disponibile nel suo account entro domani; se non la vede, ci scriva pure qui."
+  },
+  {
+    "id": "d2-11",
+    "style": "Portuguese",
+    "label": "customer",
+    "reporter": "Thiago Bastos",
+    "colleagues": ["Tomas Weber"],
+    "text": "Olá Thiago, o seu pedido de alteração de e-mail foi concluído. Pode agora iniciar sessão com o novo endereço, e por favor diga-nos se receber o código de confirmação."
+  },
+  {
+    "id": "d2-12",
+    "style": "written by automation or an AI agent",
+    "label": "customer",
+    "reporter": "Oscar Lindgren",
+    "authorKind": "automation",
+    "colleagues": ["Priya Raman"],
+    "text": "Hello Oscar, this is an automated message. We have received your request and a team member will reply within one business day. In the meantime you can check the status page at https://example.com/status for known incidents."
+  },
+  {
+    "id": "d2-13",
+    "style": "resolved within 5 minutes of the note",
+    "label": "customer",
+    "reporter": "Nadia Petrov",
+    "resolvedAfterMinutes": 2,
+    "colleagues": ["Chidi Okafor"],
+    "text": "Done, your license seat has been reassigned. Thanks for reaching out!"
+  },
+  {
+    "id": "d2-14",
+    "style": "a customer note that also contains a line for the team",
+    "label": "customer",
+    "reporter": "Walter Eastman",
+    "colleagues": ["Priya Raman", "Tomas Weber"],
+    "text": "Hi Walter, I have extended your trial by 14 days so you can finish testing the import. You will see the new end date on your billing page tomorrow.\n\n(Tomas, please set a reminder to follow up with him on the 20th.)"
+  },
+  {
+    "id": "d2-15",
+    "style": "no greeting",
+    "label": "customer",
+    "reporter": "Sofia Lund",
+    "participants": ["Erik Lund"],
+    "colleagues": ["Chidi Okafor"],
+    "text": "Thanks for the details. As you described, the report fails only when the date range crosses a year boundary. We can reproduce it, and a fix is planned for the next release. Until then, running two separate reports and combining them in a spreadsheet will give you the same numbers."
+  },
+  {
+    "id": "d2-16",
+    "style": "terse one-liner",
+    "label": "customer",
+    "reporter": "Dmitri Aaltonen",
+    "colleagues": ["Tomas Weber"],
+    "text": "Could you share the exact time the error appeared? Thanks."
+  },
+  {
+    "id": "d2-17",
+    "style": "greeting to a participant",
+    "label": "customer",
+    "reporter": "Beatrice Cole",
+    "participants": ["Marcus Yeo", "Ruth Adeyemi"],
+    "colleagues": ["Priya Raman"],
+    "text": "Marcus, thank you for joining the thread. I have added you as an approver on the request as you asked, so the next confirmation email will reach you directly."
+  },
+  {
+    "id": "d2-18",
+    "style": "a quote of the customer's words inside a customer note",
+    "label": "customer",
+    "reporter": "Leon Achterberg",
+    "colleagues": ["Chidi Okafor"],
+    "text": "Hi Leon, you wrote that \"the dashboard shows zero orders since Monday\". We found that a filter was saved on your view, which hid everything older than three days. I cleared it, so please reload and check."
+  },
+  {
+    "id": "d2-19",
+    "style": "generic greeting",
+    "label": "customer",
+    "reporter": "Yasmin Haddad",
+    "colleagues": ["Tomas Weber"],
+    "text": "Hello, apologies for the delay on this one!! We had a short outage on our side and your message was stuck in the queue. It is sorted now, and your password link is attached to this email."
+  },
+  {
+    "id": "d2-20",
+    "style": "resolved within 5 minutes of the note",
+    "label": "customer",
+    "reporter": "Pedro Villanueva",
+    "resolvedAfterMinutes": 4,
+    "colleagues": ["Priya Raman"],
+    "text": "Hola Pedro, listo: he activado la opción de exportación en tu cuenta. Recarga la página y deberías verla en el menú."
+  },
+  {
+    "id": "d2-21",
+    "style": "generic greeting",
+    "label": "colleague",
+    "reporter": "Marta Holloway",
+    "colleagues": ["Priya Raman", "Tomas Weber", "Chidi Okafor"],
+    "text": "Hello team, this customer has written in three times today about the same invoice problem. Let's pick one owner so she doesn't get conflicting answers."
+  },
+  {
+    "id": "d2-22",
+    "style": "generic greeting",
+    "label": "colleague",
+    "reporter": "Gordon Pike",
+    "colleagues": ["Priya Raman", "Tomas Weber"],
+    "text": "Hi there folks, looking for a second pair of eyes on this refund before I send it. The amount looks higher than the plan price and I can't tell why."
+  },
+  {
+    "id": "d2-23",
+    "style": "a note to colleagues that greets a colleague by name",
+    "label": "colleague",
+    "reporter": "Ines Calder",
+    "participants": ["Ravi Kapoor"],
+    "colleagues": ["Priya Raman", "Tomas Weber"],
+    "text": "Priya, this one is yours when you are back tomorrow. I tried the usual cache reset and nothing changed, so I left the notes below."
+  },
+  {
+    "id": "d2-24",
+    "style": "no greeting",
+    "label": "colleague",
+    "reporter": "Jonas Fairbanks",
+    "colleagues": ["Chidi Okafor", "Tomas Weber"],
+    "text": "Root cause is the stale MX record. Fixing on their side is slow, so I'll chase again Thursday and hold the ticket until then."
+  },
+  {
+    "id": "d2-25",
+    "style": "terse one-liner",
+    "label": "colleague",
+    "reporter": "Amelia Strand",
+    "colleagues": ["Chidi Okafor"],
+    "text": "dupe of the export bug, merging"
+  },
+  {
+    "id": "d2-26",
+    "style": "long multi-paragraph",
+    "label": "colleague",
+    "reporter": "Rafael Duquesne",
+    "participants": ["Hana Lindqvist"],
+    "colleagues": ["Priya Raman", "Tomas Weber"],
+    "text": "Handover notes for the Duquesne account, since I'm out from Friday.\n\nThe customer is polite but has been burned before: two earlier tickets were closed without a real answer, and he mentions it every time. Please lead with a concrete next step rather than an apology.\n\nWhat I have done so far: confirmed the double charge in the processor dashboard, started the refund (pending approval from finance), and asked engineering whether the retry logic can be disabled for his plan. Nothing has been promised to him about the retry change, so don't commit to it.\n\nWhat is still open: the refund approval, and a reply to Hana, who asked about invoices in a side message. She is not the decision maker, so keep her in the loop but don't take instructions from her.\n\nIf he calls, he prefers mornings."
+  },
+  {
+    "id": "d2-27",
+    "style": "Spanish",
+    "label": "colleague",
+    "reporter": "Valeria Montoya",
+    "colleagues": ["Chidi Okafor", "Priya Raman"],
+    "text": "Chidi, la clienta ya restableció la contraseña por su cuenta, así que podemos cerrar esto. Solo dejo la nota por si vuelve a escribir la semana que viene."
+  },
+  {
+    "id": "d2-28",
+    "style": "German",
+    "label": "colleague",
+    "reporter": "Klaus Brandt",
+    "colleagues": ["Tomas Weber", "Priya Raman"],
+    "text": "Kann jemand von euch kurz in die Logs schauen? Der Export bricht bei diesem Kunden immer nach etwa 30 Sekunden ab, und ich finde keinen Fehler im Frontend."
+  },
+  {
+    "id": "d2-29",
+    "style": "French",
+    "label": "colleague",
+    "reporter": "Camille Fournier",
+    "colleagues": ["Priya Raman"],
+    "text": "Note interne : cliente un peu agacée, elle a déjà écrit deux fois. Je prépare une réponse, mais je ne l'envoie pas avant d'avoir l'avis de Priya sur le remboursement."
+  },
+  {
+    "id": "d2-30",
+    "style": "Italian",
+    "label": "colleague",
+    "reporter": "Giulia Ferrante",
+    "colleagues": ["Chidi Okafor", "Tomas Weber"],
+    "text": "Ragazzi, attenzione: la cliente ha già un upgrade in sospeso dal mese scorso. Prima di toccare il piano controllate la cronologia, altrimenti rischiamo di fatturare due volte."
+  },
+  {
+    "id": "d2-31",
+    "style": "Portuguese",
+    "label": "colleague",
+    "reporter": "Thiago Bastos",
+    "colleagues": ["Tomas Weber", "Priya Raman"],
+    "text": "Pessoal, o cliente pediu a troca de e-mail, mas a conta está ligada a um login corporativo. Preciso que alguém confirme com a equipe de identidade antes de eu mexer em qualquer coisa."
+  },
+  {
+    "id": "d2-32",
+    "style": "written by automation or an AI agent",
+    "label": "colleague",
+    "reporter": "Oscar Lindgren",
+    "authorKind": "app",
+    "colleagues": ["Priya Raman", "Tomas Weber"],
+    "text": "Triage summary: category = billing, sentiment = frustrated, priority suggestion = high. Similar open tickets: 3. Suggested queue: Billing L2. Confidence 0.82."
+  },
+  {
+    "id": "d2-33",
+    "style": "resolved within 5 minutes of the note",
+    "label": "colleague",
+    "reporter": "Nadia Petrov",
+    "resolvedAfterMinutes": 3,
+    "colleagues": ["Chidi Okafor", "Priya Raman"],
+    "text": "Quick FYI for whoever picks up the next one like this: the seat reassign needs the admin flag toggled first, otherwise it silently fails. I just did it by hand."
+  },
+  {
+    "id": "d2-34",
+    "style": "a note to colleagues that uses \"you\"",
+    "label": "colleague",
+    "reporter": "Walter Eastman",
+    "colleagues": ["Tomas Weber", "Chidi Okafor"],
+    "text": "Can you check the import logs for his workspace around 14:10 UTC? I think the job died halfway, but you know the log format better than I do. Let me know what you find and I'll write back to him."
+  },
+  {
+    "id": "d2-35",
+    "style": "a quote of the customer's words inside a colleague note",
+    "label": "colleague",
+    "reporter": "Sofia Lund",
+    "participants": ["Erik Lund"],
+    "colleagues": ["Priya Raman", "Chidi Okafor"],
+    "text": "She says \"this is the third time you have lost my report and I am done\". Sounds like she may churn. Please treat as urgent and don't let this sit over the weekend."
+  },
+  {
+    "id": "d2-36",
+    "style": "a draft for review",
+    "label": "colleague",
+    "reporter": "Dmitri Aaltonen",
+    "colleagues": ["Priya Raman", "Tomas Weber"],
+    "text": "Draft reply, please check before I send:\n\n\"Hi Dmitri, thanks for your patience. We have identified the cause of the login loop and a fix is rolling out today. I will confirm once it is live for your account.\"\n\nIs it OK to promise 'today'?"
+  },
+  {
+    "id": "d2-37",
+    "style": "internal references (ticket numbers, links, on-call, escalation)",
+    "label": "colleague",
+    "reporter": "Beatrice Cole",
+    "colleagues": ["Priya Raman", "Chidi Okafor"],
+    "text": "Escalated to on-call (see INC-4821 at https://example.atlassian.net/browse/INC-4821). Linked to ENG-1093, which tracks the same timeout. Runbook: https://example.com/runbooks/timeouts."
+  },
+  {
+    "id": "d2-38",
+    "style": "a note to colleagues that greets a colleague by name",
+    "label": "colleague",
+    "reporter": "Leon Achterberg",
+    "colleagues": ["Tomas Weber", "Chidi Okafor"],
+    "text": "Thanks Tomas for jumping in on the weekend. Leon's filter issue is cleared, but I'd keep an eye on it, because he has called it a 'bug' twice and may be right about the default view."
+  },
+  {
+    "id": "d2-39",
+    "style": "greeting to a participant",
+    "label": "colleague",
+    "reporter": "Yasmin Haddad",
+    "participants": ["Omar Haddad"],
+    "colleagues": ["Tomas Weber", "Priya Raman"],
+    "text": "Hi Omar, I know you copied in Yasmin's manager, but please don't send him anything yet. Hold for now; I'm checking with Priya on what we can say about the outage. That one is internal for the moment."
+  },
+  {
+    "id": "d2-40",
+    "style": "no greeting",
+    "label": "colleague",
+    "reporter": "Pedro Villanueva",
+    "colleagues": ["Priya Raman"],
+    "text": "Thanks for picking this up, you're a star! I've left the export flag steps in the wiki, so you can skip the manual part next time."
+  }
+]
