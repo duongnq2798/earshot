@@ -31,8 +31,11 @@ describe('manifest', () => {
     expect(manifest.permissions.scopes).toEqual([
       'read:jira-work',
       'write:jira-work',
+      'read:jira-user',
       'read:servicedesk-request',
       'write:servicedesk-request',
+      'manage:servicedesk-customer',
+      'manage:jira-project',
       'storage:app',
     ]);
   });

@@ -1,0 +1,252 @@
+import type { Route } from '@forge/api';
+import { describe, expect, it } from 'vitest';
+import { adfOf, ForgeDemo, organizationsFieldOf, pickRequestType } from '../../src/infra/demo';
+import type { JiraAs, Reply } from '../../src/infra/jira';
+import type { Identity } from '../../src/ports';
+
+type Handler = (path: string, init: { method?: string; body?: unknown }) => Reply;
+type Call = { identity: Identity; path: string; method: string; body?: unknown };
+
+function demoWith(handler: Handler) {
+  const calls: Call[] = [];
+  const jiraAs: JiraAs = (identity) => ({
+    request: async (path: Route, init = {}) => {
+      calls.push({ identity, path: path.value, method: init.method ?? 'GET', body: init.body });
+      return handler(path.value, init);
+    },
+  });
+  return { calls, demo: new ForgeDemo(jiraAs) };
+}
+
+const reply = (status: number, body: unknown = null): Reply => ({ status, body });
+
+describe('ForgeDemo', () => {
+  it('creates the service project from the template, the admin as lead', async () => {
+    const { calls, demo } = demoWith(() => reply(201, { id: 10100, key: 'FERN' }));
+    await demo.createProject({
+      key: 'FERN',
+      name: 'Fernhill Support',
+      template: 'tpl',
+      leadAccountId: 'acc-admin',
+    });
+    expect(calls).toEqual([
+      {
+        identity: 'user',
+        path: '/rest/api/3/project',
+        method: 'POST',
+        body: {
+          key: 'FERN',
+          name: 'Fernhill Support',
+          projectTypeKey: 'service_desk',
+          projectTemplateKey: 'tpl',
+          leadAccountId: 'acc-admin',
+        },
+      },
+    ]);
+  });
+
+  it('finds the desk, a portal request type and the Organizations field', async () => {
+    const { demo } = demoWith((path) => {
+      if (path.startsWith('/rest/servicedeskapi/servicedesk?'))
+        return reply(200, {
+          values: [
+            { id: '4', projectKey: 'HR' },
+            { id: '7', projectKey: 'FERN' },
+          ],
+        });
+      if (path.startsWith('/rest/servicedeskapi/servicedesk/7/requesttype'))
+        return reply(200, {
+          values: [
+            { id: '30', name: 'Emailed request' },
+            { id: '31', name: 'Get IT help' },
+          ],
+        });
+      if (path === '/rest/api/3/field')
+        return reply(200, [
+          { id: 'summary', name: 'Summary' },
+          {
+            id: 'customfield_10002',
+            name: 'Organizations',
+            schema: { custom: 'com.atlassian.servicedesk:sd-customerorganization' },
+          },
+        ]);
+      return reply(404);
+    });
+    expect(await demo.desk('FERN')).toEqual({
+      serviceDeskId: '7',
+      requestTypeId: '31',
+      organizationsField: 'customfield_10002',
+    });
+  });
+
+  it('uses a tagged address when the email already has an account Jira will not look up', async () => {
+    // Live answer (p3-decisions row 3): user search finds no portal customer by email.
+    let creates = 0;
+    const { calls, demo } = demoWith(() => {
+      creates += 1;
+      return creates < 3
+        ? reply(400, { errorMessage: 'An account already exists for this email' })
+        : reply(201, { accountId: 'acc-dana-3' });
+    });
+    expect(await demo.customer('dana.whitfield@example.com', 'Dana Whitfield')).toBe('acc-dana-3');
+    expect(calls.map((c) => (c.body as { email: string }).email)).toEqual([
+      'dana.whitfield@example.com',
+      'dana.whitfield+2@example.com',
+      'dana.whitfield+3@example.com',
+    ]);
+    expect(calls.every((c) => c.path === '/rest/servicedeskapi/customer')).toBe(true);
+  });
+
+  it('stops after the fifth tagged address', async () => {
+    const { calls, demo } = demoWith(() => reply(400, { errorMessage: 'exists' }));
+    await expect(demo.customer('dana.whitfield@example.com', 'Dana Whitfield')).rejects.toThrow();
+    expect(calls).toHaveLength(5);
+  });
+
+  it('returns the new account ID of a created customer', async () => {
+    const { demo } = demoWith(() => reply(201, { accountId: 'acc-new' }));
+    expect(await demo.customer('lee.okafor@example.com', 'Lee Okafor')).toBe('acc-new');
+  });
+
+  it('raises a request on behalf of the customer, with participants', async () => {
+    const { calls, demo } = demoWith(() => reply(201, { issueKey: 'FERN-1', issueId: '10200' }));
+    const created = await demo.raise({
+      serviceDeskId: '7',
+      requestTypeId: '31',
+      summary: 'CSV export fails',
+      description: 'It stops halfway.',
+      onBehalfOf: 'acc-dana',
+      participants: ['acc-lee'],
+    });
+    expect(created).toEqual({ issueKey: 'FERN-1', issueId: '10200' });
+    expect(calls[0]?.body).toEqual({
+      serviceDeskId: '7',
+      requestTypeId: '31',
+      requestFieldValues: { summary: 'CSV export fails', description: 'It stops halfway.' },
+      raiseOnBehalfOf: 'acc-dana',
+      requestParticipants: ['acc-lee'],
+    });
+  });
+
+  it('posts replies and notes as the admin and the bot note as the app', async () => {
+    const { calls, demo } = demoWith(() => reply(201, { id: '1' }));
+    await demo.comment('FERN-1', 'Fixed.', 'public');
+    await demo.comment('FERN-1', 'Hi Dana', 'internal');
+    await demo.comment('FERN-3', 'Hi Nina', 'app-internal');
+    expect(calls.map((c) => [c.identity, c.path, c.body])).toEqual([
+      ['user', '/rest/servicedeskapi/request/FERN-1/comment', { body: 'Fixed.', public: true }],
+      ['user', '/rest/servicedeskapi/request/FERN-1/comment', { body: 'Hi Dana', public: false }],
+      [
+        'app',
+        '/rest/api/3/issue/FERN-3/comment',
+        {
+          body: adfOf('Hi Nina'),
+          properties: [{ key: 'sd.public.comment', value: { internal: true } }],
+        },
+      ],
+    ]);
+  });
+
+  it('resolves through the Done transition with the resolution its screen offers', async () => {
+    const { calls, demo } = demoWith((_path, init) => {
+      if (init.method === 'POST') return reply(204);
+      return reply(200, {
+        transitions: [
+          { id: '11', to: { statusCategory: { key: 'indeterminate' } } },
+          {
+            id: '21',
+            to: { statusCategory: { key: 'done' } },
+            fields: {
+              resolution: {
+                allowedValues: [
+                  { id: '5', name: "Won't do" },
+                  { id: '1', name: 'Done' },
+                ],
+              },
+            },
+          },
+        ],
+      });
+    });
+    await demo.resolve('FERN-2');
+    expect(calls[1]?.body).toEqual({
+      transition: { id: '21' },
+      fields: { resolution: { id: '1' } },
+    });
+  });
+
+  it('resolves rather than cancels when both lead to a done status', async () => {
+    // Live answer (p3-decisions row 7): "Cancel request" is a done transition too.
+    const { calls, demo } = demoWith((_path, init) => {
+      if (init.method === 'POST') return reply(204);
+      return reply(200, {
+        transitions: [
+          { id: '901', name: 'Cancel request', to: { statusCategory: { key: 'done' } } },
+          { id: '761', name: 'Resolve this issue', to: { statusCategory: { key: 'done' } } },
+        ],
+      });
+    });
+    await demo.resolve('FERN-2');
+    expect(calls[1]?.body).toEqual({ transition: { id: '761' } });
+  });
+
+  it('retries once with Done when the screen asks for a resolution it did not list', async () => {
+    let posts = 0;
+    const { calls, demo } = demoWith((_path, init) => {
+      if (init.method !== 'POST')
+        return reply(200, { transitions: [{ id: '21', to: { statusCategory: { key: 'done' } } }] });
+      posts += 1;
+      return posts === 1
+        ? reply(400, { errors: { resolution: 'Resolution is required.' } })
+        : reply(204);
+    });
+    await demo.resolve('FERN-2');
+    expect(calls.at(-1)?.body).toEqual({
+      transition: { id: '21' },
+      fields: { resolution: { name: 'Done' } },
+    });
+  });
+
+  it('moves the project to the trash and treats missing things as already removed', async () => {
+    const { calls, demo } = demoWith(() => reply(404));
+    await demo.deleteProject('FERN');
+    await demo.deleteOrganization('12');
+    expect(calls.map((c) => [c.method, c.path])).toEqual([
+      ['DELETE', '/rest/api/3/project/FERN?enableUndo=true'],
+      ['DELETE', '/rest/servicedeskapi/organization/12'],
+    ]);
+  });
+
+  it('fails loudly on any other refusal, so the step can be pressed again', async () => {
+    const { demo } = demoWith(() => reply(403));
+    await expect(demo.organization('Kestrel Logistics')).rejects.toThrow('HTTP 403');
+  });
+});
+
+describe('demo helpers', () => {
+  it('finds the Organizations field by its type, whatever the site language', () => {
+    // Live answer (p3-decisions row 1): the field's schema, next to the CSM "Organization" field.
+    const fields = [
+      {
+        id: 'customfield_10839',
+        name: 'Organization',
+        schema: { custom: 'com.atlassian.servicedesk.customer-context:sd-csm-organization' },
+      },
+      {
+        id: 'customfield_10002',
+        name: 'Organisationen',
+        schema: {
+          custom: 'com.atlassian.servicedesk:sd-customer-organizations',
+          items: 'sd-customerorganization',
+        },
+      },
+    ];
+    expect(organizationsFieldOf(fields)).toBe('customfield_10002');
+  });
+
+  it('picks a portal request type and finds no Organizations field when there is none', () => {
+    expect(pickRequestType([{ id: '1', name: 'Emailed request' }])).toBe('1');
+    expect(pickRequestType([])).toBeNull();
+    expect(organizationsFieldOf([{ id: 'summary', name: 'Summary' }])).toBeNull();
+  });
+});

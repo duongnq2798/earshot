@@ -1,4 +1,5 @@
 import type { Deps } from '../ports';
+import { ForgeDemo } from './demo';
 import { ensureSchema, forgeSql } from './forge-sql';
 import { forgeJiraAs } from './jira';
 import {
@@ -33,5 +34,6 @@ export function forgeDeps(): Deps {
     search: new ForgeSearch(forgeJiraAs),
     property: new ForgeProperty(forgeJiraAs, consoleLog),
     projects: new ForgeProjects(forgeJiraAs),
+    demo: new ForgeDemo(forgeJiraAs),
   };
 }

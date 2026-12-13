@@ -6,8 +6,11 @@ permissions:
   scopes:
     - read:jira-work
     - write:jira-work
+    - read:jira-user
     - read:servicedesk-request
     - write:servicedesk-request
+    - manage:servicedesk-customer
+    - manage:jira-project
     - storage:app
 modules:
   trigger:

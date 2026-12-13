@@ -18,6 +18,7 @@ import type {
   VisibleIssue,
 } from '../src/ports';
 
+import { FakeDemo } from './fake-demo';
 import { comment, fixture, NOW, type RequestFixture } from './fixtures';
 
 export * from './fixtures';
@@ -84,6 +85,7 @@ export interface Fakes {
   openKeys: string[];
   clock: { now: string };
   logs: { level: string; message: string; data?: Record<string, unknown> }[];
+  demo: FakeDemo;
 }
 
 export function makeFakes(): Fakes {
@@ -108,7 +110,9 @@ export function makeFakes(): Fakes {
     openKeys: [],
     clock: { now: NOW },
     logs: [],
+    demo: undefined as unknown as FakeDemo,
   };
+  f.demo = new FakeDemo(f);
   let nextComment = 90000;
   const deps: Deps = {
     log: {
@@ -207,6 +211,7 @@ export function makeFakes(): Fakes {
       serviceProjects: async () => [{ key: 'HR', name: 'Human Resources' }],
       isAdmin: async () => true,
     },
+    demo: f.demo,
   };
   // The same object the closures above read, so a test can reassign any field.
   return Object.assign(f, { deps });
