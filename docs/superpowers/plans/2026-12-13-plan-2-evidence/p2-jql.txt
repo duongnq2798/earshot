@@ -1,0 +1,7 @@
+=== 2026-12-13T02:51:49Z
+# JQL: issue.property[earshot].unseen = "true"
+GET /rest/api/3/search/jql?jql=issue.property[earshot].unseen = "true"&fields=key
+issues: ["HR-67"]
+GET /rest/api/3/issue/HR-67/properties/earshot -> value: {"openFindings": 2, "silentOutside": "false", "unseen": "true"}
+(warning 4 and the first note 1 warning are open)
+

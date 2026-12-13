@@ -1,0 +1,14 @@
+=== 2026-12-13T02:46:43Z
+# Post as reply (twice pressed) and Not for the customer
+GET /rest/api/3/issue/HR-67/comment?orderBy=-created&maxResults=4 (id, created, jsdPublic, author.accountType):
+87323 2026-12-12T21:46:07.155-0500 jsdPublic=true  atlassian   (reply from warning 2, buttons pressed twice)
+87322 2026-12-12T21:45:38.823-0500 jsdPublic=true  atlassian   (reply from warning 1, one word added)
+87321 2026-12-12T21:44:41.901-0500 jsdPublic=false atlassian   (note 1, posted again)
+87320 2026-12-12T21:44:03.516-0500 jsdPublic=false atlassian   (team note)
+
+Actions and what the panel showed:
+- Warning 1 (password): the draft held only the note text (no link, no team line); added " Regards."; posted. Panel: "Reply posted to the customer."; warning gone.
+- Warning 2 (laptop, language model path): "Post as reply to customer" double-clicked -> one dialog; the dialog's post button double-clicked -> one public comment; warning gone.
+- Warning 3 (access): "Not for the customer" -> "Written to a colleague" (default) -> confirmed; warning gone.
+Warnings tab after the three actions: "Warnings (3)" (note 1 first attempt, note 4, note 5).
+

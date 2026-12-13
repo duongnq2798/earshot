@@ -1,0 +1,32 @@
+=== 2026-12-13T02:48:18Z | exit 0
+$ forge logs -e development --since 10m
+Warning: Your version of Forge CLI is out of date. We recommend you update to the latest version to get the latest features and bug fixes.
+Run npm install -g @forge/cli@latest to update from version 15.1.0 to 16.1.0.
+
+INFO    2026-12-13T02:38:47.670Z 07010329-e7ca-4a26-a3ab-2a8af55e0243 {"level":"info","message":"comment","result":"finding"}
+INFO    2026-12-13T02:43:36.131Z 3a99d8e4-9873-49a0-bccb-2efceab05f4b {"level":"info","message":"comment","result":"finding"}
+INFO    2026-12-13T02:43:54.662Z 936a8b53-891a-442d-b097-fc45af8fc6e1 {"level":"info","message":"comment","result":"finding"}
+INFO    2026-12-13T02:44:05.246Z ae3d1902-f46e-4f37-b681-2bf0d9641de4 {"level":"info","message":"comment","result":"dropped"}
+INFO    2026-12-13T02:44:43.986Z b9b9eaae-ec0e-44cb-8b65-f6dba67f0145 {"level":"info","message":"comment","result":"finding"}
+INFO    2026-12-13T02:46:55.840Z db1c8b2d-d7e9-4262-8b6c-b713d895957f {"level":"info","message":"comment","result":"queued"}
+INFO    2026-12-13T02:46:59.840Z be482bc7-111b-4c74-b8bf-549fc2789914 {"level":"info","message":"confirm","result":"finding"}
+INFO    2026-12-13T02:47:27.356Z 7311273c-a150-4fef-aee0-fe0924830d5c {"level":"info","message":"comment","result":"cleared"}
+INFO    2026-12-13T02:47:58.034Z 22c70cea-a1fc-4343-8c8a-916d8a591309 {"level":"info","message":"issue updated","result":"ignored"}
+INFO    2026-12-13T02:47:58.151Z 41a0a04f-e937-4d0c-bd04-88a25f96b220 {"level":"info","message":"issue updated","result":"ignored"}
+INFO    2026-12-13T02:47:58.968Z 1090fb59-07b5-462e-8b37-8d1e2130e67d {"level":"info","message":"comment deleted","result":"not-found"}
+
+=== 2026-12-13T02:48:29Z
+# Which events fire for edit, change to public and delete
+Changes made through the REST API (PUT/DELETE /rest/api/3/issue/HR-67/comment/{id}), 30 s apart:
+- 02:46:53 edit note 4 (87318), still internal: one word added ("again").
+- 02:47:24 note 5 (87319) changed to public (sd.public.comment internal:false); jsdPublic is now true.
+- ~02:47:57 team note (87320) deleted.
+
+Trigger lines seen (forge logs, UTC):
+- edit: 02:46:55.840 "comment" queued, then 02:46:59.840 "confirm" finding. The edit fires avi:jira:commented:issue;
+  the note was checked again and kept as one warning (no duplicate: the Warnings count did not rise).
+- change to public: 02:47:27.356 "comment" cleared. Changing to public also fires avi:jira:commented:issue;
+  warning 5 disappeared from the open panel without a reload (Warnings 3 -> 2).
+- delete: 02:47:58.968 "comment deleted" not-found (the team note had no finding), plus two "issue updated" ignored lines.
+Warning 4 is still shown after the edit (the note is still internal).
+

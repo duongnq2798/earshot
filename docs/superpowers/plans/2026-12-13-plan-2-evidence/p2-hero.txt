@@ -1,0 +1,50 @@
+=== 2026-12-13T02:44:31Z | exit 0
+$ forge logs -e development --since 15m
+Warning: Your version of Forge CLI is out of date. We recommend you update to the latest version to get the latest features and bug fixes.
+Run npm install -g @forge/cli@latest to update from version 15.1.0 to 16.1.0.
+
+WARN    2026-12-13T02:34:51.838Z 09a9e33b-4fbc-40f0-bb31-b9ab9cd152f7 {"level":"warn","message":"comment failed","error":"ForgeSQLError"}
+INFO    2026-12-13T02:34:53.856Z 318d19a7-33dd-44c9-9be1-b5d50c2c1edb {"level":"info","message":"migrations applied","applied":["v001_create_finding","v002_index_finding_issue","v003_index_finding_project","v004_create_llm_cache","v005_create_usage_day"]}
+INFO    2026-12-13T02:37:32.702Z 484e7f05-57bf-4293-990b-ddcec4b0a6e1 {"level":"info","message":"comment","result":"queued"}
+INFO    2026-12-13T02:37:36.590Z b9a5bc49-4fa7-4ddc-8e61-5ed52362e112 {"level":"info","message":"confirm","result":"finding"}
+INFO    2026-12-13T02:38:47.670Z 07010329-e7ca-4a26-a3ab-2a8af55e0243 {"level":"info","message":"comment","result":"finding"}
+INFO    2026-12-13T02:43:36.131Z 3a99d8e4-9873-49a0-bccb-2efceab05f4b {"level":"info","message":"comment","result":"finding"}
+INFO    2026-12-13T02:43:54.662Z 936a8b53-891a-442d-b097-fc45af8fc6e1 {"level":"info","message":"comment","result":"finding"}
+INFO    2026-12-13T02:44:05.246Z ae3d1902-f46e-4f37-b681-2bf0d9641de4 {"level":"info","message":"comment","result":"dropped"}
+
+=== 2026-12-13T02:44:54Z | exit 0
+$ forge logs -e development --since 3m
+Warning: Your version of Forge CLI is out of date. We recommend you update to the latest version to get the latest features and bug fixes.
+Run npm install -g @forge/cli@latest to update from version 15.1.0 to 16.1.0.
+
+INFO    2026-12-13T02:43:36.131Z 3a99d8e4-9873-49a0-bccb-2efceab05f4b {"level":"info","message":"comment","result":"finding"}
+INFO    2026-12-13T02:43:54.662Z 936a8b53-891a-442d-b097-fc45af8fc6e1 {"level":"info","message":"comment","result":"finding"}
+INFO    2026-12-13T02:44:05.246Z ae3d1902-f46e-4f37-b681-2bf0d9641de4 {"level":"info","message":"comment","result":"dropped"}
+INFO    2026-12-13T02:44:43.986Z b9b9eaae-ec0e-44cb-8b65-f6dba67f0145 {"level":"info","message":"comment","result":"finding"}
+
+=== 2026-12-13T02:45:06Z
+# Hero flow: comment created vs finding saved, five notes
+Comments on HR-67 (id, created), posted as internal notes by the agent through the service desk API (public:false):
+87315 2026-12-12T21:34:47-0500  note 1 (first attempt)
+87316 2026-12-12T21:37:29-0500  note 2
+87317 2026-12-12T21:38:44-0500  note 3
+87318 2026-12-12T21:43:32-0500  note 4
+87319 2026-12-12T21:43:52-0500  note 5
+87320 2026-12-12T21:44:03-0500  team note
+87321 2026-12-12T21:44:41-0500  note 1 (same text, posted again)
+
+| Note | Comment created (UTC) | Finding log line (UTC) | Latency s | Shown in open panel without reload |
+|---|---|---|---|---|
+| 1 first attempt | 02:34:47 | 02:34:51.838 "comment failed" ForgeSQLError | miss | panel not open; shown later when the panel opened (catch-up) |
+| 1 again | 02:44:41 | 02:44:43.986 comment finding | 3.0 | yes, 4 s after posting (Realtime) |
+| 2 | 02:37:29 | 02:37:36.590 confirm finding (language model path) | 7.6 | panel not open |
+| 3 | 02:38:44 | 02:38:47.670 comment finding | 3.7 | yes, but only at the 30 s poll (no Realtime event seen) |
+| 4 | 02:43:32 | 02:43:36.131 comment finding | 4.1 | yes, within 10 s |
+| 5 | 02:43:52 | 02:43:54.662 comment finding | 2.7 | yes, 4 s after posting (Realtime) |
+| team note | 02:44:03 | 02:44:05.246 comment dropped | - | no warning (correct) |
+
+Median latency over the five findings: 3.7 s (goal: at most 15 s).
+Miss: the first note after the very first install failed with ForgeSQLError 4 s after install; migrations were applied 2 s later
+("migrations applied" at 02:34:53.856). The same text posted later raised its warning in 3.0 s.
+Created times have one-second precision, so latencies are up to 1 s high.
+

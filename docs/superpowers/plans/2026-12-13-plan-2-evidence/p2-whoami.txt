@@ -1,0 +1,8 @@
+=== 2026-12-13T02:30:26Z | exit 0
+$ forge whoami
+Warning: Your version of Forge CLI is out of date. We recommend you update to the latest version to get the latest features and bug fixes.
+Run npm install -g @forge/cli@latest to update from version 15.1.0 to 16.1.0.
+
+Logged in as <name> (<email>)
+Account ID: <account-id>
+

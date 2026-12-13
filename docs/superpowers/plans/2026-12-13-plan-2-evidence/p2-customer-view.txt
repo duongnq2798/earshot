@@ -1,0 +1,23 @@
+=== 2026-12-13T02:49:02Z
+# Customer's view tab on the test request
+Customer's view tab on HR-67 (names replaced by roles; request title not copied), rows in the order shown:
+When (UTC) | What happened | Email to the customer
+2026-12-13 02:47 | Agent changed a note to public "Hi <reporter>, I have fixed the payslip address. ..." | Unknown: changing a note to public notifies customers only if "Public comment edited" is on
+2026-12-13 02:43 | Internal note by Agent (not visible to the customer) "Hi <reporter>, your leave request is approved. ... Thanks again for waiting." | No email: internal note
+2026-12-13 02:44 | Internal note by Agent (not visible to the customer) "Hi <reporter>, I have reset your password. ..." | No email: internal note
+2026-12-13 02:45 | Agent replied to the customer "Hi <reporter>, I have reset your password. ... Regards." | Expected: email to <reporter> (reporter)
+2026-12-13 02:46 | Agent replied to the customer "Hi <reporter>, the replacement laptop is ready at the front desk. ..." | Expected: email to <reporter> (reporter)
+2026-12-13 02:38 | Internal note by Agent (not visible to the customer) "Hello <reporter>, we have updated your access. ..." | No email: internal note
+2026-12-13 02:37 | Internal note by Agent (not visible to the customer) "Hi <reporter>, the replacement laptop is ready at the front desk. ..." | No email: internal note
+2026-12-13 02:34 | Internal note by Agent (not visible to the customer) "Hi <reporter>, I have reset your password. ..." | No email: internal note
+2026-12-13 01:13 | Agent replied to the customer "Probe public reply" | Expected: email to <reporter> (reporter)
+2026-12-13 01:13 | Internal note by Agent (not visible to the customer) "Probe internal note" | No email: internal note
+2025-09-25 21:08 | Internal note by Automation for Jira (not visible to the customer) "You can integrate with Docusign ..." | No email: internal note
+2025-04-19 20:03 | Automation for Jira replied to the customer "We're excited to have <new hire> start! ..." | Expected: email to <reporter> (reporter)
+2025-04-19 20:03 | Status shown to the customer: In Progress (by its customer-facing name today) | Expected: email to <reporter> (reporter)
+2025-04-19 20:02 | Status shown to the customer: Implementing (by its customer-facing name today) | Expected: email to <reporter> (reporter)
+2025-04-19 20:02 | <reporter> raised the request | Expected: email to <reporter> (reporter)
+Footer: Earshot can't see unsubscribes or delivery.
+
+Labels and footer match the spec. Finding: rows 2 to 5 are not in time order (02:43, 02:44, 02:45, 02:46 between 02:47 and 02:38).
+

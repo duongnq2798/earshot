@@ -1,0 +1,17 @@
+=== 2026-12-13T02:53:28Z
+# Customer blind spots page and admin page
+HR project -> Queues -> Customer blind spots (window: Last 30 days):
+Replies the customer never saw (2)
+Request | The note | Age
+HR-67 <request title> | "Hi <reporter>, your leave request is approved." | today
+HR-67 <request title> | "Hi <reporter>, I have reset your password." | today
+Busy inside, silent outside (0)
+Request | What the customer is missing | Waiting
+Nothing here. Customers can see every reply.
+
+Jira settings -> Apps -> Earshot:
+Projects: chose Human Resources (HR), kept the defaults, pressed Save project settings -> "Saved the settings for HR."
+Health:
+Language model calls today (2026-12-13): 2 of 200
+Earshot has not had to work on rules alone.
+

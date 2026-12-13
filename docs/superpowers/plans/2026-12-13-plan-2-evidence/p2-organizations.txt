@@ -1,0 +1,5 @@
+=== 2026-12-13T02:55:29Z
+# Changelog item for adding an organization
+GET /rest/servicedeskapi/servicedesk/4/organization (HR service desk): values: [] (no organization).
+Not checked: the HR project has no organization. The Organizations branch of historyEvents stays as written and unverified (decision 12 stands open for Plan 3).
+

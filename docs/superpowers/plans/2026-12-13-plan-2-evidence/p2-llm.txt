@@ -1,0 +1,19 @@
+=== 2026-12-13T02:54:40Z | exit 0
+$ forge logs -e development --since 5m
+Warning: Your version of Forge CLI is out of date. We recommend you update to the latest version to get the latest features and bug fixes.
+Run npm install -g @forge/cli@latest to update from version 15.1.0 to 16.1.0.
+
+INFO    2026-12-13T02:53:55.775Z 6edbbe5e-6fce-4ef3-95a5-39e9461f96bc {"level":"info","message":"comment","result":"queued"}
+INFO    2026-12-13T02:53:59.806Z f19d1d01-6b9e-47df-af88-3d21f8189cec {"level":"info","message":"confirm","result":"finding"}
+
+=== 2026-12-13T02:55:16Z
+# Health tab after one borderline note
+Borderline note "Hi <reporter>, your laptop is ready." posted as an internal note on HR-67 (comment 87324, created 02:53:52 UTC).
+Logs: 02:53:55.775 "comment" queued; 02:53:59.806 "confirm" finding (language model call took about 4 s; 7.8 s from note to finding).
+The open panel showed the new warning without a reload (Warnings 2 -> 3) while the Customer's view tab was open;
+its new row was at the top and the rows stayed in time order after the in-place refresh.
+Health tab after reload:
+Language model calls today (2026-12-13): 3 of 200
+Earshot has not had to work on rules alone.
+(Before the note it read 2 of 200: one call for note 2, one for the edited note 4.)
+
