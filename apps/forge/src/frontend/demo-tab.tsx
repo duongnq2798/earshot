@@ -60,7 +60,7 @@ export function DemoTab(props: { onMessage: (ok: boolean, text: string) => void 
   return (
     <Stack space="space.200">
       <Text>
-        Set up the demo creates the service project Fernhill Support ({status.projectKey}) with
+        Set up the demo creates the service project {status.projectName} ({status.projectKey}) with
         three fictional customer organizations, 8 customers at example.com and {status.total}{' '}
         requests: 5 replies the customer never saw, 3 requests that went silent and 10 notes written
         to colleagues. It takes about two minutes. Comments cannot be backdated, so demo requests

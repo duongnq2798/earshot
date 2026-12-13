@@ -72,11 +72,12 @@ export class ForgeDemo implements DemoPort {
     return this.jiraAs('app');
   }
 
-  async projectExists(key: string): Promise<boolean> {
-    const reply = await this.app.request(route`/rest/api/3/project/${key}`);
-    if (reply.status === 404) return false;
-    check(reply, 'project read');
-    return true;
+  async keyTaken(key: string): Promise<boolean> {
+    // GET project/{key} answers 404 for a project in the trash, which still holds the key.
+    const reply = await this.app.request(route`/rest/api/3/projectvalidate/key?key=${key}`);
+    check(reply, 'project key check');
+    const errors = (reply.body as { errors?: { projectKey?: unknown } } | null)?.errors;
+    return typeof errors?.projectKey === 'string' && errors.projectKey.length > 0;
   }
 
   async createProject(input: {

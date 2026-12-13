@@ -21,6 +21,23 @@ function demoWith(handler: Handler) {
 const reply = (status: number, body: unknown = null): Reply => ({ status, body });
 
 describe('ForgeDemo', () => {
+  it('reads a key as taken when Jira says a project uses it, in the trash too', async () => {
+    const { calls, demo } = demoWith((path) =>
+      path.endsWith('key=FERN')
+        ? reply(200, {
+            errorMessages: [],
+            errors: { projectKey: "Project 'Fernhill Support' uses this project key." },
+          })
+        : reply(200, { errorMessages: [], errors: {} }),
+    );
+    expect(await demo.keyTaken('FERN')).toBe(true);
+    expect(await demo.keyTaken('FERN2')).toBe(false);
+    expect(calls.map((c) => [c.identity, c.method, c.path])).toEqual([
+      ['app', 'GET', '/rest/api/3/projectvalidate/key?key=FERN'],
+      ['app', 'GET', '/rest/api/3/projectvalidate/key?key=FERN2'],
+    ]);
+  });
+
   it('sets up the project, customers and organizations as the app, and writes to requests as the admin', async () => {
     // Live (p3 decisions row 11): even after consent, asUser() on
     // /rest/api/3/project/{key} answers NEEDS_AUTHENTICATION_ERR while issue calls work.
@@ -51,7 +68,7 @@ describe('ForgeDemo', () => {
       if (init.method === 'DELETE') return reply(204);
       return reply(path.startsWith('/rest/api/3/project/') ? 404 : 204);
     });
-    await demo.projectExists('FERN');
+    await demo.keyTaken('FERN');
     await demo.desk('FERN').catch(() => undefined);
     await demo.organization('Kestrel Logistics');
     await demo.shareOrganization('7', '36');

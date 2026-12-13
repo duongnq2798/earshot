@@ -1,10 +1,13 @@
 import {
   customerOf,
   DEMO_CUSTOMERS,
+  DEMO_KEY_TRIES,
   DEMO_ORGANIZATIONS,
   DEMO_PROJECT,
   DEMO_REQUESTS,
   type DemoRequest,
+  demoProjectAt,
+  demoProjectName,
 } from '../domain/demo-data';
 import type { DemoRequestState, DemoState } from '../domain/demo-state';
 import type { Deps } from '../ports';
@@ -22,24 +25,36 @@ export type DemoPhase = 'none' | 'loading' | 'ready';
 export interface DemoStatus {
   phase: DemoPhase;
   projectKey: string;
+  projectName: string;
   loaded: number;
   total: number;
   /** Demo customer accounts on this site; Jira has no way for an app to delete them. */
   customersKept: number;
 }
 
-export const PROJECT_TAKEN = `A project with the key ${DEMO_PROJECT.key} already exists. Earshot sets up its demo only in a new ${DEMO_PROJECT.key} project: rename or delete that project first.`;
+export const PROJECT_TAKEN = `Projects already use the keys ${DEMO_PROJECT.key} to ${demoProjectAt(DEMO_KEY_TRIES).key}, some perhaps in the Jira trash. Earshot sets up its demo only in a new project: delete one of those projects for good, then press again.`;
 const NO_DEMO = 'There is no Earshot demo to remove.';
 
 async function status(state: DemoState | null, deps: Deps): Promise<DemoStatus> {
   const customers = await deps.settings.demoCustomers();
+  const projectKey = state?.projectKey ?? DEMO_PROJECT.key;
   return {
     phase: state === null ? 'none' : state.finishedAt ? 'ready' : 'loading',
-    projectKey: state?.projectKey ?? DEMO_PROJECT.key,
+    projectKey,
+    projectName: demoProjectName(projectKey),
     loaded: state ? Object.values(state.requests).filter((r) => r.done).length : 0,
     total: DEMO_REQUESTS.length,
     customersKept: Object.keys(customers).length,
   };
+}
+
+/** The first demo key no project uses, live or in the trash: Earshot never touches the others. */
+async function freeDemoProject(deps: Deps): Promise<{ key: string; name: string }> {
+  for (let n = 1; n <= DEMO_KEY_TRIES; n += 1) {
+    const project = demoProjectAt(n);
+    if (!(await deps.demo.keyTaken(project.key))) return project;
+  }
+  throw new UserError(PROJECT_TAKEN);
 }
 
 export async function demoStatus(deps: Deps): Promise<DemoStatus> {
@@ -147,10 +162,14 @@ export async function demoStep(ctx: { accountId: string }, deps: Deps): Promise<
   let state = await deps.settings.demo();
   if (state?.finishedAt) return status(state, deps);
   if (!state) {
-    if (await deps.demo.projectExists(DEMO_PROJECT.key)) throw new UserError(PROJECT_TAKEN);
-    await deps.demo.createProject({ ...DEMO_PROJECT, leadAccountId: ctx.accountId });
+    const project = await freeDemoProject(deps);
+    await deps.demo.createProject({
+      ...project,
+      template: DEMO_PROJECT.template,
+      leadAccountId: ctx.accountId,
+    });
     state = {
-      projectKey: DEMO_PROJECT.key,
+      projectKey: project.key,
       desk: null,
       organizations: {},
       people: false,

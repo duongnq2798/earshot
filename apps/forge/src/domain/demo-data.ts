@@ -9,6 +9,24 @@ export const DEMO_PROJECT = {
   template: 'com.atlassian.servicedesk:simplified-external-service-desk',
 } as const;
 
+/** How many keys Set up the demo tries: FERN, then FERN2 to FERN9. */
+export const DEMO_KEY_TRIES = 9;
+
+/**
+ * The n-th demo project (1-based). A removed demo stays in the Jira trash for 60 days and keeps
+ * its key, so a second setup uses FERN2, named Fernhill Support 2.
+ */
+export function demoProjectAt(n: number): { key: string; name: string } {
+  return n === 1
+    ? { key: DEMO_PROJECT.key, name: DEMO_PROJECT.name }
+    : { key: `${DEMO_PROJECT.key}${n}`, name: `${DEMO_PROJECT.name} ${n}` };
+}
+
+export function demoProjectName(key: string): string {
+  const n = key === DEMO_PROJECT.key ? 1 : Number(key.slice(DEMO_PROJECT.key.length));
+  return Number.isInteger(n) && n >= 1 ? demoProjectAt(n).name : DEMO_PROJECT.name;
+}
+
 export const DEMO_ORGANIZATIONS = [
   'Kestrel Logistics',
   'Harbor & Pine',

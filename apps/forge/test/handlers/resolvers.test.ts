@@ -89,7 +89,7 @@ describe('admin demo calls', () => {
       context: { accountId: 'acc-admin' },
     });
     expect(reply).toMatchObject({ ok: true, data: { phase: 'loading', projectKey: 'FERN' } });
-    expect(f.demo.calls).toEqual(['projectExists', 'createProject']);
+    expect(f.demo.calls).toEqual(['keyTaken', 'createProject']);
   });
 
   it('removes the demo only with the confirmation the page sends', async () => {

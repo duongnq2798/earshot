@@ -16,6 +16,10 @@ export const APP_USER: RawUser = {
  */
 export class FakeDemo implements DemoPort {
   projects = new Set<string>();
+  /** Keys Jira reports in use by projects Earshot did not create here, or by ones in the trash. */
+  taken = new Set<string>();
+  /** Every project Earshot created, in order. */
+  created: { key: string; name: string }[] = [];
   organizations = new Map<string, string>();
   sharedOrganizations = new Set<string>();
   customers = new Map<string, string>();
@@ -49,14 +53,15 @@ export class FakeDemo implements DemoPort {
     return found;
   }
 
-  async projectExists(key: string) {
-    this.call('projectExists');
-    return this.projects.has(key);
+  async keyTaken(key: string) {
+    this.call('keyTaken');
+    return this.projects.has(key) || this.taken.has(key);
   }
 
-  async createProject(input: { key: string }) {
+  async createProject(input: { key: string; name: string }) {
     this.call('createProject');
     this.projects.add(input.key);
+    this.created.push({ key: input.key, name: input.name });
   }
 
   async desk(projectKey: string): Promise<DemoDesk> {
@@ -107,7 +112,7 @@ export class FakeDemo implements DemoPort {
 
   async raise(input: NewDemoRequest) {
     this.call('raise');
-    const project = [...this.projects][0] ?? 'FERN';
+    const project = this.created.at(-1)?.key ?? 'FERN';
     const n = (this.numbers.get(project) ?? 0) + 1;
     this.numbers.set(project, n);
     const issueKey = `${project}-${n}`;

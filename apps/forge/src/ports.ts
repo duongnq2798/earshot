@@ -142,7 +142,8 @@ export interface NewDemoRequest {
 
 /** Jira and JSM writes for Set up the demo and Remove demo data: administration as the app, request writes as the admin. */
 export interface DemoPort {
-  projectExists(key: string): Promise<boolean>;
+  /** Whether a project uses this key: live, or in the trash, where it keeps the key. */
+  keyTaken(key: string): Promise<boolean>;
   createProject(input: {
     key: string;
     name: string;

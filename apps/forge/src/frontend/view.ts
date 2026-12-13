@@ -93,5 +93,5 @@ export const DEMO_NOTE = 'Demo data: ages are simulated.';
 export function demoProgressText(status: DemoStatus): string | null {
   if (status.phase === 'none') return null;
   if (status.phase === 'loading') return `Loaded ${status.loaded} of ${status.total} requests.`;
-  return 'The demo is ready. Open Fernhill Support (FERN), then Queues, then Customer blind spots.';
+  return `The demo is ready. Open ${status.projectName} (${status.projectKey}), then Queues, then Customer blind spots.`;
 }

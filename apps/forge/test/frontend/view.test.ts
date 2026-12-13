@@ -32,13 +32,29 @@ describe('view helpers', () => {
   });
 
   it('describes the demo setup progress', () => {
-    const base = { projectKey: 'FERN', loaded: 0, total: 40, customersKept: 0 };
+    const base = {
+      projectKey: 'FERN',
+      projectName: 'Fernhill Support',
+      loaded: 0,
+      total: 40,
+      customersKept: 0,
+    };
     expect(demoProgressText({ ...base, phase: 'none' })).toBeNull();
     expect(demoProgressText({ ...base, phase: 'loading', loaded: 12 })).toBe(
       'Loaded 12 of 40 requests.',
     );
     expect(demoProgressText({ ...base, phase: 'ready', loaded: 40 })).toBe(
       'The demo is ready. Open Fernhill Support (FERN), then Queues, then Customer blind spots.',
+    );
+    expect(
+      demoProgressText({
+        ...base,
+        phase: 'ready',
+        projectKey: 'FERN2',
+        projectName: 'Fernhill Support 2',
+      }),
+    ).toBe(
+      'The demo is ready. Open Fernhill Support 2 (FERN2), then Queues, then Customer blind spots.',
     );
     expect(DEMO_NOTE).toBe('Demo data: ages are simulated.');
   });

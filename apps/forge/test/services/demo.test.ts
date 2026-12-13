@@ -49,17 +49,32 @@ describe('Set up the demo', () => {
 
   it('creates the project with the admin as lead and every customer in the desk', async () => {
     await setUp();
-    expect(f.demo.calls[0]).toBe('projectExists');
+    expect(f.demo.calls[0]).toBe('keyTaken');
     expect(f.demo.calls[1]).toBe('createProject');
     expect(f.demo.deskCustomers.size).toBe(DEMO_CUSTOMERS.length);
     expect(f.demo.sharedOrganizations.size).toBe(3);
     expect([...f.requests.keys()].filter((k) => k.startsWith('FERN-'))).toHaveLength(40);
   });
 
-  it('refuses to use a FERN project it did not create', async () => {
-    f.demo.projects.add('FERN');
+  it('never uses a FERN key it did not create: sets up in FERN2 when FERN is taken or in the trash', async () => {
+    // Live (p3 decisions row 17): a removed demo stays in the Jira trash for 60 days and keeps
+    // its key, so Set up the demo again must not need FERN.
+    f.demo.taken.add('FERN');
+    await setUp();
+    expect(f.demo.created).toEqual([{ key: 'FERN2', name: 'Fernhill Support 2' }]);
+    expect([...f.requests.keys()].filter((k) => k.startsWith('FERN2-'))).toHaveLength(40);
+    expect([...f.requests.keys()].filter((k) => k.startsWith('FERN-'))).toEqual([]);
+    expect(await demoStatus(f.deps)).toMatchObject({
+      phase: 'ready',
+      projectKey: 'FERN2',
+      projectName: 'Fernhill Support 2',
+    });
+  });
+
+  it('refuses when FERN to FERN9 are all taken, and creates nothing', async () => {
+    for (let n = 1; n <= 9; n += 1) f.demo.taken.add(n === 1 ? 'FERN' : `FERN${n}`);
     await expect(demoStep(ADMIN, f.deps)).rejects.toBeInstanceOf(UserError);
-    expect(f.demo.calls).toEqual(['projectExists']);
+    expect(f.demo.calls.filter((c) => c !== 'keyTaken')).toEqual([]);
   });
 
   it('resumes after a failed step without creating a request or a comment twice', async () => {
