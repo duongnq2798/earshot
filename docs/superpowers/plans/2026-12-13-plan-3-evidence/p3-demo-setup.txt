@@ -1,0 +1,8 @@
+Plan 3 Task 10: Set up the demo on the development site (app version 7.0.0)
+Pressed Set up the demo: 2026-12-13T06:03:05Z. "The demo is ready.": 2026-12-13T06:06:50Z (about 3 min 45 s).
+JQL project = FERN: 40 requests; project lead set (the admin).
+earshotUnseen = "true": FERN-1 FERN-2 FERN-3 FERN-4 FERN-5
+earshotSilentOutside = "true": FERN-6 FERN-7 FERN-8
+earshotOpenFindings > 0: FERN-1 .. FERN-8
+FERN-1 property earshot-demo: {"shiftDays":1,"before":"2026-12-13T06:03:29.039Z"}
+Earlier attempts: asUser on project endpoints answered NEEDS_AUTHENTICATION_ERR (consent loop); POST /rest/api/3/project as the app answered 401 "Unauthorized; scope does not match" with manage:jira-project. Fixed by running demo administration as the app and declaring manage:jira-configuration.
