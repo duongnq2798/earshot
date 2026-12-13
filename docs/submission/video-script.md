@@ -1,6 +1,6 @@
 # Earshot demo video: script and shot list
 
-Format: 1920x1080, 3 min 23 s, under the 5 minute limit. Every scene between the opening cards and the closing card is a live screen recording of Earshot running in Jira on the development site, as the Codegeist rules require ("footage that shows the Project functioning").
+Format: 1920x1080, 3 min 23 s, under the 5 minute limit. Published at https://youtu.be/w3E0L8aTQ-4 (Public). Every scene between the opening cards and the closing card is a live screen recording of Earshot running in Jira on the development site, as the Codegeist rules require ("footage that shows the Project functioning").
 
 How it was made:
 
