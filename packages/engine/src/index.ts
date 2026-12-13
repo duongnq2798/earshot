@@ -1,3 +1,4 @@
+export { adfToText } from './adf.js';
 export type {
   Actor,
   AuthorKind,
