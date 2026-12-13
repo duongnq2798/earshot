@@ -164,6 +164,16 @@ export class ForgeSearch implements SearchPort {
     }
     return keys.slice(0, limit);
   }
+
+  async recent(jql: string, limit: number): Promise<string[]> {
+    const reply = await this.jiraAs('user').request(route`/rest/api/3/search/jql`, {
+      method: 'POST',
+      body: { jql, fields: ['key'], maxResults: limit },
+    });
+    if (!ok(reply)) throw new JiraError(reply.status, 'request search');
+    const issues = (reply.body as { issues?: { key: string }[] } | null)?.issues ?? [];
+    return issues.map((i) => i.key).slice(0, limit);
+  }
 }
 
 export class ForgeProperty implements PropertyPort {

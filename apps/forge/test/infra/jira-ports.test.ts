@@ -119,6 +119,24 @@ describe('ForgeSearch', () => {
     });
   });
 
+  it('runs a JQL search as the user for at most the limit', async () => {
+    const { calls, jiraAs } = fakeJira(() =>
+      okReply({ issues: [{ key: 'FERN-2' }, { key: 'FERN-1' }] }),
+    );
+    expect(await new ForgeSearch(jiraAs).recent('project = FERN', 10)).toEqual([
+      'FERN-2',
+      'FERN-1',
+    ]);
+    expect(calls).toEqual([
+      {
+        identity: 'user',
+        path: '/rest/api/3/search/jql',
+        method: 'POST',
+        body: { jql: 'project = FERN', fields: ['key'], maxResults: 10 },
+      },
+    ]);
+  });
+
   it('pages open requests with the next page token, up to the limit', async () => {
     let n = 0;
     const { calls, jiraAs } = fakeJira(() => {

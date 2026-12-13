@@ -102,6 +102,8 @@ export interface SearchPort {
   visible(keys: string[]): Promise<Map<string, VisibleIssue>>;
   /** Keys of open service requests, most recently updated first (as the app). */
   openRequests(limit: number): Promise<string[]>;
+  /** Keys a JQL search finds for the calling user, in its order, at most `limit`. */
+  recent(jql: string, limit: number): Promise<string[]>;
 }
 
 export interface PropertyPort {

@@ -100,6 +100,9 @@ export interface Fakes {
   posted: { issueKey: string; text: string }[];
   properties: Map<string, EarshotProperty>;
   openKeys: string[];
+  /** What a JQL search as the user finds (before visibility), and the JQL it was given. */
+  recentKeys: string[];
+  recentJql: string[];
   clock: { now: string };
   logs: { level: string; message: string; data?: Record<string, unknown> }[];
   demo: FakeDemo;
@@ -127,6 +130,8 @@ export function makeFakes(): Fakes {
     posted: [],
     properties: new Map(),
     openKeys: [],
+    recentKeys: [],
+    recentJql: [],
     clock: { now: NOW },
     logs: [],
     demo: undefined as unknown as FakeDemo,
@@ -229,6 +234,10 @@ export function makeFakes(): Fakes {
         return map;
       },
       openRequests: async (limit) => f.openKeys.slice(0, limit),
+      recent: async (jql, limit) => {
+        f.recentJql.push(jql);
+        return f.recentKeys.filter((k) => !f.hidden.has(k)).slice(0, limit);
+      },
     },
     property: {
       set: async (issueKey, value) => {
