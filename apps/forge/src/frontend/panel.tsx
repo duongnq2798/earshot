@@ -36,12 +36,11 @@ import {
   DISMISS_OPTIONS,
   EXPECTATION_LOZENGE,
   type LiveStatus,
-  liveEventOf,
   liveStatusText,
   rowsKey,
-  sameIssue,
   unwrap,
   warningTitle,
+  watchIssue,
 } from './view';
 
 const POLL_MS = 30_000;
@@ -194,24 +193,15 @@ function App() {
   useEffect(() => {
     void load();
     const timer = setInterval(() => void load(), POLL_MS);
-    let subscription: { unsubscribe: () => void } | null = null;
-    void realtime
-      .subscribeGlobal(REALTIME_CHANNEL, (payload: unknown, error?: Error) => {
-        if (error) {
-          setLive('off');
-          return;
-        }
-        const event = liveEventOf(payload);
-        if (event && sameIssue(issueId, event.issueId)) void load();
-      })
-      .then((s) => {
-        subscription = s as { unsubscribe: () => void };
-        setLive('on');
-      })
-      .catch(() => setLive('off'));
+    const stop = watchIssue(
+      (channel, handler) => realtime.subscribeGlobal(channel, handler),
+      REALTIME_CHANNEL,
+      issueId,
+      { onIssueEvent: () => void load(), onStatus: setLive },
+    );
     return () => {
       clearInterval(timer);
-      subscription?.unsubscribe();
+      stop();
     };
   }, [load, issueId]);
 

@@ -74,6 +74,50 @@ export const sameIssue = (a: unknown, b: unknown) => a !== undefined && String(a
 
 export type LiveStatus = 'connecting' | 'on' | 'off';
 
+type LiveHandler = (payload: unknown, error?: Error) => void;
+type Subscribe = (channel: string, handler: LiveHandler) => Promise<unknown>;
+
+/**
+ * Subscribes the panel to live events for one request. It waits until the request is known,
+ * and its cleanup also ends a subscription that resolves after the cleanup ran: a leftover
+ * subscription can be the one Realtime delivers to, and the panel would then miss the event.
+ */
+export function watchIssue(
+  subscribe: Subscribe,
+  channel: string,
+  issueId: unknown,
+  on: { onIssueEvent: () => void; onStatus: (status: LiveStatus) => void },
+): () => void {
+  if (issueId === undefined || issueId === null) return () => {};
+  let stopped = false;
+  let subscription: { unsubscribe: () => void } | null = null;
+  subscribe(channel, (payload, error) => {
+    if (stopped) return;
+    if (error) {
+      on.onStatus('off');
+      return;
+    }
+    const event = liveEventOf(payload);
+    if (event && sameIssue(issueId, event.issueId)) on.onIssueEvent();
+  })
+    .then((s) => {
+      const sub = s as { unsubscribe: () => void };
+      if (stopped) {
+        sub.unsubscribe();
+        return;
+      }
+      subscription = sub;
+      on.onStatus('on');
+    })
+    .catch(() => {
+      if (!stopped) on.onStatus('off');
+    });
+  return () => {
+    stopped = true;
+    subscription?.unsubscribe();
+  };
+}
+
 /** A line only when live updates failed, so the agent knows how fresh the panel is. */
 export function liveStatusText(status: LiveStatus): string | null {
   return status === 'off' ? 'Live updates are off here. The panel checks every 30 seconds.' : null;
