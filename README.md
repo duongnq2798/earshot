@@ -10,3 +10,7 @@ Status: in development for Atlassian Codegeist 2026. Design: [docs/superpowers/s
     npm run check
 
 `packages/engine` is the pure TypeScript core (no Forge imports). Live checks leave masked proof files under `docs/superpowers/plans/`.
+
+## Measured
+
+Rules on `eval/dev` (60 notes; `npx vitest run packages/engine/test/dev-set.test.ts` prints the line): recall 0.967, rules-only recall 0.200, false alarms 0.000. The language model step is measured live in a later plan.

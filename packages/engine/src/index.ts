@@ -1,6 +1,13 @@
 export { adfToText } from './adf.js';
 export { type Decision, decide, LIKELY_MIN, type LlmOutcome } from './decide.js';
 export {
+  DEFAULT_COLLEAGUES,
+  type EvalCase,
+  type EvalSummary,
+  evaluate,
+  toNoteInput,
+} from './eval.js';
+export {
   buildConfirmRequest,
   CONFIRM_SYSTEM,
   LLM_NOTE_MAX,
