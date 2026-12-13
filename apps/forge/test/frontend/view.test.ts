@@ -1,0 +1,45 @@
+import { describe, expect, it } from 'vitest';
+import { DISMISS_REASONS } from '../../src/domain/finding';
+import {
+  ageText,
+  authorLabel,
+  DISMISS_OPTIONS,
+  liveEventOf,
+  sameIssue,
+  unwrap,
+  warningTitle,
+} from '../../src/frontend/view';
+
+describe('view helpers', () => {
+  it('unwraps resolver replies and turns refusals into errors', () => {
+    expect(unwrap({ ok: true, data: 5 })).toBe(5);
+    expect(() => unwrap({ ok: false, error: 'No.' })).toThrow('No.');
+    expect(() => unwrap(undefined)).toThrow('did not answer');
+  });
+
+  it('reads realtime events sent as objects or JSON strings', () => {
+    const event = { issueId: '10001', findingId: 'u:1' };
+    expect(liveEventOf(event)).toEqual(event);
+    expect(liveEventOf(JSON.stringify(event))).toEqual(event);
+    expect(liveEventOf('not json')).toBeNull();
+    expect(liveEventOf({ issueId: 10001 })).toBeNull();
+  });
+
+  it('matches issue IDs given as numbers or strings', () => {
+    expect(sameIssue(10001, '10001')).toBe(true);
+    expect(sameIssue(undefined, 'undefined')).toBe(false);
+  });
+
+  it('offers exactly the dismiss reasons the back end accepts', () => {
+    expect(DISMISS_OPTIONS.map((o) => o.value)).toEqual([...DISMISS_REASONS]);
+  });
+
+  it('words labels for people', () => {
+    expect(warningTitle('Maria')).toBe("Maria won't see this: it's an internal note");
+    expect(authorLabel('automation')).toBe('Written by an automation rule');
+    expect(authorLabel('human')).toBeNull();
+    expect(ageText(0)).toBe('today');
+    expect(ageText(1)).toBe('1 day');
+    expect(ageText(12)).toBe('12 days');
+  });
+});

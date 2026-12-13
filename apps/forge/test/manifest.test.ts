@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { QUEUES } from '../src/keys';
@@ -49,5 +49,11 @@ describe('manifest', () => {
       );
     expect(used.filter((f) => !functions.has(f))).toEqual([]);
     expect(manifest.modules.consumer?.[0]?.queue).toBe(QUEUES.confirm);
+  });
+
+  it('serves every resource from a path that exists', () => {
+    for (const resource of manifest.resources) {
+      expect(existsSync(new URL(`../${resource.path}`, import.meta.url)), resource.path).toBe(true);
+    }
   });
 });
