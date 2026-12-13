@@ -3,12 +3,16 @@ import type { Deps } from '../ports';
 import { errorName } from './errors';
 import { refreshSilent } from './silent';
 
-/** Scheduled daily: deletes findings past retention and re-checks open requests for silence. */
+/**
+ * Scheduled daily: deletes findings and cached model answers past retention (PRIVACY.md), and
+ * re-checks open requests for silence.
+ */
 export async function dailySweep(
   deps: Deps,
-): Promise<{ deleted: number; scanned: number; flagged: number }> {
+): Promise<{ deleted: number; cacheDeleted: number; scanned: number; flagged: number }> {
   const cutoff = new Date(Date.parse(deps.clock.now()) - RETENTION_DAYS * DAY_MS).toISOString();
   const deleted = await deps.findings.deleteOlderThan(cutoff);
+  const cacheDeleted = await deps.cache.deleteOlderThan(cutoff);
   const keys = await deps.search.openRequests(DAILY_SCAN_LIMIT);
   let flagged = 0;
   for (const issueKey of keys) {
@@ -19,5 +23,5 @@ export async function dailySweep(
       deps.log.warn('daily sweep skipped a request', { issueKey, error: errorName(error) });
     }
   }
-  return { deleted, scanned: keys.length, flagged };
+  return { deleted, cacheDeleted, scanned: keys.length, flagged };
 }

@@ -34,7 +34,24 @@ describe('dailySweep', () => {
     if (!row) throw new Error('expected a silent finding');
     f.findings.rows.clear();
     await f.findings.save({ ...row, id: 'u:old', createdAt: '2026-05-01T00:00:00.000Z' });
-    expect(await dailySweep(f.deps)).toEqual({ deleted: 1, scanned: 2, flagged: 1 });
+    expect(await dailySweep(f.deps)).toMatchObject({ deleted: 1, scanned: 2, flagged: 1 });
+  });
+
+  it('deletes cached model answers past retention, as PRIVACY.md promises', async () => {
+    // The cache holds a verdict and a short quote from the note: personal data, kept 180 days.
+    await f.deps.cache.set(
+      'old',
+      { verdict: 'customer', quote: 'Hi Maria' },
+      '2026-05-01T00:00:00.000Z',
+    );
+    await f.deps.cache.set(
+      'new',
+      { verdict: 'colleague', quote: 'Hi Sam' },
+      '2026-12-01T00:00:00.000Z',
+    );
+    expect(await dailySweep(f.deps)).toMatchObject({ cacheDeleted: 1 });
+    expect(await f.deps.cache.get('old')).toBeUndefined();
+    expect(await f.deps.cache.get('new')).toEqual({ verdict: 'colleague', quote: 'Hi Sam' });
   });
 
   it('keeps going when one request fails to load', async () => {

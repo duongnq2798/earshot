@@ -85,6 +85,8 @@ export interface Fakes {
   /** Requests the calling user cannot see (load as 'user' and search.visible skip them). */
   hidden: Set<string>;
   cache: Map<string, LlmAnswer | null>;
+  /** When each cache entry was written. */
+  cacheAt: Map<string, string>;
   usage: Map<string, number>;
   settings: {
     project: Map<string, ProjectSettings>;
@@ -115,6 +117,7 @@ export function makeFakes(): Fakes {
     requests: new Map(),
     hidden: new Set(),
     cache: new Map(),
+    cacheAt: new Map(),
     usage: new Map(),
     settings: {
       project: new Map(),
@@ -147,8 +150,20 @@ export function makeFakes(): Fakes {
     findings,
     cache: {
       get: async (hash) => (f.cache.has(hash) ? (f.cache.get(hash) ?? null) : undefined),
-      set: async (hash, answer) => {
+      set: async (hash, answer, now) => {
         f.cache.set(hash, answer);
+        f.cacheAt.set(hash, now);
+      },
+      deleteOlderThan: async (iso) => {
+        let deleted = 0;
+        for (const [hash, at] of f.cacheAt) {
+          if (at < iso) {
+            f.cache.delete(hash);
+            f.cacheAt.delete(hash);
+            deleted += 1;
+          }
+        }
+        return deleted;
       },
     },
     usage: {

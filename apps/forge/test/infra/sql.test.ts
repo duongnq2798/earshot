@@ -154,6 +154,13 @@ describe('SqlCache and SqlUsage', () => {
     expect(await cache.get('h')).toEqual({ verdict: 'customer', quote: 'Hi' });
   });
 
+  it('deletes cached answers written before the cutoff, with the cutoff as a parameter', async () => {
+    const { calls, runner, ready } = recorder([[]]);
+    await new SqlCache(runner, ready).deleteOlderThan('2026-06-16T00:00:00.000Z');
+    expect(calls[0]?.statement).toBe('DELETE FROM llm_cache WHERE created_at < ?');
+    expect(calls[0]?.params).toEqual(['2026-06-16T00:00:00.000Z']);
+  });
+
   it('counts calls per day, starting at zero', async () => {
     const { calls, runner, ready } = recorder([[], [{ llm_calls: 4 }]]);
     const usage = new SqlUsage(runner, ready);

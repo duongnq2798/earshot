@@ -247,6 +247,11 @@ export class SqlCache implements CachePort {
       [hash, RULES_VERSION, answer ? JSON.stringify(answer) : null, now],
     );
   }
+
+  async deleteOlderThan(iso: string): Promise<number> {
+    await this.ready();
+    return this.sql.run('DELETE FROM llm_cache WHERE created_at < ?', [iso]);
+  }
 }
 
 export class SqlUsage implements UsagePort {

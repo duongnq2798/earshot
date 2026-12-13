@@ -20,7 +20,7 @@ Earshot stores data only in its own Forge storage on the customer's Atlassian si
   Findings are deleted 180 days after they were created, and when the demo project is removed.
 - **Language model answers** (Forge SQL): for a borderline note, the verdict and a short quote
   from Atlassian's hosted model, keyed by a hash of the note's text, so the same note is not sent
-  twice. Earshot does not yet delete these answers on a schedule.
+  twice. These answers are deleted 180 days after they were written.
 - **Usage counts** (Forge SQL): the number of language model calls per day.
 - **Settings** (Forge key-value store): the switches a Jira admin chooses on Earshot's admin page.
 - **Demo data** (Forge key-value store, only if an admin sets up the demo): the fictional demo

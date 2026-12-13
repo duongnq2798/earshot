@@ -38,6 +38,8 @@ export interface CachePort {
   /** undefined: not cached; null: the model's reply was unusable. */
   get(hash: string): Promise<LlmAnswer | null | undefined>;
   set(hash: string, answer: LlmAnswer | null, now: string): Promise<void>;
+  /** Deletes answers written before the cutoff; returns how many. */
+  deleteOlderThan(iso: string): Promise<number>;
 }
 
 export interface UsagePort {
