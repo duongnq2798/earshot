@@ -1,4 +1,5 @@
 import type { LlmAnswer, LlmRequest } from '@earshot/engine';
+import type { DemoState } from '../src/domain/demo-state';
 import type { EarshotProperty, FindingRow } from '../src/domain/finding';
 import { mapSnapshot, type RawRequest, type RequestSnapshot } from '../src/domain/jsm-map';
 import {
@@ -18,6 +19,7 @@ import type {
   VisibleIssue,
 } from '../src/ports';
 
+import { FakeDemo } from './fake-demo';
 import { comment, fixture, NOW, type RequestFixture } from './fixtures';
 
 export * from './fixtures';
@@ -64,6 +66,16 @@ export class MemoryFindings implements FindingStore {
     }
     return n;
   }
+  async deleteProject(projectKey: string) {
+    let n = 0;
+    for (const [id, row] of this.rows) {
+      if (row.projectKey === projectKey) {
+        this.rows.delete(id);
+        n += 1;
+      }
+    }
+    return n;
+  }
 }
 
 export interface Fakes {
@@ -74,7 +86,13 @@ export interface Fakes {
   hidden: Set<string>;
   cache: Map<string, LlmAnswer | null>;
   usage: Map<string, number>;
-  settings: { project: Map<string, ProjectSettings>; global: GlobalSettings; health: Health };
+  settings: {
+    project: Map<string, ProjectSettings>;
+    global: GlobalSettings;
+    health: Health;
+    demo: DemoState | null;
+    demoCustomers: Record<string, string>;
+  };
   llmCalls: LlmRequest[];
   llmReply: { value: string | Error };
   queued: ConfirmJob[];
@@ -82,8 +100,12 @@ export interface Fakes {
   posted: { issueKey: string; text: string }[];
   properties: Map<string, EarshotProperty>;
   openKeys: string[];
+  /** What a JQL search as the user finds (before visibility), and the JQL it was given. */
+  recentKeys: string[];
+  recentJql: string[];
   clock: { now: string };
   logs: { level: string; message: string; data?: Record<string, unknown> }[];
+  demo: FakeDemo;
 }
 
 export function makeFakes(): Fakes {
@@ -98,6 +120,8 @@ export function makeFakes(): Fakes {
       project: new Map(),
       global: { ...DEFAULT_GLOBAL_SETTINGS },
       health: DEFAULT_HEALTH,
+      demo: null,
+      demoCustomers: {},
     },
     llmCalls: [],
     llmReply: { value: '{"verdict":"customer","quote":"your laptop"}' },
@@ -106,9 +130,13 @@ export function makeFakes(): Fakes {
     posted: [],
     properties: new Map(),
     openKeys: [],
+    recentKeys: [],
+    recentJql: [],
     clock: { now: NOW },
     logs: [],
+    demo: undefined as unknown as FakeDemo,
   };
+  f.demo = new FakeDemo(f);
   let nextComment = 90000;
   const deps: Deps = {
     log: {
@@ -141,6 +169,15 @@ export function makeFakes(): Fakes {
       health: async () => f.settings.health,
       saveHealth: async (value) => {
         f.settings.health = value;
+      },
+      // Copies, like a store: a service must save to change what is kept.
+      demo: async () => structuredClone(f.settings.demo),
+      saveDemo: async (value) => {
+        f.settings.demo = structuredClone(value);
+      },
+      demoCustomers: async () => ({ ...f.settings.demoCustomers }),
+      saveDemoCustomers: async (value) => {
+        f.settings.demoCustomers = { ...value };
       },
     },
     llm: {
@@ -197,6 +234,10 @@ export function makeFakes(): Fakes {
         return map;
       },
       openRequests: async (limit) => f.openKeys.slice(0, limit),
+      recent: async (jql, limit) => {
+        f.recentJql.push(jql);
+        return f.recentKeys.filter((k) => !f.hidden.has(k)).slice(0, limit);
+      },
     },
     property: {
       set: async (issueKey, value) => {
@@ -207,6 +248,7 @@ export function makeFakes(): Fakes {
       serviceProjects: async () => [{ key: 'HR', name: 'Human Resources' }],
       isAdmin: async () => true,
     },
+    demo: f.demo,
   };
   // The same object the closures above read, so a test can reassign any field.
   return Object.assign(f, { deps });

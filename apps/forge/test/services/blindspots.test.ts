@@ -40,6 +40,21 @@ describe('listBlindSpots', () => {
     expect(result.unseen.map((r) => r.issueKey)).not.toContain('HR-3');
   });
 
+  it('tells the page when the project is the Earshot demo, whose ages are simulated', async () => {
+    expect((await listBlindSpots('HR', 7, f.deps)).demo).toBe(false);
+    f.settings.demo = {
+      projectKey: 'HR',
+      projectCreated: true,
+      desk: null,
+      organizations: {},
+      people: true,
+      requests: {},
+      startedAt: '2026-12-09T00:00:00.000Z',
+      finishedAt: '2026-12-09T00:05:00.000Z',
+    };
+    expect((await listBlindSpots('HR', 7, f.deps)).demo).toBe(true);
+  });
+
   it('accepts only the 7, 30 and 90 day windows', () => {
     expect(windowOf(7)).toBe(7);
     expect(windowOf(90)).toBe(90);

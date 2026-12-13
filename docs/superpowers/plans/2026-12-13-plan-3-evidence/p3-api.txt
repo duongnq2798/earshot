@@ -1,0 +1,33 @@
+=== 2026-12-13T04:19:22Z
+# Plan 3 API answers on a temporary service project
+Calls made from the browser as the development site's admin (X-Atlassian-Token: no-check), 13 Dec 2026.
+
+Step 1  POST /rest/api/3/project {key ESTMP, projectTypeKey service_desk, template com.atlassian.servicedesk:simplified-external-service-desk} -> 201
+        GET /rest/servicedeskapi/servicedesk -> desk for ESTMP found
+        Request types: Licensing and billing questions, Other questions, Product trial questions, Report a bug,
+          Suggest a new feature, Suggest improvement, Technical support, Emailed request
+        Organizations field: id customfield_10002, name "Organizations",
+          schema.custom "com.atlassian.servicedesk:sd-customer-organizations", schema.items "sd-customerorganization"
+          (no field has a schema.custom ending in ":sd-customerorganization"; a second field "Organization",
+          custom "...customer-context:sd-csm-organization", is the CSM one, not this)
+Step 2  POST /rest/servicedeskapi/organization {name} -> 201; same name again -> 201 with the same id
+        POST /rest/servicedeskapi/servicedesk/{id}/organization {organizationId: <number>} -> 204
+Step 3  POST /rest/servicedeskapi/customer {email <email>, displayName} -> 201 (accountType customer)
+        same again -> 400 "(email : An account already exists for this email)"
+        GET /rest/api/3/user/search?query=<email> -> 200, 0 users; query=<display name> -> 0; user/picker -> 0
+        GET /rest/servicedeskapi/servicedesk/{id}/customer?query=p3-check (X-ExperimentalApi) -> 1, only for a desk the customer is in
+        GET /rest/api/3/user?accountId=<id> -> accountType customer
+        POST servicedesk/{id}/customer {accountIds} -> 204; POST organization/{id}/user {accountIds} -> 204
+Step 4  POST /rest/servicedeskapi/request {raiseOnBehalfOf, requestFieldValues summary/description}, type "Licensing and billing questions" -> 201
+        PUT /rest/api/3/issue/ESTMP-1 {fields: {customfield_10002: [<org id as number>]}} -> 204
+Step 5  POST /rest/servicedeskapi/request/ESTMP-1/comment {public: false} -> 201, public false
+        PUT issue property earshot-demo -> 201; GET issue?fields=*all&expand=names&properties=earshot-demo -> property returned
+        Organizations field value on the issue: [{id "36", name "Earshot Temp Org"}]
+        Transitions: Respond to customer, In progress, Escalate, Pending (indeterminate);
+          "Resolve this issue" (done, has resolution field), "Cancel request" (done, has resolution field)
+        POST /rest/api/3/search/jql  Organizations = "Earshot Temp Org" AND "Request Type" is not EMPTY AND updated >= -7d -> [ESTMP-1]
+        Changelog item: field "Organizations", fieldId customfield_10002, from "", to "[36]", fromString "", toString "Earshot Temp Org"
+Step 6  DELETE /rest/servicedeskapi/organization/{id} -> 204
+        DELETE /rest/api/3/project/ESTMP?enableUndo=true -> 204; GET project ESTMP afterwards -> 404
+        Temporary customer <email> stays (no delete API).
+

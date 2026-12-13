@@ -81,6 +81,38 @@ describe('admin resolver', () => {
   });
 });
 
+describe('admin demo calls', () => {
+  it('sets up the demo with the caller from the Forge context as project lead', async () => {
+    const calls = adminCalls(() => f.deps);
+    const reply = await calls.demoStep?.({
+      payload: { accountId: 'acc-other' },
+      context: { accountId: 'acc-admin' },
+    });
+    expect(reply).toMatchObject({ ok: true, data: { phase: 'loading', projectKey: 'FERN' } });
+    expect(f.demo.calls).toEqual(['keyTaken', 'createProject']);
+  });
+
+  it('removes the demo only with the confirmation the page sends', async () => {
+    const calls = adminCalls(() => f.deps);
+    await calls.demoStep?.({ payload: {}, context: { accountId: 'acc-admin' } });
+    const refused = await calls.removeDemo?.({ payload: {}, context: { accountId: 'acc-admin' } });
+    expect(refused).toEqual({ ok: false, error: 'Type FERN to confirm.' });
+    const removed = await calls.removeDemo?.({
+      payload: { confirm: 'FERN' },
+      context: { accountId: 'acc-admin' },
+    });
+    expect(removed).toMatchObject({ ok: true, data: { phase: 'none' } });
+  });
+
+  it('answers the demo status', async () => {
+    const reply = await adminCalls(() => f.deps).demoStatus?.({
+      payload: {},
+      context: { accountId: 'acc-admin' },
+    });
+    expect(reply).toMatchObject({ ok: true, data: { phase: 'none', total: 40 } });
+  });
+});
+
 describe('admin resolver access', () => {
   it('refuses every admin call from a person who is not a Jira admin', async () => {
     f.deps.projects.isAdmin = async () => false;

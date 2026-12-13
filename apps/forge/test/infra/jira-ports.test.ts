@@ -39,6 +39,14 @@ describe('ForgeRequests', () => {
     expect(new Set(calls.map((c) => c.identity))).toEqual(new Set(['user']));
   });
 
+  it('asks for the demo mark with the issue, so demo ages are shown as simulated', async () => {
+    const { calls, jiraAs } = fakeJira(routes);
+    await new ForgeRequests(jiraAs, makeFakes().findings).load('HR-1', 'app');
+    expect(calls[0]?.path).toBe(
+      '/rest/api/3/issue/HR-1?fields=*all&expand=names&properties=earshot-demo',
+    );
+  });
+
   it('treats an issue servicedeskapi does not know as not a service request', async () => {
     const { jiraAs } = fakeJira((path) =>
       path.startsWith('/rest/api/3/issue/DEV-1?')
@@ -109,6 +117,24 @@ describe('ForgeSearch', () => {
       identity: 'user',
       body: { issueIdsOrKeys: ['HR-1', 'HR-2'] },
     });
+  });
+
+  it('runs a JQL search as the user for at most the limit', async () => {
+    const { calls, jiraAs } = fakeJira(() =>
+      okReply({ issues: [{ key: 'FERN-2' }, { key: 'FERN-1' }] }),
+    );
+    expect(await new ForgeSearch(jiraAs).recent('project = FERN', 10)).toEqual([
+      'FERN-2',
+      'FERN-1',
+    ]);
+    expect(calls).toEqual([
+      {
+        identity: 'user',
+        path: '/rest/api/3/search/jql',
+        method: 'POST',
+        body: { jql: 'project = FERN', fields: ['key'], maxResults: 10 },
+      },
+    ]);
   });
 
   it('pages open requests with the next page token, up to the limit', async () => {

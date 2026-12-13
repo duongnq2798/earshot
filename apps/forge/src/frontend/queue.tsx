@@ -13,7 +13,7 @@ import ForgeReconciler, {
 } from '@forge/react';
 import React, { useCallback, useEffect, useState } from 'react';
 import type { BlindSpotRow, BlindSpots } from '../services/blindspots';
-import { ageText, authorLabel, rowsKey, unwrap, WINDOW_OPTIONS } from './view';
+import { ageText, authorLabel, DEMO_NOTE, rowsKey, unwrap, WINDOW_OPTIONS } from './view';
 
 function Rows(props: { rows: BlindSpotRow[]; silent: boolean }) {
   const rows = props.rows.map((row) => {
@@ -98,6 +98,7 @@ function App() {
       </Inline>
       {error ? <SectionMessage appearance="error">{error}</SectionMessage> : null}
       {!data && !error ? <Spinner label="Loading blind spots" /> : null}
+      {data?.demo ? <Text>{DEMO_NOTE}</Text> : null}
       {data ? (
         <Stack space="space.300">
           <Stack space="space.100">

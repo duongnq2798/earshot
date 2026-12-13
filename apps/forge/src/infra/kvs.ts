@@ -1,4 +1,5 @@
 import { kvs } from '@forge/kvs';
+import { type DemoState, readDemoCustomers, readDemoState } from '../domain/demo-state';
 import {
   type GlobalSettings,
   type Health,
@@ -10,16 +11,20 @@ import {
 import { KVS_KEYS } from '../keys';
 import type { SettingsPort } from '../ports';
 
-/** A key-value store with the two calls Earshot uses; @forge/kvs in production. */
+/** A key-value store with the calls Earshot uses; @forge/kvs in production. */
 export interface KeyValue {
   get(key: string): Promise<unknown>;
   set(key: string, value: unknown): Promise<void>;
+  delete(key: string): Promise<void>;
 }
 
 export const forgeKeyValue: KeyValue = {
   get: (key) => kvs.get(key),
   set: async (key, value) => {
     await kvs.set(key, value as never);
+  },
+  delete: async (key) => {
+    await kvs.delete(key);
   },
 };
 
@@ -48,5 +53,22 @@ export class KvsSettings implements SettingsPort {
 
   async saveHealth(health: Health): Promise<void> {
     await this.store.set(KVS_KEYS.health, health);
+  }
+
+  async demo(): Promise<DemoState | null> {
+    return readDemoState(await this.store.get(KVS_KEYS.demo));
+  }
+
+  async saveDemo(state: DemoState | null): Promise<void> {
+    if (state === null) await this.store.delete(KVS_KEYS.demo);
+    else await this.store.set(KVS_KEYS.demo, state);
+  }
+
+  async demoCustomers(): Promise<Record<string, string>> {
+    return readDemoCustomers(await this.store.get(KVS_KEYS.demoCustomers));
+  }
+
+  async saveDemoCustomers(customers: Record<string, string>): Promise<void> {
+    await this.store.set(KVS_KEYS.demoCustomers, customers);
   }
 }

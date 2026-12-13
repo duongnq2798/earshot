@@ -3,7 +3,9 @@ import { DISMISS_REASONS } from '../../src/domain/finding';
 import {
   ageText,
   authorLabel,
+  DEMO_NOTE,
   DISMISS_OPTIONS,
+  demoProgressText,
   liveEventOf,
   liveStatusText,
   rowsKey,
@@ -20,11 +22,41 @@ describe('view helpers', () => {
   });
 
   it('reads realtime events sent as objects or JSON strings', () => {
-    const event = { issueId: '10001', findingId: 'u:1' };
+    const event = { issueId: '10001' };
     expect(liveEventOf(event)).toEqual(event);
     expect(liveEventOf(JSON.stringify(event))).toEqual(event);
+    // Events published before this version also carried a finding ID; it is ignored.
+    expect(liveEventOf({ issueId: '10001', findingId: 'u:1' })).toEqual(event);
     expect(liveEventOf('not json')).toBeNull();
     expect(liveEventOf({ issueId: 10001 })).toBeNull();
+  });
+
+  it('describes the demo setup progress', () => {
+    const base = {
+      projectKey: 'FERN',
+      projectName: 'Fernhill Support',
+      loaded: 0,
+      total: 40,
+      customersKept: 0,
+    };
+    expect(demoProgressText({ ...base, phase: 'none' })).toBeNull();
+    expect(demoProgressText({ ...base, phase: 'loading', loaded: 12 })).toBe(
+      'Loaded 12 of 40 requests.',
+    );
+    expect(demoProgressText({ ...base, phase: 'ready', loaded: 40 })).toBe(
+      'The demo is ready. Open Fernhill Support (FERN), then Queues, then Customer blind spots.',
+    );
+    expect(
+      demoProgressText({
+        ...base,
+        phase: 'ready',
+        projectKey: 'FERN2',
+        projectName: 'Fernhill Support 2',
+      }),
+    ).toBe(
+      'The demo is ready. Open Fernhill Support 2 (FERN2), then Queues, then Customer blind spots.',
+    );
+    expect(DEMO_NOTE).toBe('Demo data: ages are simulated.');
   });
 
   it('matches issue IDs given as numbers or strings', () => {

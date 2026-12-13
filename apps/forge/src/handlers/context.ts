@@ -26,6 +26,13 @@ export function queueContext(context: unknown): { projectKey: string; accountId:
   return { projectKey: parsed.data.extension.project.key, accountId: parsed.data.accountId };
 }
 
+/** The admin page's caller, from the Forge context. */
+export function adminContext(context: unknown): { accountId: string } {
+  const parsed = Account.safeParse(context);
+  if (!parsed.success) throw new UserError('Open Earshot from the Jira admin settings.');
+  return { accountId: parsed.data.accountId };
+}
+
 /** A string field of the payload, or undefined. */
 export function field(payload: unknown, name: string): unknown {
   return typeof payload === 'object' && payload !== null

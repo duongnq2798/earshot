@@ -28,7 +28,7 @@ describe('onComment', () => {
       silentOutside: 'false',
       openFindings: 1,
     });
-    expect(f.published).toContainEqual({ issueId: '10001', findingId: 'u:101' });
+    expect(f.published).toContainEqual({ issueId: '10001' });
   });
 
   it('keeps note text out of the finding beyond the evidence quote', async () => {

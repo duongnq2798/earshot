@@ -206,6 +206,11 @@ export class SqlFindingStore implements FindingStore {
     await this.ready();
     return this.sql.run('DELETE FROM finding WHERE created_at < ?', [iso]);
   }
+
+  async deleteProject(projectKey: string): Promise<number> {
+    await this.ready();
+    return this.sql.run('DELETE FROM finding WHERE project_key = ?', [projectKey]);
+  }
 }
 
 function answerOf(value: unknown): LlmAnswer | null {

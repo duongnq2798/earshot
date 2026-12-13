@@ -1,0 +1,46 @@
+=== 2026-12-13T06:41:11Z
+# Language model on borderline eval notes
+Language model on borderline eval notes (development). Eight of the notes the rules route to the model: 4 from dev2, 4 from blind; 4 labelled customer, 4 colleague. Each posted as an internal note on a FERN request, the note's reporter first name replaced by that request's reporter first name.
+
+Run 1 (app 7.0.0-7.3.0, maxOutputTokens 200) on FERN-20..27: 7 queued, 1 dropped by the rules; confirm: 2 finding, 5 dropped. Health then said "Last time Earshot worked on rules alone: 06:27 UTC, because the language model gave an unusable answer", so some "dropped" were not model verdicts.
+Diagnosis (temporary logs, removed): usage output_tokens 200 of 200 for an answer of about 30 tokens; replies came back cut off ({"verdict":"colleague","quote":"Marta, ¿puedes probarlo en tu máquina antes de respon) or empty (len 0), both unusable. Fix c6d1538: maxOutputTokens 1024 (app 7.6.0).
+
+Run 2 (app 7.6.0, clean; colleague names changed so no cached answer was reused, except d2-04 and d2-15 whose cached answers were valid "customer" verdicts):
+set   case   label      request  live route  model verdict  agrees
+dev2  d2-04  customer   FERN-12  queued      finding        yes
+dev2  d2-15  customer   FERN-13  queued      finding        yes
+dev2  d2-27  colleague  FERN-17  queued      dropped        yes
+dev2  d2-36  colleague  FERN-15  queued      dropped        yes
+blind b-02   customer   FERN-16  dropped     (not asked)    no: the note greets Priya, a participant in the eval case; on the demo request Priya is not a participant, so the rules dropped it
+blind b-13   customer   FERN-14  queued      finding        yes
+blind b-26   colleague  FERN-18  queued      dropped        yes
+blind b-28   colleague  FERN-19  queued      dropped        yes
+Agreement: 7 of 7 notes that reached the model classified as labelled; 7 of 8 overall.
+Health after run 2: "Language model calls today (2026-12-13): 22 of 200"; last rules-only fallback 06:32 UTC (the diagnosis run, before the fix); none after.
+
+=== 2026-12-13T06:41:14Z | exit 0
+$ forge logs -e development --since 20m
+Warning: Your version of Forge CLI is out of date. We recommend you update to the latest version to get the latest features and bug fixes.
+Run npm install -g @forge/cli@latest to update from version 15.1.0 to 16.1.0.
+
+INFO    2026-12-13T06:35:02.666Z d6904f90-ff4c-4ce9-a175-967e51a4a229 {"level":"info","message":"confirm","result":"finding"}
+INFO    2026-12-13T06:35:02.721Z 903d53e3-76c8-4b68-b695-f72a53171768 {"level":"info","message":"comment","result":"queued"}
+INFO    2026-12-13T06:35:04.995Z 550a903b-e528-40cd-983d-b9bbd4226384 DEBUG llm {"n":1,"usage":{"input_tokens":265,"output_tokens":178,"total_tokens":443},"choices":[{"f":"end_turn","t":"object","len":[93]}]}
+INFO    2026-12-13T06:35:04.996Z 550a903b-e528-40cd-983d-b9bbd4226384 {"level":"info","message":"DEBUG model reply","ok":true,"len":93,"reply":"{\"verdict\":\"colleague\",\"quote\":\"Lucas, ¿puedes probarlo en tu máquina antes de responderle?\"}"}
+INFO    2026-12-13T06:35:05.016Z 550a903b-e528-40cd-983d-b9bbd4226384 {"level":"info","message":"confirm","result":"dropped"}
+INFO    2026-12-13T06:38:39.965Z 0d7736cc-3fd2-4872-a03d-d0d137c6b1a2 {"level":"info","message":"comment","result":"queued"}
+INFO    2026-12-13T06:38:42.880Z 6e4b841d-6bb6-4e43-bb73-f653c9bf8ddc {"level":"info","message":"confirm","result":"finding"}
+INFO    2026-12-13T06:38:43.287Z 6a46b044-e899-402f-b2de-394cb83074a4 {"level":"info","message":"comment","result":"queued"}
+INFO    2026-12-13T06:38:44.665Z 03a04efb-f62e-4754-8ebe-71e00f691c8f {"level":"info","message":"confirm","result":"finding"}
+INFO    2026-12-13T06:38:48.042Z 193dc350-92fb-4a9c-b418-5ac7f719ac0d {"level":"info","message":"comment","result":"queued"}
+INFO    2026-12-13T06:38:50.388Z 83e29c80-14cc-45fc-a76e-e90ae6f45b6f {"level":"info","message":"confirm","result":"dropped"}
+INFO    2026-12-13T06:38:53.324Z dc248369-eb45-4fab-8e2e-77d49e166692 {"level":"info","message":"comment","result":"queued"}
+INFO    2026-12-13T06:38:55.672Z fc4892cf-619d-4b98-8e75-26ca0d914fce {"level":"info","message":"confirm","result":"dropped"}
+INFO    2026-12-13T06:38:57.536Z 2d80321e-d3a0-45f7-8e30-d1e9ae175d92 {"level":"info","message":"comment","result":"dropped"}
+INFO    2026-12-13T06:39:03.346Z f63d5df7-a114-43f3-bd63-9c81d7501e5e {"level":"info","message":"comment","result":"queued"}
+INFO    2026-12-13T06:39:06.272Z b14a7097-bce4-46c5-ab0c-a304a90cf603 {"level":"info","message":"confirm","result":"finding"}
+INFO    2026-12-13T06:39:08.052Z cb866afd-01ba-49c4-b2c0-195354792146 {"level":"info","message":"comment","result":"queued"}
+INFO    2026-12-13T06:39:10.322Z c98c013a-5f53-418d-8b42-68bae01636e5 {"level":"info","message":"confirm","result":"dropped"}
+INFO    2026-12-13T06:39:13.341Z 64cd5c86-9ea0-47f4-ad35-c8e8e48aee14 {"level":"info","message":"comment","result":"queued"}
+INFO    2026-12-13T06:39:15.680Z 84d705ea-e869-42fe-b795-d7018211afa7 {"level":"info","message":"confirm","result":"dropped"}
+

@@ -11,6 +11,8 @@ export const KVS_KEYS = {
   global: 'settings:global',
   project: (projectKey: string) => `settings:project:${projectKey}`,
   health: 'health',
+  demo: 'demo:state',
+  demoCustomers: 'demo:customers',
 } as const;
 
 export const DAY_MS = 86_400_000;
