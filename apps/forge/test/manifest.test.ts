@@ -31,11 +31,12 @@ describe('manifest', () => {
     expect(manifest.permissions.scopes).toEqual([
       'read:jira-work',
       'write:jira-work',
-      'read:jira-user',
       'read:servicedesk-request',
       'write:servicedesk-request',
       'manage:servicedesk-customer',
-      'manage:jira-project',
+      // Create project and Delete project need manage:jira-configuration (Jira REST docs);
+      // manage:jira-project answered 401 "scope does not match" live (p3 decisions row 11).
+      'manage:jira-configuration',
       'storage:app',
     ]);
   });

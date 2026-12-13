@@ -22,8 +22,7 @@ const reply = (status: number, body: unknown = null): Reply => ({ status, body }
 
 describe('ForgeDemo', () => {
   it('sets up the project, customers and organizations as the app, and writes to requests as the admin', async () => {
-    // Live (p3 decisions row 11): a user token never carries manage:jira-project,
-    // manage:servicedesk-customer or read:jira-user, even after consent; asUser() on
+    // Live (p3 decisions row 11): even after consent, asUser() on
     // /rest/api/3/project/{key} answers NEEDS_AUTHENTICATION_ERR while issue calls work.
     const { calls, demo } = demoWith((path, init) => {
       if (path.startsWith('/rest/servicedeskapi/servicedesk?')) {

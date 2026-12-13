@@ -64,8 +64,9 @@ export class ForgeDemo implements DemoPort {
   }
 
   /**
-   * Project, customer and organization administration: as the app. A user token never carries
-   * manage:jira-project, manage:servicedesk-customer or read:jira-user (p3 decisions row 11).
+   * Project, customer and organization administration: as the app. Live, asUser() on the project
+   * endpoints answered NEEDS_AUTHENTICATION_ERR after consent while issue calls as the user
+   * answered 200 (p3 decisions row 11).
    */
   private get app(): JiraClient {
     return this.jiraAs('app');
