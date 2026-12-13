@@ -58,7 +58,8 @@ export function detectSilent(
   const sorted = sortEvents(events);
   const lastUpdate = sorted.findLastIndex(isSupportUpdate);
   const lastCustomer = sorted.findLastIndex(isCustomerMessage);
-  const waiting = !done && lastCustomer > lastUpdate;
+  // No public reply yet also counts as waiting (spec §8.2), even when support raised the request.
+  const waiting = !done && (lastCustomer > lastUpdate || lastUpdate === -1);
   const since = sorted[lastCustomer]?.at ?? sorted[0]?.at ?? now;
   const after = sorted.filter(
     (e) => Date.parse(e.at) > Date.parse(since) && e.actor.side === 'support',

@@ -6,6 +6,7 @@ export const DEFAULT_INTERNAL_HOSTS = [
   'bitbucket.org',
   'atlassian.net/browse',
   'atlassian.net/wiki',
+  'atlassian.net/jira',
   'localhost',
 ];
 
@@ -21,7 +22,8 @@ export interface SanitizeResult {
 
 const TEAM_LINE = /^\s*(?:fyi\b|internal\s*:|note\s+to\s+self|cc\s*:?\s*@|@here\b|team\s*:)/i;
 const LINK = /\s*\(\s*(https?:\/\/[^\s)<>"]+)\s*\)|(https?:\/\/[^\s)<>"]+)/g;
-const OTHER_MENTION = /(^|[\s(])@[A-Z][\w.-]*/g;
+/** An @mention: one word in any script, plus a following capitalised word (a surname). */
+const OTHER_MENTION = /(^|[\s(])@\p{L}[\p{L}\p{N}_.'-]*(?:\s\p{Lu}[\p{L}\p{N}_.'-]*)?/gu;
 
 /** A reply-ready copy of an internal note: team-only lines, mentions and internal links removed. */
 export function sanitizeForCustomer(

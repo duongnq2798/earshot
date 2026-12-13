@@ -117,3 +117,21 @@ describe('detectSilent', () => {
     );
   });
 });
+
+describe('detectSilent with no public reply yet (final review fix)', () => {
+  it('flags a request raised by support on the customer behalf that never got a public reply', () => {
+    const raisedBySupport: RawEvent = { ...created, actor: tom };
+    const result = detectSilent(
+      [
+        raisedBySupport,
+        note('n1', '2026-12-08T10:00:00Z'),
+        note('n2', '2026-12-09T10:00:00Z'),
+        note('n3', '2026-12-10T10:00:00Z'),
+      ],
+      false,
+      '2026-12-14T09:00:00Z',
+    );
+    expect(result.waiting).toBe(true);
+    expect(result.flagged).toBe(true);
+  });
+});

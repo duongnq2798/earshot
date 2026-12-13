@@ -1,5 +1,5 @@
 import type { LlmAnswer } from './llm.js';
-import { FINDING_MIN, type RuleResult } from './rules.js';
+import { EVIDENCE_MAX, FINDING_MIN, type RuleResult } from './rules.js';
 import type { Reason } from './types.js';
 
 export const LIKELY_MIN = 45;
@@ -43,7 +43,7 @@ export function decide(rule: RuleResult, llm: LlmOutcome): Decision {
     return {
       score: rule.score,
       reasons: [...rule.reasons, reason],
-      evidence: quote,
+      evidence: quote.slice(0, EVIDENCE_MAX),
       finding: true,
       verdict: likely ? 'likely' : 'possible',
       mode: 'hybrid',

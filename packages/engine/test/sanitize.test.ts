@@ -46,3 +46,28 @@ describe('sanitizeForCustomer', () => {
     ).toBe('Thanks for the logs. Dana, please try again.');
   });
 });
+
+describe('sanitizeForCustomer leaks (final review fix)', () => {
+  it('removes the whole two-word mention of someone not in the colleague list', () => {
+    const result = sanitizeForCustomer(
+      'Hi Dana, thanks to @Sam Ortiz the export is fixed.',
+      colleagues,
+    );
+    expect(result.text).toBe('Hi Dana, thanks to the export is fixed.');
+    expect(result.text).not.toContain('Ortiz');
+  });
+
+  it('removes lowercase and accented mentions', () => {
+    const result = sanitizeForCustomer('Hi Dana, @élodie and @marco checked it.', colleagues);
+    expect(result.text).not.toMatch(/élodie|marco/);
+  });
+
+  it('removes agent-view Jira links but keeps customer portal links', () => {
+    const result = sanitizeForCustomer(
+      'See https://team.atlassian.net/jira/servicedesk/projects/ENG/queues/1 or https://team.atlassian.net/servicedesk/customer/portal/2',
+      colleagues,
+    );
+    expect(result.text).not.toContain('/jira/');
+    expect(result.text).toContain('/servicedesk/customer/portal/2');
+  });
+});

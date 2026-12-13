@@ -78,3 +78,14 @@ describe('decide', () => {
     expect(decide(rule(10, 'drop'), { status: 'not-needed' }).finding).toBe(false);
   });
 });
+
+describe('decide evidence (final review fix)', () => {
+  it('caps a model quote at 240 characters so the whole note is never stored', () => {
+    const long = 'word '.repeat(120).trim();
+    const out = decide(rule(40, 'llm'), {
+      status: 'ok',
+      answer: { verdict: 'customer', quote: long },
+    });
+    expect(out.evidence.length).toBeLessThanOrEqual(240);
+  });
+});

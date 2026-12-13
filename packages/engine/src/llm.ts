@@ -30,7 +30,7 @@ export function buildConfirmRequest(input: NoteInput): LlmRequest {
     ...input.participants.map((p) => `Participant (customer): ${p.displayName}`),
     ...input.colleagues.map((name) => `Support colleague: ${name}`),
   ];
-  const note = input.text.replaceAll('</note>', '< /note>').slice(0, LLM_NOTE_MAX);
+  const note = input.text.replace(/<\s*\/\s*note\s*>/gi, '[/note]').slice(0, LLM_NOTE_MAX);
   return {
     system: CONFIRM_SYSTEM,
     user: `${people.join('\n')}\n<note>\n${note}\n</note>`,
