@@ -72,3 +72,10 @@ export function liveEventOf(payload: unknown): { issueId: string; findingId: str
 
 /** Issue IDs in the Forge context may be numbers or strings. */
 export const sameIssue = (a: unknown, b: unknown) => a !== undefined && String(a) === String(b);
+
+export type LiveStatus = 'connecting' | 'on' | 'off';
+
+/** A line only when live updates failed, so the agent knows how fresh the panel is. */
+export function liveStatusText(status: LiveStatus): string | null {
+  return status === 'off' ? 'Live updates are off here. The panel checks every 30 seconds.' : null;
+}

@@ -34,7 +34,9 @@ import {
   authorLabel,
   DISMISS_OPTIONS,
   EXPECTATION_LOZENGE,
+  type LiveStatus,
   liveEventOf,
+  liveStatusText,
   sameIssue,
   unwrap,
   warningTitle,
@@ -175,6 +177,7 @@ function App() {
   const [dismissing, setDismissing] = useState<FindingView | null>(null);
   const [reason, setReason] = useState<string>('to_colleague');
   const [busy, setBusy] = useState(false);
+  const [live, setLive] = useState<LiveStatus>('connecting');
 
   const load = useCallback(async () => {
     try {
@@ -190,14 +193,19 @@ function App() {
     const timer = setInterval(() => void load(), POLL_MS);
     let subscription: { unsubscribe: () => void } | null = null;
     void realtime
-      .subscribeGlobal(REALTIME_CHANNEL, (payload: unknown) => {
+      .subscribeGlobal(REALTIME_CHANNEL, (payload: unknown, error?: Error) => {
+        if (error) {
+          setLive('off');
+          return;
+        }
         const event = liveEventOf(payload);
         if (event && sameIssue(issueId, event.issueId)) void load();
       })
       .then((s) => {
         subscription = s as { unsubscribe: () => void };
+        setLive('on');
       })
-      .catch(() => undefined);
+      .catch(() => setLive('off'));
     return () => {
       clearInterval(timer);
       subscription?.unsubscribe();
@@ -303,6 +311,7 @@ function App() {
               <Button appearance="subtle" onClick={() => void load()}>
                 Refresh
               </Button>
+              {liveStatusText(live) ? <Text>{liveStatusText(live)}</Text> : null}
             </Stack>
           </TabPanel>
           <TabPanel>

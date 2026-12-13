@@ -5,6 +5,7 @@ import {
   authorLabel,
   DISMISS_OPTIONS,
   liveEventOf,
+  liveStatusText,
   sameIssue,
   unwrap,
   warningTitle,
@@ -41,5 +42,18 @@ describe('view helpers', () => {
     expect(ageText(0)).toBe('today');
     expect(ageText(1)).toBe('1 day');
     expect(ageText(12)).toBe('12 days');
+  });
+});
+
+describe('liveStatusText', () => {
+  it('says nothing while live updates work or are still connecting', () => {
+    expect(liveStatusText('on')).toBeNull();
+    expect(liveStatusText('connecting')).toBeNull();
+  });
+
+  it('says how often the panel checks when live updates are off', () => {
+    expect(liveStatusText('off')).toBe(
+      'Live updates are off here. The panel checks every 30 seconds.',
+    );
   });
 });
