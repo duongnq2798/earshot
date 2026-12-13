@@ -55,6 +55,17 @@ describe('action handlers', () => {
     expect(JSON.stringify(f.logs)).not.toContain('token xyz');
   });
 
+  it("lets Forge's consent request through to Rovo", async () => {
+    f.deps.requests.load = async () => {
+      throw Object.assign(new Error('Authentication required'), {
+        name: 'NEEDS_AUTHENTICATION_ERR',
+      });
+    };
+    await expect(
+      actionHandlers(() => f.deps).getCustomerView({ issueKey: 'HR-1' }),
+    ).rejects.toMatchObject({ name: 'NEEDS_AUTHENTICATION_ERR' });
+  });
+
   it('finds the caller in the function context or, failing that, in the payload', () => {
     expect(actionCaller({}, { principal: { accountId: 'acc-1' } })).toEqual({ accountId: 'acc-1' });
     expect(actionCaller({}, { accountId: 'acc-2' })).toEqual({ accountId: 'acc-2' });

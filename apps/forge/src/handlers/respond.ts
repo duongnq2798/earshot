@@ -1,5 +1,5 @@
 import type { Logger } from '../ports';
-import { errorName, UserError } from '../services/errors';
+import { errorName, isConsentRequest, UserError } from '../services/errors';
 
 export type Reply<T> = { ok: true; data: T } | { ok: false; error: string };
 
@@ -15,6 +15,7 @@ export async function respond<T>(
     return { ok: true, data: await run() };
   } catch (error) {
     if (error instanceof UserError) return { ok: false, error: error.message };
+    if (isConsentRequest(error)) throw error;
     log.warn(`${what} failed`, { error: errorName(error) });
     return { ok: false, error: GENERIC_ERROR };
   }

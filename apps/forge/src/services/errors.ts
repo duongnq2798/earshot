@@ -21,6 +21,15 @@ function token(value: unknown): string | null {
  * The error's name, plus a failed migration's name and a platform error code: never the message,
  * which can carry request text that logs must not.
  */
+/**
+ * Forge's request that the user allow the app to act for them (`asUser()` before consent, or
+ * after new scopes). It must reach the Forge front end or Rovo, which show the "Allow access"
+ * prompt; turning it into a safe message would hide that prompt.
+ */
+export function isConsentRequest(error: unknown): boolean {
+  return error instanceof Error && error.name === 'NEEDS_AUTHENTICATION_ERR';
+}
+
 export function errorName(error: unknown): string {
   if (!(error instanceof Error)) return typeof error;
   const e = error as Error & { code?: unknown; migrationName?: unknown; cause?: unknown };

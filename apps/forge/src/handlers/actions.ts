@@ -7,7 +7,7 @@ import {
   unseenReplies,
   whatWasCustomerTold,
 } from '../services/actions';
-import { errorName, UserError } from '../services/errors';
+import { errorName, isConsentRequest, UserError } from '../services/errors';
 
 export const ACTION_FAILED =
   'Earshot could not answer. Try again; if it keeps failing, a Jira admin can check the app logs.';
@@ -64,6 +64,7 @@ export function actionHandlers(
         return answer;
       } catch (error) {
         if (error instanceof UserError) throw new Error(error.message);
+        if (isConsentRequest(error)) throw error;
         deps.log.warn(`${what} failed`, { error: errorName(error) });
         throw new Error(ACTION_FAILED);
       }
