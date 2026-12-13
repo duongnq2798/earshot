@@ -17,7 +17,7 @@ import {
 import type { RequestSnapshot } from '../domain/jsm-map';
 import { DAY_MS, RECONCILE_DAYS } from '../keys';
 import type { Deps } from '../ports';
-import { NOT_OPEN, NOT_VISIBLE, UserError } from './errors';
+import { ALREADY_POSTED, NOT_OPEN, NOT_VISIBLE, UserError } from './errors';
 import { saveAndSync } from './findings';
 import { assessNote } from './notes';
 import { refreshSilent } from './silent';
@@ -128,6 +128,7 @@ export async function preview(
   const snapshot = await visibleSnapshot(ctx.issueKey, deps);
   const row = await openFinding(snapshot, findingId, deps);
   const note = snapshot.comments.find((c) => c.id === row.commentId);
+  if (row.kind === 'unseen_reply' && row.status === 'resent') throw new UserError(ALREADY_POSTED);
   if (row.kind !== 'unseen_reply' || row.status !== 'open' || !note) throw new UserError(NOT_OPEN);
   return sanitizeForCustomer(note.text, snapshot.supportNames);
 }

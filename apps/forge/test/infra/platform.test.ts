@@ -35,14 +35,11 @@ describe('ForgeQueue', () => {
 });
 
 describe('ForgeRealtime', () => {
-  it('publishes IDs only and swallows a failed publish', async () => {
+  it('publishes the issue ID only and swallows a failed publish', async () => {
     const f = makeFakes();
     forge.publishGlobal.mockRejectedValueOnce(new Error('down'));
-    await new ForgeRealtime(f.deps.log).publish({ issueId: '1', findingId: 'u:2' });
-    expect(forge.publishGlobal).toHaveBeenCalledWith('earshot-findings', {
-      issueId: '1',
-      findingId: 'u:2',
-    });
+    await new ForgeRealtime(f.deps.log).publish({ issueId: '1' });
+    expect(forge.publishGlobal).toHaveBeenCalledWith('earshot-findings', { issueId: '1' });
     expect(f.logs).toEqual([
       { level: 'warn', message: 'realtime publish failed', data: { error: 'Error' } },
     ]);

@@ -62,9 +62,9 @@ export interface QueuePort {
   pushConfirm(job: ConfirmJob): Promise<void>;
 }
 
+/** Realtime goes over a global channel: the event names the request by its ID and nothing else. */
 export interface LiveEvent {
   issueId: string;
-  findingId: string;
 }
 
 export interface RealtimePort {

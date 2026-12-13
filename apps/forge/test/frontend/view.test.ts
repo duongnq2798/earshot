@@ -20,9 +20,11 @@ describe('view helpers', () => {
   });
 
   it('reads realtime events sent as objects or JSON strings', () => {
-    const event = { issueId: '10001', findingId: 'u:1' };
+    const event = { issueId: '10001' };
     expect(liveEventOf(event)).toEqual(event);
     expect(liveEventOf(JSON.stringify(event))).toEqual(event);
+    // Events published before this version also carried a finding ID; it is ignored.
+    expect(liveEventOf({ issueId: '10001', findingId: 'u:1' })).toEqual(event);
     expect(liveEventOf('not json')).toBeNull();
     expect(liveEventOf({ issueId: 10001 })).toBeNull();
   });

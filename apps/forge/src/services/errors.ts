@@ -8,6 +8,7 @@ export class UserError extends Error {
 
 export const NOT_VISIBLE = 'Earshot shows nothing here: you cannot see this request.';
 export const NOT_OPEN = 'This warning is no longer open. Refresh the panel.';
+export const ALREADY_POSTED = 'This reply was already posted to the customer.';
 
 const CODE_RE = /^[A-Za-z0-9_.-]{1,64}$/;
 

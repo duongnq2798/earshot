@@ -54,8 +54,8 @@ export function ageText(days: number): string {
   return days === 1 ? '1 day' : `${days} days`;
 }
 
-/** Realtime payloads arrive as an object or as a JSON string. */
-export function liveEventOf(payload: unknown): { issueId: string; findingId: string } | null {
+/** Realtime payloads arrive as an object or as a JSON string; only the issue ID is read. */
+export function liveEventOf(payload: unknown): { issueId: string } | null {
   let value = payload;
   if (typeof value === 'string') {
     try {
@@ -64,10 +64,8 @@ export function liveEventOf(payload: unknown): { issueId: string; findingId: str
       return null;
     }
   }
-  const v = value as { issueId?: unknown; findingId?: unknown } | null;
-  return v && typeof v.issueId === 'string' && typeof v.findingId === 'string'
-    ? { issueId: v.issueId, findingId: v.findingId }
-    : null;
+  const v = value as { issueId?: unknown } | null;
+  return v && typeof v.issueId === 'string' ? { issueId: v.issueId } : null;
 }
 
 /** Issue IDs in the Forge context may be numbers or strings. */

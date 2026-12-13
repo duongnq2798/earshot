@@ -74,6 +74,13 @@ describe('preview', () => {
       UserError,
     );
   });
+
+  it('says the reply was already posted when the warning was resent', async () => {
+    await repost(ctx, 'u:301', 'Hi Maria', f.deps);
+    await expect(preview(ctx, 'u:301', f.deps)).rejects.toThrow(
+      'This reply was already posted to the customer.',
+    );
+  });
 });
 
 describe('repost', () => {
