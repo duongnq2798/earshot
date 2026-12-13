@@ -24,19 +24,19 @@ export const Chip = ({children, style}: {children: React.ReactNode; style?: Reac
   <div style={{padding: '10px 20px', borderRadius: 12, background: 'rgba(11,18,32,0.88)', color: C.text, fontFamily: FONT, fontWeight: 600, fontSize: 28, ...style}}>{children}</div>
 );
 
-// The panel posts a note at clip 8.25 s; the warning arrives 24.25 s later in real time, shown 6x faster.
-export const FastForward = ({from, to, realSeconds}: {from: number; to: number; realSeconds: number}) => {
+// Counts real seconds from the note being saved to the warning in the panel; fast > 1 marks sped-up footage.
+export const FastForward = ({from, to, realSeconds, fast = 1}: {from: number; to: number; realSeconds: number; fast?: number}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
   if (t < from - 0.2 || t > to + 2.2) return null;
   const o = interpolate(t, [from - 0.2, from, to + 1.8, to + 2.2], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const real = Math.min(realSeconds, Math.max(0, ((t - from) / (to - from)) * realSeconds));
-  const fast = t >= from && t <= to;
+  const running = t >= from && t <= to;
   return (
     <div style={{position: 'absolute', top: 30, right: 34, opacity: o, display: 'flex', gap: 12}}>
-      <Chip style={{fontVariantNumeric: 'tabular-nums', background: fast ? 'rgba(160,90,0,0.92)' : 'rgba(11,18,32,0.88)'}}>
-        {fast ? '▶▶ 6× ' : ''}Real time since the note was saved: {real.toFixed(0)} s
+      <Chip style={{fontVariantNumeric: 'tabular-nums', background: running && fast > 1 ? 'rgba(160,90,0,0.92)' : 'rgba(11,18,32,0.88)'}}>
+        {running && fast > 1 ? `▶▶ ${fast}× ` : ''}Real time since the note was saved: {real.toFixed(1)} s
       </Chip>
     </div>
   );

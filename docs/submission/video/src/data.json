@@ -299,8 +299,8 @@
   {
    "id": "s06-live",
    "kind": "live",
-   "seconds": 23.267,
-   "vo": 20.793,
+   "seconds": 22.467,
+   "vo": 18.782,
    "label": "A new internal note, live",
    "captions": [
     {
@@ -339,14 +339,14 @@
      "end": 15.663
     },
     {
-     "text": "About twenty-five seconds later, the warning",
-     "start": 16.104,
-     "end": 18.554
+     "text": "The warning appears in the open panel, with no",
+     "start": 16.151,
+     "end": 18.426
     },
     {
-     "text": "appears in the open panel, with no reload.",
-     "start": 18.588,
-     "end": 21.259
+     "text": "reload.",
+     "start": 18.519,
+     "end": 19.309
     }
    ]
   },

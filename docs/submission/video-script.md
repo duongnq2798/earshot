@@ -1,6 +1,6 @@
 # Earshot demo video: script and shot list
 
-Format: 1920x1080, 3 min 32 s, under the 5 minute limit. Every scene between the opening cards and the closing card is a live screen recording of Earshot running in Jira on the development site, as the Codegeist rules require ("footage that shows the Project functioning").
+Format: 1920x1080, 3 min 31 s, under the 5 minute limit. Every scene between the opening cards and the closing card is a live screen recording of Earshot running in Jira on the development site, as the Codegeist rules require ("footage that shows the Project functioning").
 
 How it was made:
 
@@ -9,7 +9,8 @@ How it was made:
 - Music: Eleven Music, instrumental, under the narration.
 - Edit: the takes are cut with `prep.py` (ffmpeg), then composed in Remotion 4.0.544 (cards, captions, the LIVE IN JIRA label, the real-time counter) and loudness-normalised with ffmpeg. Sources: [video/](video/).
 - The site address that Rovo shows in its "Referencing" line is blurred. Frames that showed a profile card with an email address, and frames with notifications from other windows, were left out.
-- Measured, not scripted: the first take of scene 6 took about 10 s to warn (that take was dropped because a profile card covered the panel); the take used took 24 s, and the narration says "about twenty-five seconds". Timing it in the browser afterwards found the cause: on app 7.9.0 the panel sometimes missed the Realtime event and waited for its 30-second check. App 7.10.0 fixes that; 6 of 6 notes then showed in 4.0 to 5.7 s ([p3-live-latency.txt](../superpowers/plans/2026-12-13-plan-3-evidence/p3-live-latency.txt)).
+- Measured, not scripted: scene 6 was first shot on app 7.9.0, where the warning took 24 s because the panel sometimes missed the Realtime event. After the fix (app 7.10.0 on development, 2.2.0 in production; [p3-live-latency.txt](../superpowers/plans/2026-12-13-plan-3-evidence/p3-live-latency.txt)) it was shot again on FERN2-25: the note was saved at take 7.04 s and the warning appeared at 12.79 s, 5.75 s later, at real speed. An on-screen counter shows the real seconds. The narration's old phrase "About twenty-five seconds later" was cut from the recorded voice, leaving "The warning appears in the open panel, with no reload."
+- A tooltip from another window showed for a few seconds at the left edge of the scene 6 take; that corner is blurred.
 
 | Scene | Length (s) | Screen |
 |---|---|---|
@@ -18,8 +19,8 @@ How it was made:
 | s03-blindspots | 26.7 | Live, Fernhill Support 2 (FERN2). From the All open queue, open Customer blind spots: 5 replies the customer never saw (one written by an app, one in Portuguese, one resolved right after the note) and 3 silent requests (6, 8 and 10 days). Real speed. |
 | s04-panel | 26.5 | Live, FERN2-1. The Earshot panel shows the warning and its reasons. Post as reply to customer opens the draft; the "FYI team" line is left out. Post: "Reply posted to the customer", Warnings (0). Real speed. |
 | s05-view | 21.5 | Live, FERN2-1, Customer's view tab: the new public reply (Expected email to the reporter and participant), the internal note (No email), the share with Kestrel Logistics, and "Earshot can't see unsubscribes or delivery." Real speed. |
-| s06-live | 23.3 | Live, FERN2-7. An internal note is typed and saved ("Hi Lee, the login crash is fixed in version 4.2. ..."). The wait is shown 6x faster with an on-screen counter of real time; the warning "Lee won't see this: it's an internal note" arrives 24 s after saving, with no reload. |
-| s07-rovo | 34.2 | Live, Rovo chat with the Earshot agent, framed beside the questions. "What has Kestrel Logistics been told this week?" (tool call: What was the customer told). "Which replies did customers never see in FERN2?" (tool call: List unseen replies) lists 6 notes, including the two posted earlier in the video. Footage sped up 2 to 5x, marked on screen. |
+| s06-live | 22.5 | Live, FERN2-25. An internal note is typed and saved ("Hi Nina, we added capacity for the Monday peak this morning. ..."). A counter shows real seconds since saving; the warning "Nina won't see this: it's an internal note" appears 5.75 s after saving, with no reload. Real speed. |
+| s07-rovo | 34.2 | Live, Rovo chat with the Earshot agent, framed beside the questions. "What has Kestrel Logistics been told this week?" (tool call: What was the customer told). "Which replies did customers never see in FERN2?" (tool call: List unseen replies) lists 6 notes, Footage sped up 2 to 5x, marked on screen. |
 | s08-admin | 15.0 | Live, Earshot admin page: Language model tab, Health tab (language model calls today against the daily cap), Demo tab. Real speed. |
 | s09-close | 21.3 | Card. 95% of notes found by the rules on dev2 (40 notes), 0 false alarms; 60% on the locked blind set. Repository link. |
 
@@ -47,7 +48,7 @@ The Customer's view tab replays the request as the customer saw it: the public r
 
 ### s06-live
 
-Now live. An agent posts an internal note that reads like a reply to the customer. A comment trigger reads it, the rules score it, and borderline notes go to Claude Haiku through Forge LLM, which must quote the note exactly. About twenty-five seconds later, the warning appears in the open panel, with no reload.
+Now live. An agent posts an internal note that reads like a reply to the customer. A comment trigger reads it, the rules score it, and borderline notes go to Claude Haiku through Forge LLM, which must quote the note exactly. The warning appears in the open panel, with no reload.
 
 ### s07-rovo
 

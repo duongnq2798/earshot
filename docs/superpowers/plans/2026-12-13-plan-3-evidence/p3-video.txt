@@ -40,3 +40,24 @@ s09-close card 21.279
 - s07: Rovo 'Referencing' line with the site address blurred (boxblur over take x 1585-1920, y 282-316) in the segments where it shows; take 0-3 s (profile card) and 48-57 s (another window's notification) not used.
 - s04/s05: take 53-60 s (another window's notification) not used.
 - Contact sheet of the final video (one frame every 4 s) read in full: no email address, no site address, no other window.
+
+# Rebuild with scene 6 shot again on the fixed app (13 Dec 2026)
+
+## ffprobe
+stream|codec_name=h264|width=1920|height=1080|r_frame_rate=30/1|side_data|
+
+stream|codec_name=aac|sample_rate=48000|r_frame_rate=0/0
+format|duration=211.051000|size=20370316
+
+## Loudness (ebur128): gain +6.2 dB and a peak limiter (limit 0.79) instead of loudnorm, which overshot the true peak
+    I:         -16.4 LUFS
+    LRA:         3.3 LU
+    Peak:       -1.7 dBFS
+
+## sha256
+6a770e018b04296b2f3722d783589589daae03bd4d9fcba21720559600a3a676  earshot-live-demo.mp4
+
+## Scene 6 take s06-live3 (FERN2-25, app 7.10.0)
+- Note saved (comment appears) at take 7.04 s; warning in the panel at 12.79 s: 5.75 s, real speed.
+- Bottom-left corner (take x 322-382, y 858-918) blurred: a tooltip from another window showed there for a few seconds.
+- Contact sheet of the rebuilt scene (one frame a second) read in full: no email address, no site address, no other window.

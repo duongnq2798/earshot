@@ -20,7 +20,7 @@ const Body = ({s}: {s: Scene}) => {
   if (s.id === 's07-rovo') return <RovoScene caps={s.captions} />;
   return (
     <LiveScene id={s.id} label={s.label} caps={s.captions}>
-      {s.id === 's06-live' ? <FastForward from={8.25} to={12.25} realSeconds={24} /> : null}
+      {s.id === 's06-live' ? <FastForward from={8.54} to={14.29} realSeconds={5.75} /> : null}
     </LiveScene>
   );
 };

@@ -27,7 +27,7 @@
  {
   "id": "s06-live",
   "screen": "live: an internal note typed on another request; the warning appears in the open panel in seconds",
-  "text": "Now live. An agent posts an internal note that reads like a reply to the customer. A comment trigger reads it, the rules score it, and borderline notes go to Claude Haiku through Forge LLM, which must quote the note exactly. About twenty-five seconds later, the warning appears in the open panel, with no reload."
+  "text": "Now live. An agent posts an internal note that reads like a reply to the customer. A comment trigger reads it, the rules score it, and borderline notes go to Claude Haiku through Forge LLM, which must quote the note exactly. The warning appears in the open panel, with no reload."
  },
  {
   "id": "s07-rovo",
