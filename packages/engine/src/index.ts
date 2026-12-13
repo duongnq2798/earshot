@@ -10,6 +10,16 @@ export {
   parseConfirmReply,
 } from './llm.js';
 export {
+  type Expectation,
+  expectedNotification,
+  JSM_DEFAULT_SETTINGS,
+  LIMITS_NOTE,
+  type NotificationSettings,
+  type NotifyEvent,
+  type Recipient,
+  type Role,
+} from './notify.js';
+export {
   detectLanguage,
   EVIDENCE_MAX,
   FINDING_MIN,
