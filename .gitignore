@@ -11,3 +11,5 @@ external_research/
 
 # Plan execution scratch (ledgers, briefs, review packages)
 .superpowers/
+
+video-output/

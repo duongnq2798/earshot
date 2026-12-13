@@ -1,0 +1,62 @@
+# Earshot demo video: script and shot list
+
+Format: 1920x1080, 3 min 32 s, under the 5 minute limit. Every scene between the opening cards and the closing card is a live screen recording of Earshot running in Jira on the development site, as the Codegeist rules require ("footage that shows the Project functioning").
+
+How it was made:
+
+- Screen recorded live with ffmpeg (gdigrab) while the app was driven in Chrome; the Jira window was kept in front during each take.
+- Narration: ElevenLabs text to speech (voice Matilda, model eleven_multilingual_v2), with character timestamps used for the captions.
+- Music: Eleven Music, instrumental, under the narration.
+- Edit: the takes are cut with `prep.py` (ffmpeg), then composed in Remotion 4.0.544 (cards, captions, the LIVE IN JIRA label, the real-time counter) and loudness-normalised with ffmpeg. Sources: [video/](video/).
+- The site address that Rovo shows in its "Referencing" line is blurred. Frames that showed a profile card with an email address, and frames with notifications from other windows, were left out.
+- Measured, not scripted: the first take of scene 6 took about 10 s to warn (that take was dropped because a profile card covered the panel); the take used took 24 s, and the narration says "about twenty-five seconds".
+
+| Scene | Length (s) | Screen |
+|---|---|---|
+| s01-title | 17.0 | Card. Earshot wordmark, "What the customer actually saw and was told." |
+| s02-why | 29.0 | Card. An internal note typed out ("Hi Dana, the export is fixed. Please try again."), then "Dana never sees it.", the 2025 default change, and the most voted open requests. |
+| s03-blindspots | 26.7 | Live, Fernhill Support 2 (FERN2). From the All open queue, open Customer blind spots: 5 replies the customer never saw (one written by an app, one in Portuguese, one resolved right after the note) and 3 silent requests (6, 8 and 10 days). Real speed. |
+| s04-panel | 26.5 | Live, FERN2-1. The Earshot panel shows the warning and its reasons. Post as reply to customer opens the draft; the "FYI team" line is left out. Post: "Reply posted to the customer", Warnings (0). Real speed. |
+| s05-view | 21.5 | Live, FERN2-1, Customer's view tab: the new public reply (Expected email to the reporter and participant), the internal note (No email), the share with Kestrel Logistics, and "Earshot can't see unsubscribes or delivery." Real speed. |
+| s06-live | 23.3 | Live, FERN2-7. An internal note is typed and saved ("Hi Lee, the login crash is fixed in version 4.2. ..."). The wait is shown 6x faster with an on-screen counter of real time; the warning "Lee won't see this: it's an internal note" arrives 24 s after saving, with no reload. |
+| s07-rovo | 34.2 | Live, Rovo chat with the Earshot agent, framed beside the questions. "What has Kestrel Logistics been told this week?" (tool call: What was the customer told). "Which replies did customers never see in FERN2?" (tool call: List unseen replies) lists 6 notes, including the two posted earlier in the video. Footage sped up 2 to 5x, marked on screen. |
+| s08-admin | 15.0 | Live, Earshot admin page: Language model tab, Health tab (language model calls today against the daily cap), Demo tab. Real speed. |
+| s09-close | 21.3 | Card. 95% of notes found by the rules on dev2 (40 notes), 0 false alarms; 60% on the locked blind set. Repository link. |
+
+## Narration
+
+### s01-title
+
+This is Earshot, a Forge app for Jira Service Management. It shows a support team what the customer actually saw and was told, and it catches the replies that never reached them. Everything after this card is the app running live, in Jira.
+
+### s02-why
+
+In Jira Service Management, an agent can write: Hi Dana, the export is fixed, please try again. And post it as an internal note. Dana never sees it. The request gets resolved, and a week later Dana writes: I never heard back. In 2025 the default comment on transition screens became an internal note, and the most voted open requests for the product are about what the customer can see.
+
+### s03-blindspots
+
+The demo is the fictional Fernhill Support desk, set up by one button on Earshot's admin page. The team lead opens Customer blind spots. Five replies the customer never saw: one written by a bot, one in Portuguese, one on a request resolved right after the note. And three requests where the team kept working inside, while the customer heard nothing for six, eight and ten days.
+
+### s04-panel
+
+On the request, the Earshot panel says why: the note opens with Hi Dana, and Dana is the reporter. Post as reply to customer opens a draft with the internal parts removed. Here the line for the team is gone. The agent posts it as a new public reply, so Jira sends the customer its usual notification. The original note is never edited, and the warning clears.
+
+### s05-view
+
+The Customer's view tab replays the request as the customer saw it: the public replies, the status names they saw, and for every event, the email Jira Service Management was expected to send, or why it would not. Earshot says expected, never delivered, because it cannot see delivery or unsubscribes.
+
+### s06-live
+
+Now live. An agent posts an internal note that reads like a reply to the customer. A comment trigger reads it, the rules score it, and borderline notes go to Claude Haiku through Forge LLM, which must quote the note exactly. About twenty-five seconds later, the warning appears in the open panel, with no reload.
+
+### s07-rovo
+
+The Rovo agent Earshot answers from the same data. What has Kestrel Logistics been told this week? It lists the public replies by request key, with quotes. Which replies did customers never see? It lists them, and it can repost one after Rovo asks the user to confirm. Its actions and a reusable skill let any agent check what a customer has seen before it replies.
+
+### s08-admin
+
+The admin page holds the settings, a Health tab with today's model calls against a daily cap, and the demo. Everything runs on Atlassian: no outside server, no egress.
+
+### s09-close
+
+Measured, not claimed. On a second set of forty notes, the rules found ninety-five percent, with no false alarms. On the locked blind set, written without seeing the rules, they found sixty percent, and the README says so. Earshot. A second pair of ears for everyone who talks to your customers.

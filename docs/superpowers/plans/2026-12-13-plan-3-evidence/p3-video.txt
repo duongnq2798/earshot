@@ -1,0 +1,42 @@
+# Earshot demo video build proof (13 Dec 2026)
+
+## ffprobe
+stream|codec_name=h264|width=1920|height=1080|r_frame_rate=30/1|side_data|
+
+stream|codec_name=aac|sample_rate=48000|r_frame_rate=0/0
+format|duration=211.840000|size=20493860
+
+## Loudness (ebur128)
+Summary:
+
+  Integrated loudness:
+    I:         -16.4 LUFS
+    Threshold: -26.7 LUFS
+
+  Loudness range:
+    LRA:         3.2 LU
+    Threshold: -36.7 LUFS
+    LRA low:   -18.6 LUFS
+    LRA high:  -15.4 LUFS
+
+  True peak:
+
+## sha256
+0a7301188692e3cdb0a00a2f0eb9a995afb965248898669d9f2797c35d34dd98  earshot-live-demo.mp4
+
+## Scene lengths (s)
+s01-title card 16.995
+s02-why card 29.011
+s03-blindspots live 26.734
+s04-panel live 26.5
+s05-view live 21.534
+s06-live live 23.267
+s07-rovo live 34.2
+s08-admin live 15.0
+s09-close card 21.279
+
+## Live take checks
+- s06: note saved at take 9.75 s, warning visible at 34.0 s (24.25 s); first take dropped (profile card with an email over the panel; about 10 s to warn).
+- s07: Rovo 'Referencing' line with the site address blurred (boxblur over take x 1585-1920, y 282-316) in the segments where it shows; take 0-3 s (profile card) and 48-57 s (another window's notification) not used.
+- s04/s05: take 53-60 s (another window's notification) not used.
+- Contact sheet of the final video (one frame every 4 s) read in full: no email address, no site address, no other window.

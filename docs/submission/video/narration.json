@@ -1,0 +1,47 @@
+[
+ {
+  "id": "s01-title",
+  "screen": "card: Earshot, a Forge app for Jira Service Management",
+  "text": "This is Earshot, a Forge app for Jira Service Management. It shows a support team what the customer actually saw and was told, and it catches the replies that never reached them. Everything after this card is the app running live, in Jira."
+ },
+ {
+  "id": "s02-why",
+  "screen": "card: the internal-note default (2025), JSDCLOUD-14319, JSDCLOUD-4328 and -4698 votes",
+  "text": "In Jira Service Management, an agent can write: Hi Dana, the export is fixed, please try again. And post it as an internal note. Dana never sees it. The request gets resolved, and a week later Dana writes: I never heard back. In 2025 the default comment on transition screens became an internal note, and the most voted open requests for the product are about what the customer can see."
+ },
+ {
+  "id": "s03-blindspots",
+  "screen": "live: Fernhill Support queue page Customer blind spots: 5 unseen replies, 3 silent requests",
+  "text": "The demo is the fictional Fernhill Support desk, set up by one button on Earshot's admin page. The team lead opens Customer blind spots. Five replies the customer never saw: one written by a bot, one in Portuguese, one on a request resolved right after the note. And three requests where the team kept working inside, while the customer heard nothing for six, eight and ten days."
+ },
+ {
+  "id": "s04-panel",
+  "screen": "live: request 1, Earshot panel warning, reasons, Post as reply preview without the FYI line, posted, warning cleared",
+  "text": "On the request, the Earshot panel says why: the note opens with Hi Dana, and Dana is the reporter. Post as reply to customer opens a draft with the internal parts removed. Here the line for the team is gone. The agent posts it as a new public reply, so Jira sends the customer its usual notification. The original note is never edited, and the warning clears."
+ },
+ {
+  "id": "s05-view",
+  "screen": "live: Customer's view tab: timeline with expected notifications",
+  "text": "The Customer's view tab replays the request as the customer saw it: the public replies, the status names they saw, and for every event, the email Jira Service Management was expected to send, or why it would not. Earshot says expected, never delivered, because it cannot see delivery or unsubscribes."
+ },
+ {
+  "id": "s06-live",
+  "screen": "live: an internal note typed on another request; the warning appears in the open panel in seconds",
+  "text": "Now live. An agent posts an internal note that reads like a reply to the customer. A comment trigger reads it, the rules score it, and borderline notes go to Claude Haiku through Forge LLM, which must quote the note exactly. About twenty-five seconds later, the warning appears in the open panel, with no reload."
+ },
+ {
+  "id": "s07-rovo",
+  "screen": "live: Rovo, agent Earshot: what has Kestrel Logistics been told this week; which replies did customers never see",
+  "text": "The Rovo agent Earshot answers from the same data. What has Kestrel Logistics been told this week? It lists the public replies by request key, with quotes. Which replies did customers never see? It lists them, and it can repost one after Rovo asks the user to confirm. Its actions and a reusable skill let any agent check what a customer has seen before it replies."
+ },
+ {
+  "id": "s08-admin",
+  "screen": "live: admin page, Health tab and Demo tab",
+  "text": "The admin page holds the settings, a Health tab with today's model calls against a daily cap, and the demo. Everything runs on Atlassian: no outside server, no egress."
+ },
+ {
+  "id": "s09-close",
+  "screen": "card: measured numbers",
+  "text": "Measured, not claimed. On a second set of forty notes, the rules found ninety-five percent, with no false alarms. On the locked blind set, written without seeing the rules, they found sixty percent, and the README says so. Earshot. A second pair of ears for everyone who talks to your customers."
+ }
+]
