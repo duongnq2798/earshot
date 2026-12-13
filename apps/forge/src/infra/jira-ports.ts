@@ -1,4 +1,5 @@
 import { route } from '@forge/api';
+import { DEMO_PROPERTY_KEY } from '../domain/demo-shift';
 import type { EarshotProperty } from '../domain/finding';
 import {
   ISSUE_KEY_RE,
@@ -62,7 +63,7 @@ export class ForgeRequests implements RequestPort {
     if (!ISSUE_KEY_RE.test(issueKey)) return null;
     const jira = this.jiraAs(identity);
     const issueReply = await jira.request(
-      route`/rest/api/3/issue/${issueKey}?fields=*all&expand=names`,
+      route`/rest/api/3/issue/${issueKey}?fields=*all&expand=names&properties=${DEMO_PROPERTY_KEY}`,
     );
     if (issueReply.status === 404 || issueReply.status === 403) return null;
     if (!ok(issueReply)) throw new JiraError(issueReply.status, 'issue read');

@@ -7,6 +7,7 @@ import {
   type RawEvent,
   type RequestPeople,
 } from '@earshot/engine';
+import { DEMO_PROPERTY_KEY, type DemoMark, readDemoMark, shiftSnapshot } from './demo-shift';
 
 /** The parts of Jira and JSM REST replies Earshot reads (checked on the development site). */
 export interface RawUser {
@@ -21,6 +22,8 @@ export interface RawIssue {
   fields: Record<string, unknown>;
   /** Field ID to field name, from `expand=names`. */
   names: Record<string, string>;
+  /** Issue properties asked for with `properties=` (the demo mark). */
+  properties?: Record<string, unknown>;
 }
 
 export interface RawHistoryItem {
@@ -86,6 +89,8 @@ export interface RequestSnapshot {
   comments: NoteRecord[];
   /** Display names of support-side people and bots on the request. */
   supportNames: string[];
+  /** Set on demo requests only: their ages are simulated (spec §13). */
+  demo: DemoMark | null;
 }
 
 export const ISSUE_KEY_RE = /^[A-Z][A-Z0-9_]+-\d+$/;
@@ -272,7 +277,7 @@ export function mapSnapshot(raw: RawRequest): RequestSnapshot {
     ),
   ];
   const project = issue.fields.project as { key?: string } | undefined;
-  return {
+  const snapshot: RequestSnapshot = {
     issueId: issue.id,
     issueKey: issue.key,
     projectKey: project?.key ?? issue.key.slice(0, issue.key.lastIndexOf('-')),
@@ -283,7 +288,10 @@ export function mapSnapshot(raw: RawRequest): RequestSnapshot {
     events: [created, ...commentEvents, ...historyEvents(raw, customers)],
     comments,
     supportNames,
+    demo: null,
   };
+  const mark = readDemoMark(issue.properties?.[DEMO_PROPERTY_KEY]);
+  return mark ? shiftSnapshot(snapshot, mark) : snapshot;
 }
 
 /** Minutes from the note to the resolution when no support reply was made public in between. */

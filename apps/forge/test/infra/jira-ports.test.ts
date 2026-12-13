@@ -39,6 +39,14 @@ describe('ForgeRequests', () => {
     expect(new Set(calls.map((c) => c.identity))).toEqual(new Set(['user']));
   });
 
+  it('asks for the demo mark with the issue, so demo ages are shown as simulated', async () => {
+    const { calls, jiraAs } = fakeJira(routes);
+    await new ForgeRequests(jiraAs, makeFakes().findings).load('HR-1', 'app');
+    expect(calls[0]?.path).toBe(
+      '/rest/api/3/issue/HR-1?fields=*all&expand=names&properties=earshot-demo',
+    );
+  });
+
   it('treats an issue servicedeskapi does not know as not a service request', async () => {
     const { jiraAs } = fakeJira((path) =>
       path.startsWith('/rest/api/3/issue/DEV-1?')
